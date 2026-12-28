@@ -107,15 +107,6 @@ Anyone can run the game from the code. You need Java 21 or newer.
 
 To test on your own, open the `http://localhost/...` address shown on the host page in 2 or more browser tabs. Each tab is a separate player.
 
-### Your Own Website
-
-Make your own copy of this repository on GitHub (**Fork**), then sign in to [Render](https://render.com) with GitHub. Choose **New → Blueprint**, and pick your copy. Render builds it from the `Dockerfile` using the free plan in `render.yaml`. Every change you push updates the website by itself.
-
-On the free plan:
-- **Sleep:** the website sleeps after 15 minutes with no visitors.
-- **Data:** it includes about 5 GB of data a month, roughly 200 hours of six-player games.
-- **Payment:** if you don't add a payment method, Render pauses the website when the data runs out, instead of charging you.
-
 ---
 
 ## How It's Built
