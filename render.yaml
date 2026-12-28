@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+
+# Render's settings for Party Games (used by the Deploy to Render button and by Render's
+# Blueprints): one free web service, built from the Dockerfile.
+services:
+  - type: web
+    name: party-games
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /ping
+    autoDeploy: true

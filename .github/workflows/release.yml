@@ -1,0 +1,66 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+
+# Builds the laptop app for Windows, Mac (Apple chip and Intel) and Linux whenever a release is
+# published on GitHub, and attaches the four downloads to the release. Each app has Java and
+# cloudflared inside it. The steps themselves are in build-app.sh.
+
+name: Build the laptop apps
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: # a "Run workflow" button in the Actions tab, to try a build without a release
+
+permissions:
+  contents: write # needed to attach the downloads to the release
+
+jobs:
+  build:
+    name: ${{ matrix.download }}
+    strategy:
+      fail-fast: false # if one computer's build fails, still finish the others
+      matrix:
+        include:
+          - runner: windows-latest
+            download: PartyGames-Windows.zip
+            cloudflared: cloudflared-windows-amd64.exe
+          - runner: macos-15
+            download: PartyGames-Mac-Apple-Chip.zip
+            cloudflared: cloudflared-darwin-arm64.tgz
+          - runner: macos-15-intel
+            download: PartyGames-Mac-Intel.zip
+            cloudflared: cloudflared-darwin-amd64.tgz
+          - runner: ubuntu-latest
+            download: PartyGames-Linux.tar.gz
+            cloudflared: cloudflared-linux-amd64
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build the app
+        env:
+          VERSION: ${{ github.event.release.tag_name }}
+          CLOUDFLARED: ${{ matrix.cloudflared }}
+          DOWNLOAD: ${{ matrix.download }}
+        run: bash build-app.sh
+
+      - name: Attach it to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "dist/${{ matrix.download }}" --clobber
+
+      - name: Keep it with this run too
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.download }}
+          path: dist/${{ matrix.download }}

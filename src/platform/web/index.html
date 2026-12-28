@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Tyler Bignell -->
+<!-- Licensed under the MIT License - see LICENSE file for details -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Games</title>
+<!--
+  The phone page every game shares. It handles connecting to the game, joining,
+  the top bar, the instructions popup, transition screens, the "game closed" screen, and
+  the building blocks. The current game's own screens come from its folder:
+  /game/phone.js (and /game/phone.css), which this page loads by itself.
+
+  A game's phone.js sets GAME to an object with:
+    view(s, me)        returns the HTML for the game's current screen
+    subtitle(s, me)    (optional) a small grey line under the title, e.g. "Round 2 of 5"
+    transition(o, s)   (optional) a transition screen between the old (o) and new (s) state
+    help(s, me)        (optional) the instructions popup for the current screen
+    onUpdate(o, s)     (optional) called when a new state arrives, before redrawing
+    timer(s)           (optional) the shared timer: { seconds, left, zero, done } while it should
+                       show, or null (see TIMER below)
+    notes(s)           (optional) a name for the current notes (e.g. "round 3") while the
+                       Notes button should show, or null to hide it. The notes are kept on
+                       the phone only and emptied when the name changes or it hides.
+  It can use anything here: post, action, card, esc, ranked, you, who, icon, ordinal,
+  askConfirm, and the building blocks (scoresCard, playersCard, orderList, tile,
+  countdownBar, wheelTransition, finalScreen...; see the README).
+-->
+<style>
+  /* The Party Games theme: the six colours players can pick first for their icons.
+     Everything that stands out from the background uses one of these. Text on them is
+     white on the darker ones (red, blue, purple) and near-black on the lighter ones
+     (orange, yellow, green). Same colours as platform/Theme.java. */
+  :root { --bg:#14161c; --card:#1f232c; --line:#2c3140; --text:#f2f2f2; --muted:#9aa0ab;
+          --red:#e5484d; --orange:#ff8a1f; --yellow:#ffd60a; --green:#2fbf71; --blue:#3b82f6; --purple:#9b5de5;
+          /* tints: solid colour = you can tap it (a button); a tint = just information (a block) */
+          --yellow-tint:#ffd60a26; --orange-tint:#ff8a1f2e; --purple-tint:#9b5de540;
+          --green-tint:#2fbf712e; --blue-tint:#3b82f633; --red-tint:#e5484d33;
+          --ink-dark:#14161c; --ink-light:#ffffff;
+          --accent:var(--blue); --good:var(--green); --bad:var(--red); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  main { max-width: 600px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.8rem; font-weight: 800; text-align: center; margin: 0 0 4px; }
+  /* a game's logo picture; it reaches a bit past the page edges on purpose */
+  h1 img.logo { display: block; width: calc(100% + 32px); max-width: 640px; height: auto;
+                margin: -6px auto -4px; position: relative; left: 50%; transform: translateX(-50%); }
+  #sub:empty { display: none; } /* no gap under the title before you've joined */
+  .sub { color: var(--muted); margin: 0 0 18px; min-height: 1.2em; text-align: center; }
+  .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .card p:first-child { margin-top: 0; }
+  input[type=text] { width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px;
+                     border: 1px solid #3a3f4b; background: #111318; color: var(--text); }
+  button, .button-label { display: block; width: 100%; padding: 14px; font-size: 1.05rem;
+         font-weight: 600; border: 0; border-radius: 10px; background: var(--accent);
+         color: white; margin-top: 10px; cursor: pointer; text-align: center; font-family: inherit; }
+  /* grey = not active: a button that can't be pressed yet is grey, whatever its colour */
+  button:disabled, button.good:disabled, button.bad:disabled, button.alt:disabled {
+    background: #2c3240; color: #6c7280; cursor: default; }
+  button.good { background: var(--good); color: var(--ink-dark); }
+  button.bad { background: var(--bad); }
+  button.alt { background: var(--purple); }
+  button.secondary-btn { background: #2c3240; }
+  ul.players { list-style: none; padding: 0; margin: 0; }
+  ul.players li { display: flex; justify-content: space-between; align-items: center; padding: 9px 0;
+                  border-bottom: 1px solid var(--line); }
+  ul.players li:last-child { border-bottom: 0; }
+  .big { font-size: 1.3rem; font-weight: 700; } /* a short status line, e.g. "Theme sent!" */
+  /* Headings: a block either has one heading ending in ":" (about one topic), or no heading
+     because what's in it explains itself. Level 1 is a block's (or popup's) main heading;
+     level 2 is a smaller heading inside a block. */
+  .h1 { font-size: 1.3rem; font-weight: 700; margin: 0 0 10px; }
+  .h2 { font-size: 1rem; font-weight: 700; margin: 14px 0 6px; }
+  .h1.section { margin: 4px 0 12px; }
+  .h1 .muted { font-size: .9rem; font-weight: 400; } /* small extra note in a heading, e.g. "(first to 10)" */ /* a heading over something that isn't in a box, e.g. pictures */
+  .muted { color: var(--muted); }
+  .error { color: var(--bad); min-height: 1.2em; }
+  .conn { color: var(--orange); font-weight: 600; } /* "Lost connection... retrying": a heads-up */
+  /* notices are blocks, not buttons, so they're tinted with a border in their colour */
+  .notice { background: var(--orange-tint); border: 2px solid var(--orange); color: var(--text); font-weight: 700;
+            text-align: center; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+  .notice.yellow { background: var(--yellow-tint); border-color: var(--yellow); } /* good news */
+  .notice.warn { text-align: left; font-weight: 500; line-height: 1.5; }
+  .notice-btn { display: inline-block; width: auto; margin: 8px 8px 4px 0; padding: 8px 14px;
+                font-size: .95rem; border-radius: 8px; background: #14161c; color: white;
+                text-decoration: none; font-weight: 700; }
+  .small { font-size: .85rem; }
+  ol.rules { margin: 0; padding-left: 22px; line-height: 1.6; }
+  a.button-label { text-decoration: none; }
+  a.quiet-link { color: var(--muted); }
+  .offscreen { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+  #closed { display: none; position: fixed; inset: 0; z-index: 50; background: #000;
+            flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+            text-align: center; color: #9aa0ab; }
+  #closed.open { display: flex; }
+  #closed-title { font-size: 1.8rem; font-weight: 800; color: #fff; margin: 0 0 8px; }
+  #closed-text { font-size: 1.1rem; margin: 0 0 22px; }
+  #closed-btn { max-width: 280px; }
+  #trans { display: none; position: fixed; inset: 0; z-index: 25; background: var(--bg);
+           flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+           text-align: center; }
+  #trans.open { display: flex; animation: fadein .25s ease-out; }
+  #trans-title { font-size: 2rem; font-weight: 800; margin: 0 0 26px; }
+  #trans-extra:empty { display: none; }
+  #trans-extra { width: 100%; max-width: 360px; margin: -6px 0 26px; }
+  .trans-track { width: 70%; max-width: 300px; height: 8px; border-radius: 4px; background: #2c3240; overflow: hidden; }
+  #trans-bar { height: 100%; width: 100%; background: var(--accent); border-radius: 4px;
+               transform-origin: left; animation: fill 2s linear forwards; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  /* on phone-sized screens, keep the corner buttons from covering the title */
+  @media (max-width: 560px) { body.joined main { padding-top: 62px; } }
+  #leave-btn { position: fixed; top: 14px; left: 14px; width: auto; height: 40px; margin: 0;
+               padding: 0 14px 0 11px; border-radius: 20px; display: none; align-items: center; gap: 6px;
+               font-size: .95rem; font-weight: 700; background: var(--bad); color: white; z-index: 30;
+               box-shadow: 0 2px 8px #0008; }
+  #leave-confirm { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 35;
+                   align-items: center; justify-content: center; padding: 16px; }
+  #leave-confirm.open { display: flex; }
+  #ask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 40;
+         align-items: center; justify-content: center; padding: 16px; }
+  #ask.open { display: flex; }
+  #ask-text:empty { display: none; }
+  /* orange "heads-up" version, e.g. joining as a player who's offline */
+  #ask.orange .help-box { border: 2px solid var(--orange); }
+  #ask.orange #ask-title { color: var(--orange); }
+  button.orange { background: var(--orange); color: var(--ink-dark); }
+  button.leave-yes { background: var(--bad); }
+  button.leave-no { background: #2c3240; }
+  /* gear button (top right): opens this screen's instructions, with the settings under them */
+  #help-btn { position: fixed; top: 14px; right: 64px; width: 40px; height: 40px; margin: 0;
+              padding: 0; border-radius: 50%; display: none; align-items: center; justify-content: center;
+              background: #5a606e; color: white; z-index: 30; box-shadow: 0 2px 8px #0008; }
+  /* Notes button: left of the gear, same size, always grey (a quiet helper). Only shown
+     when the game allows notes. */
+  #notes-btn { position: fixed; top: 14px; right: 114px; width: 40px; height: 40px; margin: 0;
+               padding: 0; border-radius: 50%; display: none; align-items: center; justify-content: center;
+               background: #5a606e; color: white; z-index: 30; box-shadow: 0 2px 8px #0008; }
+  /* the notes cover the whole screen, closed with the same ✕ as the instructions popups.
+     The top bar's buttons hide meanwhile. Sized to the part of the screen above the
+     keyboard (see fitNotes), so the ✕ can't slide off while typing. */
+  #notes { display: none; position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 28;
+           background: var(--bg); flex-direction: column; padding: 14px 16px 16px; }
+  #notes.open { display: flex; }
+  #notes .h1 { margin: 0 0 8px; height: 40px; line-height: 40px; }
+  #notes-text { flex: 1; width: 100%; margin: 12px 0 0; resize: none; font: inherit; font-size: 16px; line-height: 1.5;
+                padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  #notes button.help-x { top: 16px; right: 16px; } /* lined up with the "Notes:" heading */
+  body.notes-open #help-btn, body.notes-open #leave-btn, body.notes-open #me-btn,
+  body.notes-open #notes-btn, body.notes-open #timer-btn, body.notes-open #timer-note { display: none !important; }
+  /* the shared timer (middle of the top bar; see TIMER below): blue = tap to start,
+     yellow = counting down, orange = under 1/6 of the time left, red = time's up */
+  /* centred in the gap between Leave and the notes button (a little left of the middle),
+     so even "9:59" never touches the buttons on a narrow phone */
+  #timer-btn { position: fixed; top: 14px; left: calc(50% - 22px); transform: translateX(-50%); z-index: 30;
+               display: none; align-items: center; justify-content: center; width: auto; min-width: 64px; height: 40px;
+               margin: 0; padding: 0 10px; border-radius: 20px; background: var(--blue); color: white;
+               font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums;
+               box-shadow: 0 2px 8px #0008; }
+  #timer-btn.idle { padding: 0; width: 40px; }
+  #timer-btn.running { background: var(--yellow); color: var(--ink-dark); }
+  #timer-btn.low { background: var(--orange); color: var(--ink-dark); }
+  #timer-btn.zero { background: var(--red); color: white; }
+  /* "Time's up!" right below the timer while it shows the red 0 (information, so tinted;
+     the dark colour under the tint keeps the logo from showing through) */
+  #timer-note { position: fixed; top: 62px; left: calc(50% - 22px); transform: translateX(-50%); z-index: 30;
+                display: none; padding: 6px 14px; border-radius: 10px; white-space: nowrap;
+                border: 2px solid var(--red); background: linear-gradient(var(--red-tint), var(--red-tint)), var(--card);
+                color: white; font-size: .9rem; font-weight: 700; box-shadow: 0 2px 8px #0008; }
+  body.notes-open { overflow: hidden; }
+  #help { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 20;
+          align-items: center; justify-content: center; padding: 16px; }
+  #help.open { display: flex; }
+  .help-box { position: relative; background: var(--card); border-radius: 14px; padding: 20px 18px 16px;
+              max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto; }
+  .help-title { font-size: 1.4rem; font-weight: 800; margin: 0 36px 10px 0; }
+  .help-stage { font-weight: 400; color: var(--muted); } /* the screen it's for, e.g. "Lobby" */
+  .help-list { list-style: decimal; margin: 0 0 12px; padding-left: 20px; line-height: 1.55; }
+  .help-list li { margin-bottom: 6px; }
+  /* the gear's popup: two blocks stacked (Instructions, then Settings), scrolling together.
+     The ✕ sits in the corner of whichever block is on top and closes the whole popup. */
+  .help-stack { position: relative; max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto;
+                display: flex; flex-direction: column; gap: 10px; }
+  .help-stack .help-box { max-height: none; overflow: visible; }
+  .help-stack > .help-x { z-index: 1; }      /* drawn over the block it sits on */
+  .help-stack .help-list { margin-bottom: 0; }
+  .settings button { margin-top: 8px; } /* the toggle buttons (solid green with ✓ = on) */
+
+  /* ===== BUILDING BLOCKS: shared by every game, so they all look like one set =====
+     See "Building blocks" in the README for how to use each one. */
+
+  /* spotlight banner (yellow = look now): big and pulsing for "it's you", e.g.
+     <div class="spotlight">You guess first!</div>; smaller for news about someone else,
+     e.g. <div class="spotlight small">Ben guesses first</div> */
+  .spotlight { background: var(--yellow-tint); border: 2px solid var(--yellow); color: var(--yellow); font-size: 1.8rem;
+               font-weight: 800; text-align: center; padding: 22px 12px; border-radius: 14px; margin-bottom: 14px;
+               animation: pulse 1.2s ease-in-out infinite; }
+  .spotlight.small { color: var(--text); font-size: 1rem; font-weight: 600; text-align: left; padding: 12px 14px;
+                     border-radius: 12px; animation: none; }
+  .spotlight.small .pi { vertical-align: middle; }
+  @keyframes pulse { 50% { transform: scale(1.04); box-shadow: 0 0 24px #ffd60a88; } }
+
+  /* coloured box (information, so tinted): a level 1 heading in the colour with big
+     content under it, e.g. <div class="box yellow"><p class="h1">Theme:</p><div class="box-big">Animals</div></div>.
+     Colours: yellow, purple, orange, green, blue, red (see the colour meanings). */
+  .box { border: 2px solid; border-radius: 14px; padding: 16px; margin-bottom: 14px; text-align: center; color: var(--text); }
+  .box .h1 { margin: 0; }
+  .box-big { font-size: 2rem; font-weight: 800; margin-top: 4px; word-break: break-word; }
+  /* strip: a slimmer box with a level 1 heading and its content on one line, e.g.
+     <div class="strip purple"><span class="h1">Theme:</span> Animals</div> */
+  .strip { border: 2px solid; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 1.3rem; color: var(--text); }
+  .box.yellow, .strip.yellow { background: var(--yellow-tint); border-color: var(--yellow); }
+  .box.purple, .strip.purple { background: var(--purple-tint); border-color: var(--purple); }
+  .box.orange, .strip.orange { background: var(--orange-tint); border-color: var(--orange); }
+  .box.green, .strip.green { background: var(--green-tint); border-color: var(--green); }
+  .box.blue, .strip.blue { background: var(--blue-tint); border-color: var(--blue); }
+  .box.red, .strip.red { background: var(--red-tint); border-color: var(--red); }
+  .box.yellow .h1, .strip.yellow .h1 { color: var(--yellow); }
+  .box.purple .h1, .strip.purple .h1 { color: #c4a3f5; } /* a lighter purple, easier to read on dark */
+  .box.orange .h1, .strip.orange .h1 { color: var(--orange); }
+  .box.green .h1, .strip.green .h1 { color: var(--green); }
+  .box.blue .h1, .strip.blue .h1 { color: #7aa9f7; }     /* a lighter blue, easier to read on dark */
+  .box.red .h1, .strip.red .h1 { color: #f07a7e; }       /* a lighter red, easier to read on dark */
+
+  /* toggle buttons: outlined until picked, then solid, e.g.
+     <button class="good toggle on">✓ Got it!</button> (good = green, bad = red) */
+  button.toggle { background: transparent; border: 2px solid; }
+  button.good.toggle { color: var(--good); border-color: var(--good); }
+  button.bad.toggle { color: var(--bad); border-color: var(--bad); }
+  button.good.toggle.on { background: var(--good); color: var(--ink-dark); }
+  button.bad.toggle.on { background: var(--bad); color: white; }
+
+  /* countdown bar (see countdownBar()): SOLID yellow on purpose, the one exception to
+     "tint = information": it's the one moment nobody should miss */
+  .countdown-bar { background: var(--yellow); color: var(--ink-dark); font-size: 1.7rem; font-weight: 800; line-height: 1.3;
+                   text-align: center; padding: 26px 14px; border-radius: 14px; margin-bottom: 14px;
+                   animation: pulse 1.2s ease-in-out infinite; }
+  .countdown-bar #countdown { font-size: 2.4rem; }
+  .countdown-small { display: block; font-size: 1rem; font-weight: 600; margin-top: 8px; }
+
+  /* order list (see orderList()): a big numbered list, then anyone out (red ✕, no number) */
+  ol.order { margin: 0; padding-left: 24px; font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
+  ol.order li { margin-bottom: 4px; }
+  ol.order li .who, ul.order li .who { vertical-align: middle; }
+  ul.order.out { list-style: none; margin: 0; padding-left: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
+  ul.order.out li { margin-bottom: 4px; }
+  .order-x { display: inline-block; width: 24px; color: var(--red); font-weight: 800; }
+  .rank { display: inline-block; width: 24px; font-weight: 600; } /* "1." before an icon */
+  .order-right { float: right; font-weight: 700; }   /* e.g. points at the far right of a row */
+  .order-right .plus { color: var(--good); }        /* points being added (green = yes) */
+  .order-right .plus.none { color: var(--muted); }  /* nothing added (e.g. a forfeit) */
+
+  /* players with a ✓ once they're done (see playersCard()) */
+  ul.players.three li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  ul.players.three li b { text-align: right; }
+  .check { color: var(--good); font-weight: 800; font-size: 1.2rem; }
+  /* a checkbox with its words beside it (e.g. "Show How to play popups" when joining); the
+     whole row is tappable, and the box is big enough for a thumb */
+  .tick-row { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 2px; cursor: pointer;
+              font-weight: 600; line-height: 1.35; text-align: left; }
+  .tick-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--good); cursor: pointer; }
+  .tick-row .muted { font-weight: 400; font-size: .88rem; }
+
+  /* picture grid (see tile()): one tile per player; "yes" (green) / "no" (red) shades the
+     whole tile with a light wash, e.g. done while guessing. Tap a picture to see it bigger. */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .tile { position: relative; background: var(--card); border-radius: 12px; overflow: hidden; text-align: center; }
+  .tile.yes::after, .tile.no::after { content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; }
+  .tile.yes::after { background: rgba(47, 191, 113, .3); box-shadow: inset 0 0 0 3px var(--green); }
+  .tile.no::after { background: rgba(229, 72, 77, .3); box-shadow: inset 0 0 0 3px var(--red); }
+  .tile img, .tile .hidden { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #0c0d10; }
+  .tile .hidden { display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: var(--muted); }
+  .tile .name { padding: 8px 8px 2px; font-weight: 600; }
+  .tile .name .who { justify-content: center; }
+  .tile .tag { font-size: .85rem; color: var(--muted); padding: 0 8px 10px; }
+  .tile img, img.zoomable { cursor: zoom-in; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 10;
+          flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+  #zoom.open { display: flex; }
+  #zoom img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 8px; }
+  #zoom p { color: white; font-weight: 700; font-size: 1.2rem; margin: 12px 0 0; }
+
+  /* wheel (see wheelTransition()): a loading screen that spins through choices and lands on
+     the one already picked. The middle row is biggest; it fades out at the edges. */
+  .wheel { position: relative; overflow: hidden;
+           -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+           mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+  .wheel::before { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; height: 58px; margin-top: -29px;
+                   border-top: 2px solid var(--purple); border-bottom: 2px solid var(--purple); }
+  .wheel-strip { position: relative; will-change: transform; }
+  .wheel-row { height: 52px; line-height: 52px; font-size: 1.25rem; font-weight: 700; padding: 0 16px;
+               white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform-origin: center; }
+  .wheel-row.landed { color: #c4a3f5; animation: landed .45s ease-out; }
+  @keyframes landed { 40% { transform: scale(1.55); } 100% { transform: scale(1.35); } }
+
+  /* player icons: a coloured circle with the player's initials */
+  .pi { display: inline-flex; align-items: center; justify-content: center; flex: none;
+        width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff;
+        font-size: .82rem; font-weight: 800; line-height: 1; margin-right: 8px; letter-spacing: -.02em; }
+  .pi.two { font-size: .72rem; }
+  .pi.big { width: 34px; height: 34px; font-size: .95rem; }
+  .pi.big.two { font-size: .8rem; }
+  .who { display: inline-flex; align-items: center; min-width: 0; }
+  .who > span:last-child { overflow-wrap: anywhere; }
+  /* your icon: at the far right of the top bar (Leave | timer | notes, gear, you). Tap it to change
+     your name or colour. Only shown once you've joined. */
+  /* the top bar: Leave (left) | timer (middle) | notes, gear, your icon (right) */
+  #me-btn { position: fixed; top: 14px; right: 14px; z-index: 30;
+            display: none; width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%;
+            background: none; box-shadow: 0 2px 8px #0008; }
+  #me-btn .pi { width: 40px; height: 40px; font-size: 1.05rem; } /* keeps its white ring, so it stands out from the buttons (e.g. red next to Leave) */
+  #me-btn .pi.two { font-size: .9rem; }
+  button.pi-btn { display: inline-flex; width: auto; padding: 0; margin: 0; background: none; border-radius: 50%; }
+  /* colour picker: one round swatch per colour */
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  button.swatch { width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 50%;
+                  border: 2px solid #fff; font-weight: 800; font-size: .85rem;
+                  display: inline-flex; align-items: center; justify-content: center; }
+  button.swatch.two { font-size: .7rem; }
+  button.swatch.picked { outline: 3px solid #fff; outline-offset: 3px; }
+  button.swatch.random { background: #2c3240; color: #fff; border-style: dashed; font-size: 1.1rem; }
+  #color-pick { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 36;
+                align-items: center; justify-content: center; padding: 16px; }
+  #color-pick.open { display: flex; }
+  #edit-error:empty { display: none; } /* no gap until there's a problem to show */
+  button.help-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; margin: 0;
+                  padding: 0; border-radius: 50%; background: #2c3240; font-size: 1.1rem; }
+
+  /* ---- START PAGE (online, no room code in the address) ---- */
+  .code-input { text-transform: uppercase; letter-spacing: .3em; text-align: center; font-size: 1.6rem;
+                font-weight: 800; }
+
+  /* ---- HOST PAGE (/KQXT/host) ---- */
+  .host-join { text-align: center; }
+  .host-join img.qr { display: block; width: 100%; max-width: 280px; margin: 8px auto 12px;
+                      border-radius: 12px; background: #fff; padding: 8px; }
+  .host-link { word-break: break-all; font-weight: 700; font-size: 1.05rem; margin: 4px 0 8px; user-select: all; }
+  .room-code { font-size: 2.2rem; font-weight: 800; letter-spacing: .25em; margin: 0 0 6px; }
+  .host-status { color: var(--muted); text-align: center; margin: 0 0 12px; }
+  .host-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .host-buttons button { width: auto; margin: 0; padding: 12px 18px; }
+  /* the Sound switch: a small square speaker, green with sound waves = on, grey with an X = off */
+  .host-buttons button.speaker { width: 48px; height: 48px; padding: 0; display: flex;
+                                 align-items: center; justify-content: center; }
+  .host-player { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin: 0 -10px;
+                 border-radius: 10px; border-left: 6px solid transparent; }
+  .host-player + .host-player { margin-top: 4px; }
+  .host-player.green { background: var(--green-tint); }
+  .host-player.red { background: var(--red-tint); }
+  .host-player.offline { border-left-color: var(--orange); } /* heads-up: that phone has gone quiet */
+  .host-player .info { flex: 1; min-width: 0; }
+  .host-player .info b { display: block; }
+  .host-player .info span { color: var(--muted); font-size: .9rem; }
+  .host-player button.kick { width: 36px; height: 36px; margin: 0; padding: 0; border-radius: 50%;
+                             flex: none; font-size: 1rem; line-height: 1; }
+  .game-pick { display: flex; flex-direction: column; gap: 6px; }
+  .game-pick img { width: 100%; height: auto; }
+  .game-pick .game-title { font-size: 1.6rem; font-weight: 800; text-align: center; margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div id="app"><div class="card">Connecting…</div></div>
+  <p class="error" id="error"></p>
+  <p class="conn" id="conn"></p>
+</main>
+<!-- black screen when the host closes the game (or this tab is from an old game) -->
+<div id="closed" role="alert">
+  <p id="closed-title"></p>
+  <p id="closed-text"></p>
+  <button id="closed-btn" onclick="location.reload()">Join the new game</button>
+  <p id="closed-wait" class="small">If it comes back, this page reconnects by itself.</p>
+</div>
+<!-- short message between stages (2 seconds) -->
+<div id="trans" aria-live="polite">
+  <p id="trans-title"></p>
+  <div id="trans-extra"></div>
+  <div class="trans-track"><div id="trans-bar"></div></div>
+</div>
+<!-- this screen's instructions, with the settings under them. Opens by itself at each new
+     stage (if How to play popups is on) or from the gear; only the X closes it -->
+<div id="help" role="dialog" aria-modal="true">
+  <div class="help-stack">
+    <button class="help-x" onclick="closeHelp()" aria-label="Close">✕</button>
+    <div class="help-box" id="help-part">
+      <p class="help-title">How to play: <span class="help-stage" id="help-title"></span></p>
+      <ol class="help-list" id="help-list"></ol>
+    </div>
+    <div class="help-box settings" id="settings-part">
+      <p class="help-title">Settings:</p>
+      <button class="good toggle" id="set-help" onclick="setHelp(!helpOn)"></button>
+      <button class="good toggle" id="set-loading" onclick="setLoading(!loadingOn)"></button>
+      <button class="good toggle" id="set-awake" onclick="setAwake(!awakeOn)"></button>
+      <button class="good toggle" id="set-sounds" onclick="setSounds(!soundsOn)"></button>
+      <button class="secondary-btn" id="open-host" onclick="location.href = BASE + '/host'" style="display:none">Open host controls</button>
+    </div>
+  </div>
+</div>
+<!-- grey gear in the corner: instructions and settings -->
+<button id="help-btn" onclick="openSettings()" aria-label="How to play and settings">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+</button>
+<!-- the shared timer in the middle of the top bar (only when the game turns it on) -->
+<button id="timer-btn" class="idle" onclick="tapTimer()" aria-label="Timer"></button>
+<div id="timer-note" role="status"></div>
+<!-- your icon at the right of the top bar: tap to change your name or colour -->
+<button id="me-btn" onclick="openColorPicker()" aria-label="Change your name or colour"></button>
+<!-- Notes button (left of the i): a private notepad, e.g. for answers while guessing -->
+<button id="notes-btn" onclick="openNotes()" aria-label="Notes">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/>
+    <path d="M12 6.5v13"/>
+  </svg>
+</button>
+<div id="notes" role="dialog" aria-modal="true" aria-label="Notes">
+  <button class="help-x" onclick="closeNotes()" aria-label="Close notes">✕</button>
+  <p class="h1">Notes:</p>
+  <textarea id="notes-text" placeholder="e.g., Is it a person? Yes" oninput="saveNotes()"></textarea>
+</div>
+<!-- red Leave button in the top-left corner: quit the game, which carries on without you -->
+<button id="leave-btn" onclick="askLeave()" aria-label="Leave the game">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+       stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/>
+  </svg>
+  Leave
+</button>
+<!-- "are you sure?" for the Leave button -->
+<div id="color-pick" role="dialog" aria-modal="true">
+  <div class="help-box">
+    <button class="help-x" onclick="closeColorPicker()" aria-label="Close">✕</button>
+    <p class="h1" style="margin-right:36px">Edit player profile:</p>
+    <p class="h2" style="margin-top:0">Edit name:</p>
+    <input type="text" id="edit-name" maxlength="20" placeholder="Your name"
+           onkeydown="if (event.key === 'Enter') saveName()">
+    <button onclick="saveName()">Save name</button>
+    <p class="error" id="edit-error" style="margin:8px 0 0"></p>
+    <p class="h2">Change colour:</p>
+    <div class="swatches" id="color-pick-swatches"></div>
+  </div>
+</div>
+<!-- "are you sure?" popup any game can use (askConfirm). Used instead of the browser's own
+     confirm box, which always shows the website's address (the Cloudflare link looks scary). -->
+<div id="ask" role="dialog" aria-modal="true">
+  <div class="help-box">
+    <p class="h1" id="ask-title"></p>
+    <p id="ask-text"></p>
+    <button id="ask-yes" onclick="answerAsk(true)"></button>
+    <button class="leave-no" id="ask-no" onclick="answerAsk(false)"></button>
+  </div>
+</div>
+<div id="leave-confirm" role="dialog" aria-modal="true">
+  <div class="help-box">
+    <p class="h1">Leave the game?</p>
+    <p>Your score won't be saved, and the game will carry on without you.
+       You can join again later as a new player.</p>
+    <button class="leave-yes" onclick="leaveGame()">Leave</button>
+    <button class="leave-no" onclick="closeLeave()">Stay</button>
+  </div>
+</div>
+<script>
+/// ROOMS ============================================================================
+// The address says which room (game) this is, e.g. /KQXT/ for players and /KQXT/host for the
+// host page. Every request to the server starts with it (BASE), e.g. /KQXT/state.
+// No code in the address: the start page (online only: Host a game, or type a code).
+const ROOM_MATCH = location.pathname.match(/^\/([A-Za-z]{4})(\/host)?\/?$/);
+const ROOM = ROOM_MATCH ? ROOM_MATCH[1].toUpperCase() : '';
+const BASE = ROOM ? '/' + ROOM : '';
+const HOST_PAGE = !!(ROOM_MATCH && ROOM_MATCH[2]);
+
+// Each browser tab remembers its own player id (for each room), so a refresh doesn't kick
+// you out and you can test with several tabs on one computer.
+const store = {
+  get(k) { try { return sessionStorage.getItem(ROOM + ':' + k); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(ROOM + ':' + k, v); } catch (e) {} },
+  remove(k) { try { sessionStorage.removeItem(ROOM + ':' + k); } catch (e) {} }
+};
+
+// The host's secret key for this room. It arrives after the # in the address (which never
+// leaves the browser), and is kept on this device so the host page still works after a
+// refresh, and the gear can offer "Open host controls" on the player screen.
+const hostStore = {
+  get() { try { return localStorage.getItem('host:' + ROOM); } catch (e) { return null; } },
+  set(k) { try { localStorage.setItem('host:' + ROOM, k); } catch (e) {} }
+};
+(function takeHostKey() {
+  const m = location.hash.match(/key=([0-9a-f]+)/);
+  if (m && ROOM) {
+    hostStore.set(m[1]);
+    history.replaceState(null, '', location.pathname); // keep it out of the address bar
+  }
+})();
+const hostKey = ROOM ? hostStore.get() : null;
+
+let myId = store.get('playerId') || '';
+let state = null;
+let lastKey = '';
+let busy = false;
+// settings last for this visit only (sessionStorage): someone who comes back months later
+// starts fresh, with everything on
+let helpOn = store.get('showHelp') === '1';       // How to play opens by itself (off unless ticked when joining, or turned on in Settings)
+let loadingOn = store.get('showLoading') !== '0'; // loading screens between stages
+let awakeOn = store.get('keepAwake') !== '0';     // keep the screen on while joined
+let soundsOn = store.get('sounds') !== '0';       // this phone plays the chime (if the host's Sound is on)
+// which stage's popup was last shown; remembered, so reloading the page doesn't bring
+// back a popup you already closed
+let helpShownFor = store.get('helpShownFor') || '';
+let GAME = null;          // the current game's screens (set by its phone.js)
+let loadedGame = null;    // which game's phone.js this page has loaded
+
+/// TALKING TO THE SERVER ==========================================================
+// Sends an action to the game. If the connection drops (phone waking up, switching apps,
+// weak signal), it tries again up to 3 more times before giving up. Every action is safe
+// to send twice, so a retry can't undo or repeat anything.
+async function post(path, body, contentType, attempt = 0) {
+  const url = BASE + path + (path.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(myId);
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      body: body === undefined ? '' : body,
+      headers: { 'Content-Type': contentType || 'text/plain; charset=utf-8' }
+    });
+  } catch (e) {
+    if (attempt < 3) {
+      await new Promise(r => setTimeout(r, 1000 * (attempt + 1)));
+      return post(path, body, contentType, attempt + 1);
+    }
+    throw new Error("Couldn't reach the game. Check your connection and try again.");
+  }
+  // on a retry, "that didn't work" usually means the first try already worked
+  if (!res.ok && !(attempt > 0 && res.status === 409)) {
+    throw new Error((await res.text()) || 'Something went wrong.');
+  }
+  return res;
+}
+
+// Asks the server what's going on. Redraws only when something changed.
+// The server holds the question until something changes (or 8 seconds pass), so changes
+// show up the moment they happen and almost nothing is sent while nothing happens.
+let pollCount = 0;   // numbers each check, so a late answer can't undo a newer one
+let knownVersion = -1; // the newest version this page has (the server waits while it's current)
+let heardChimes = null; // the room's chime count last time (a chime plays when it goes up)
+let lastApplied = 0;
+let serverId = null; // which run of the game this page belongs to
+let failedChecks = 0; // checks in a row that couldn't reach the game
+let closed = false;   // showing the black "Game closed" screen
+let closedForGood = false; // it's "This game has ended" (only the button gets out of it)
+
+async function poll(force) {
+  const thisPoll = ++pollCount;
+  const askedFor = myId; // the id this check was sent with
+  try {
+    const since = force ? -1 : knownVersion; // -1: answer straight away
+    const res = await fetch(BASE + '/state?id=' + encodeURIComponent(askedFor) + '&since=' + since,
+                            { cache: 'no-store' });
+    if (!res.ok) throw new Error('game not reachable'); // e.g. Cloudflare's "tunnel closed" page
+    const s = await res.json();
+    if (s.noroom) { showNoRoom(); return; }
+    // Ignore answers that are out of date: a newer check already came back, or this one
+    // was sent before joining (it would wrongly say "not joined" and undo the join).
+    if (thisPoll < lastApplied || askedFor !== myId) return;
+    lastApplied = thisPoll;
+    failedChecks = 0;
+    knownVersion = s.version;
+    hearChime(s);
+
+    // The host restarted the program: this page belongs to a game that no longer exists
+    if (serverId && s.server !== serverId) {
+      const wasPlaying = !!myId;
+      myId = '';
+      store.remove('playerId');
+      serverId = s.server;
+      if (wasPlaying) {
+        showClosed('This game has ended', 'The host started a new game.', true);
+        return;
+      }
+    }
+    serverId = s.server;
+    if (closedForGood) return;           // stay on "This game has ended" until they tap the button
+    if (closed) hideClosed();            // reconnected to the same game after a short drop
+
+    // The host switched to another game: load its screens fresh (you stay joined)
+    const gameName = s.game ? s.game.name : null;
+    if (loadedGame && gameName !== loadedGame) { location.reload(); return; }
+    if (gameName && !loadedGame) { loadGame(s.game); }
+
+    // Kicked: forget this player and go back to the name screen
+    if (s.kicked) {
+      myId = '';
+      store.remove('playerId');
+      showTransition({ title: 'Removed by the host', always: true }); // explains why you're back at the start
+      return poll(true);
+    }
+    if (myId && !s.known) { myId = ''; store.remove('playerId'); } // the game forgot us
+    if (GAME && GAME.onUpdate && state) GAME.onUpdate(state, s);
+    const trans = transitionFor(state, s);
+    state = s;
+    if (trans) showTransition(trans);
+    document.getElementById('conn').textContent = '';
+    updateTimer();
+    keepAwake();      // cheap when nothing changed; lets go after leaving or being removed
+    const key = s.version + ':' + s.me;
+    if (force || key !== lastKey) { lastKey = key; render(); }
+  } catch (e) {
+    // While the screen is off or another app is open, the phone may cut the connection.
+    // That doesn't mean the game closed, so it isn't counted.
+    if (document.hidden) return;
+    failedChecks++;
+    document.getElementById('conn').textContent = 'Lost connection to the game… retrying';
+    // can't reach the game for about 4 seconds: the host has most likely closed it
+    if (failedChecks >= 4 && serverId) {
+      showClosed('Game closed', 'The host has closed the game.', false);
+    }
+  }
+}
+
+// Loads the current game's screens (phone.js) and styles (phone.css) from its folder
+function loadGame(game) {
+  loadedGame = game.name;
+  document.title = game.name;
+  const v = encodeURIComponent(serverId + game.name); // a fresh copy after each restart
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = BASE + '/game/phone.css?v=' + v;
+  document.head.appendChild(css);
+  const js = document.createElement('script');
+  js.src = BASE + '/game/phone.js?v=' + v;
+  js.onload = () => poll(true); // draw the game's screen as soon as it's ready
+  js.onerror = () => showError("Couldn't load the game. Pull down to refresh the page.");
+  document.body.appendChild(js);
+}
+
+// The black screen shown when the game is closed or replaced by a new one
+function showClosed(title, text, newGame) {
+  closed = true;
+  closedForGood = newGame;
+  keepAwake(); // the game's gone: the screen can turn off again
+  closeHelp();
+  document.getElementById('closed-title').textContent = title;
+  document.getElementById('closed-text').textContent = text;
+  document.getElementById('closed-btn').style.display = newGame ? 'block' : 'none';
+  document.getElementById('closed-wait').style.display = newGame ? 'none' : 'block';
+  document.getElementById('closed').classList.add('open');
+}
+
+function hideClosed() {
+  closed = false;
+  document.getElementById('closed').classList.remove('open');
+}
+
+// Runs a button's action: shows any error, then checks the game straight away
+async function action(fn) {
+  if (busy) return;
+  busy = true;
+  showError('');
+  try { await fn(); } catch (e) { showError(e.message); }
+  busy = false;
+  await poll(true);
+}
+
+/// JOINING ==========================================================================
+let chosenColor = -1; // the colour picked on the join screen (-1 = random)
+
+// Before joining: if the name belongs to a player in this game whose phone is offline,
+// ask "is that you?" (orange: joining takes their spot), so nobody takes someone else's
+// spot by accident. Calls go() if they tap Continue (or there's nothing to ask); Rename
+// puts them back in the name box.
+async function checkName(name, box, texts, go) {
+  let result = 'none';
+  try {
+    const res = await fetch(BASE + '/checkname?id=' + encodeURIComponent(myId), { method: 'POST', body: name });
+    if (res.ok) result = await res.text();
+  } catch (e) {
+    // can't check right now: carry on (joining or renaming shows its own error if needed)
+  }
+  const back = () => { const b = document.getElementById(box); b.focus(); b.select(); };
+  if (result.startsWith('rejoin:') && texts.rejoin) {
+    const who = result.slice(7); // the player's name as they spelled it
+    askConfirm({ title: `${who} is in this game`, text: texts.rejoin(who), tone: 'orange',
+                 yes: 'Continue', yesClass: 'orange', no: 'Rename' }, go, back);
+  } else {
+    go();
+  }
+}
+
+async function join() {
+  const name = document.getElementById('name').value.trim();
+  if (!name) { showError('Type your name first.'); return; }
+  checkName(name, 'name', {
+    rejoin: who => `${who} is playing but their phone is offline. If you're ${who}, continue to get your spot back, with your score. If not, pick another name.`
+  }, () => sendJoin(name));
+}
+
+async function sendJoin(name) {
+  // a one-time code, so if the join is sent twice the game knows it's the same person
+  let key = store.get('joinKey');
+  if (!key) {
+    key = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    store.set('joinKey', key);
+  }
+  await action(async () => {
+    const res = await post('/join?key=' + key + '&color=' + chosenColor, name);
+    myId = (await res.json()).id;
+    store.set('playerId', myId);
+    store.remove('joinKey'); // used up: the next join gets a new one
+  });
+}
+
+// Apps like Instagram, Snapchat, Facebook, TikTok and some QR scanners open links in their
+// own built-in browser, which often can't upload photos. Spot those from the browser's
+// name tag (user agent) and tell only those people how to open the page properly.
+function inAppBrowserName() {
+  const ua = navigator.userAgent || '';
+  const apps = [['Instagram', 'Instagram'], ['FBAN', 'Facebook'], ['FBAV', 'Facebook'],
+                ['Snapchat', 'Snapchat'], ['musical_ly', 'TikTok'], ['BytedanceWebview', 'TikTok'],
+                ['Line/', 'LINE'], ['MicroMessenger', 'WeChat'], ['LinkedInApp', 'LinkedIn']];
+  for (const [tag, name] of apps) {
+    if (ua.includes(tag)) return name;
+  }
+  if (/Android/.test(ua) && /; wv\)/.test(ua)) return 'this app';        // Android built-in browser
+  if (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua)) return 'this app'; // iPhone built-in browser
+  return null;
+}
+
+// A warning a game can show where it matters (e.g. before uploading a photo)
+function inAppBrowserWarning() {
+  const app = inAppBrowserName();
+  if (!app) return '';
+  const android = /Android/.test(navigator.userAgent);
+  return `<div class="notice warn">
+    <b>Uploading may not work in ${esc(app)}'s built-in browser.</b><br>
+    ${android
+      ? `<a class="notice-btn" href="${chromeLink()}">Open in Chrome</a>`
+      : 'Tap the <b>…</b> or share button and choose <b>Open in Safari</b> (or Open in browser).'}
+    <button class="notice-btn" onclick="copyLink()">Copy link</button>
+    <span class="small" style="display:block;margin-top:4px">In the new browser, type the same name to get your spot back.</span>
+  </div>`;
+}
+
+// The page to open in a real browser (without anything after the address)
+function gameLink() { return location.origin + location.pathname; }
+
+// Special links that ask the phone to open this page in a real browser:
+// Android: an "intent" link for Chrome. iPhone: Safari's own link (works on recent iPhones).
+function chromeLink() {
+  return 'intent://' + location.host + location.pathname
+       + '#Intent;scheme=' + location.protocol.replace(':', '') + ';package=com.android.chrome;end';
+}
+function safariLink() {
+  return 'x-safari-' + gameLink();
+}
+
+// Tries once, when the page opens, to jump straight into a real browser.
+// It uses a hidden frame: if the app doesn't understand the link, only the hidden frame
+// fails and the game page stays put (showing the "Open this game in your browser" screen).
+function tryOpenInBrowser() {
+  if (!inAppBrowserName() || myId || store.get('triedBrowser')) return;
+  store.set('triedBrowser', '1'); // only try once, so it can't loop
+  setTimeout(() => {
+    try {
+      const frame = document.createElement('iframe');
+      frame.style.display = 'none';
+      frame.src = /Android/.test(navigator.userAgent) ? chromeLink() : safariLink();
+      document.body.appendChild(frame);
+      setTimeout(() => frame.remove(), 2000);
+    } catch (e) {
+      // blocked: the screen explains what to do
+    }
+  }, 300);
+}
+
+// Replaces the join screen inside built-in app browsers, so nobody joins from there
+let continueAnyway = false;
+function openInBrowserScreen() {
+  const app = inAppBrowserName();
+  const android = /Android/.test(navigator.userAgent);
+  return card(`<p class="h1">Open this game in your browser:</p>
+    <p>You're in ${esc(app)}'s built-in browser, which can't upload photos.
+       Open the game in ${android ? 'Chrome' : 'Safari'} to play.</p>
+    ${android
+      ? `<a class="button-label" href="${chromeLink()}">Open in Chrome</a>`
+      : `<a class="button-label" href="${safariLink()}">Open in Safari</a>`}
+    <button class="secondary-btn" onclick="copyLink()">Copy link</button>
+    <p class="muted small" style="margin-bottom:0">If the button doesn't work: tap the
+      <b>${android ? '⋮' : '…'}</b> menu (or the share button) and choose
+      <b>Open in ${android ? 'Chrome' : 'Safari'}</b> or <b>Open in browser</b>.
+      Or tap Copy link and paste it into ${android ? 'Chrome' : 'Safari'}.</p>`)
+    + `<p class="muted small" style="text-align:center">Not inside an app?
+       <a class="quiet-link" href="#" onclick="continueAnyway = true; render(); return false;">Continue anyway</a></p>`;
+}
+
+async function copyLink() {
+  const url = gameLink();
+  try {
+    await navigator.clipboard.writeText(url);
+    showError('Link copied! Paste it into Chrome or Safari.');
+  } catch (e) {
+    prompt('Copy this link and open it in Chrome or Safari:', url);
+  }
+}
+
+/// DRAWING ==========================================================================
+function render() {
+  const app = document.getElementById('app');
+  // keep anything half-typed when the screen redraws
+  const saved = {};
+  app.querySelectorAll('input[type=text], input[type=number]').forEach(i => saved[i.id] = i.value);
+  const focused = document.activeElement ? document.activeElement.id : '';
+
+  app.innerHTML = view(state);
+
+  for (const id in saved) {
+    const el = document.getElementById(id);
+    if (el) el.value = saved[id];
+  }
+  const f = focused && document.getElementById(focused);
+  if (f && f.tagName === 'INPUT') f.focus();
+  updateHelpButton();
+  updateNotes();
+  maybeShowHelp();
+}
+
+// The big title: the game's logo picture if it has one, otherwise (or if the picture
+// can't load) its title as text. While the host is choosing a game: the site's title.
+let titleShown = null; // what's in the title now, so the picture isn't reloaded every second
+function showTitle(s) {
+  const h1 = document.getElementById('title');
+  const title = s.game ? s.game.title : s.site;
+  const logo = s.game && s.game.logo;
+  const want = (logo ? 'logo:' : 'text:') + title;
+  if (titleShown === want || titleShown === 'failed:' + title) return;
+  titleShown = want;
+  if (!logo) { h1.textContent = title; return; }
+  h1.textContent = '';
+  const img = document.createElement('img');
+  img.className = 'logo';
+  img.alt = title;
+  img.onerror = () => { titleShown = 'failed:' + title; h1.textContent = title; }; // fall back to text
+  img.src = BASE + '/game/logo.svg';
+  h1.appendChild(img);
+}
+
+function view(s) {
+  const me = s.me >= 0 ? s.players[s.me] : null;
+  showTitle(s);
+  const ready = GAME && s.game && loadedGame === s.game.name;
+  // your icon sits in the top bar (tap it to change your name or colour); the line under
+  // the title is just the game's subtitle, e.g. "Round 2 of 5"
+  showMyIcon(me || (s.waitingName ? s.waiter : null));
+  document.getElementById('sub').textContent = me && ready && GAME.subtitle ? GAME.subtitle(s, me) : '';
+
+  if (!me) {
+    if (s.waitingName) {
+      return card(`<p class="big">You're in!</p>
+        <p class="muted">A game is in progress. You'll join when the next round starts.</p>`);
+    }
+    if (inAppBrowserName() && !continueAnyway) return openInBrowserScreen();
+    const note = !s.game || s.inLobby ? ''
+        : '<p class="muted">A game is in progress. Join now and you\'ll be added when the next round starts.</p>';
+    if (s.openColors && !s.openColors.includes(chosenColor)) chosenColor = -1; // someone took it
+    return card(`<p class="h1">Create player profile:</p>${note}
+      <p class="h2" style="margin-top:0">Enter name:</p>
+      <input type="text" id="name" maxlength="20" placeholder="Your name"
+             onkeydown="if (event.key === 'Enter') join()" oninput="showTypedInitials()">
+      <p class="h2">Pick colour:</p>
+      <div class="swatches">${joinSwatches(s)}</div>
+      <label class="tick-row">
+        <input type="checkbox" id="join-help" ${helpOn ? 'checked' : ''} onchange="setHelp(this.checked)">
+        <span>Show How to play popups<br><span class="muted">You can change this later in Settings.</span></span>
+      </label>
+      <button onclick="join()">Join</button>`);
+  }
+  if (!s.game) {
+    return card(`<p class="big">You're in!</p>
+      <p class="muted">The host is choosing a game. Keep this page open.</p>`);
+  }
+  if (!ready) return card('<p class="muted" style="margin:0">Loading the game…</p>');
+  return GAME.view(s, me);
+}
+
+/// TRANSITION SCREENS ===============================================================
+// A short full-screen title (2 seconds) between stages, so everyone can tell the game
+// is moving on, e.g. "Time to guess!". Titles only, no second line.
+// A game can return { title, ms, draw(el) } to show the screen for longer (ms) and draw
+// something under the title (e.g. Headbands' theme wheel).
+const TRANSITION_MS = 2000; // how long each transition screen shows (the bar matches it)
+let transitionTimer = null;
+
+function showTransition(t) {
+  if (!loadingOn && !t.always) {
+    // loading screens are turned off: go straight to the next screen
+    maybeShowHelp();
+    return;
+  }
+  clearTimeout(transitionTimer);
+  closeHelp(); // the new stage's instructions show after the transition
+  const ms = t.ms || TRANSITION_MS;
+  const box = document.getElementById('trans');
+  document.getElementById('trans-title').textContent = t.title;
+  const extra = document.getElementById('trans-extra');
+  extra.innerHTML = '';
+  // restart the filling bar
+  const bar = document.getElementById('trans-bar');
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.animation = '';
+  bar.style.animationDuration = ms + 'ms'; // the bar fills in exactly as long as the screen shows
+  box.classList.add('open');
+  if (t.draw) {
+    try { t.draw(extra); } catch (e) { extra.innerHTML = ''; } // a drawing bug never blocks the game
+  }
+  transitionTimer = setTimeout(() => {
+    box.classList.remove('open');
+    extra.innerHTML = '';
+    transitionTimer = null;
+    maybeShowHelp();
+  }, ms);
+}
+
+// Decides whether going from the old state (o) to the new one (s) needs a transition.
+// Joining and the waiting list are handled here; everything else by the game.
+function transitionFor(o, s) {
+  if (!o || s.kicked) return null;
+  // just joined
+  if (o.me < 0 && !o.waitingName) {
+    if (s.me >= 0) {
+      return { title: `Welcome, ${s.players[s.me].name}!` }; // textContent, so no esc()
+    }
+    if (s.waitingName) {
+      return { title: "You're on the wait list" };
+    }
+    return null;
+  }
+  // moved from the wait list into the game
+  if (o.waitingName && s.me >= 0) {
+    return { title: "You're in!" };
+  }
+  if (s.me < 0 || !GAME || !GAME.transition || !s.game || !o.game) return null;
+  return GAME.transition(o, s);
+}
+
+/// INSTRUCTION POPUPS ===============================================================
+// Setting: the instructions open by themselves at each new stage (the toggle in the gear's
+// popup). The gear always shows them either way.
+function setHelp(on) {
+  helpOn = on;
+  store.set('showHelp', on ? '1' : '0');
+  updateSettings();
+  if (on && !document.getElementById('help').classList.contains('open')) {
+    helpShownFor = '';
+    store.remove('helpShownFor');
+    maybeShowHelp();
+  }
+}
+
+// Setting: the short title screens between stages (and the theme wheel)
+function setLoading(on) {
+  loadingOn = on;
+  store.set('showLoading', on ? '1' : '0');
+  updateSettings();
+}
+
+// The toggles: solid green with a ✓ when on, outlined when off
+function updateSettings() {
+  const show = (id, on, label) => {
+    const b = document.getElementById(id);
+    b.classList.toggle('on', on);
+    b.textContent = (on ? '✓ ' : '') + label;
+  };
+  show('set-help', helpOn, 'How to play popups');
+  show('set-loading', loadingOn, 'Loading screens');
+  show('set-awake', awakeOn, 'Keep screen on');
+  show('set-sounds', soundsOn, 'Sounds');
+  document.getElementById('open-host').style.display = hostKey ? '' : 'none'; // only on the host's device
+  document.getElementById('set-awake').style.display = CAN_KEEP_AWAKE ? '' : 'none'; // needs an https link
+}
+
+// Setting: whether this phone plays the chime (see CHIME below)
+function setSounds(on) {
+  soundsOn = on;
+  store.set('sounds', on ? '1' : '0');
+  updateSettings();
+  if (on) unlockSound();
+}
+
+// Setting: keep this phone's screen on while joined (see SCREEN ON below)
+function setAwake(on) {
+  awakeOn = on;
+  store.set('keepAwake', on ? '1' : '0');
+  updateSettings();
+  keepAwake();
+}
+
+// The gear: this screen's instructions (if it has any), then the settings
+function openSettings() {
+  fillHelp(state ? helpFor(state) : null);
+  document.getElementById('help').classList.add('open');
+}
+
+// The gear and Leave buttons only show once you've joined
+function updateHelpButton() {
+  const btn = document.getElementById('help-btn');
+  const joined = state && !state.kicked && (state.me >= 0 || state.waitingName);
+  btn.style.display = joined ? 'flex' : 'none';
+  document.getElementById('leave-btn').style.display = joined ? 'flex' : 'none';
+  document.body.classList.toggle('joined', !!joined); // makes room for the corner buttons
+}
+
+/// SCREEN ON ========================================================================
+// Keeps the phone's screen from turning off while you're in a game (joined or on the waiting
+// list), so nobody misses their turn or has to unlock to see the images. It uses the
+// browser's own "keep screen on" (Screen Wake Lock), which browsers only allow on secure
+// (https) links, as the Cloudflare link and the website are. (If a browser can't do it,
+// the screen just sleeps as normal and the Keep screen on setting is hidden.) Turn it off with that
+// setting. It lets go when you leave, get removed, the game ends, or you switch away (the
+// browser lets go by itself then, and it's asked for again when you come back).
+const CAN_KEEP_AWAKE = 'wakeLock' in navigator && window.isSecureContext;
+let wakeLock = null;       // the browser's screen-on lock while we hold it
+let wakeAsking = false;    // waiting for the browser to answer
+
+function wantAwake() {
+  const joined = (HOST_PAGE && hostKey && hostState && !sessionEnded)
+      || (state && !state.kicked && (state.me >= 0 || state.waitingName));
+  return CAN_KEEP_AWAKE && awakeOn && joined && !closed && !closedForGood
+      && document.visibilityState === 'visible';
+}
+
+async function keepAwake() {
+  if (!wantAwake()) {
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    return;
+  }
+  if (wakeLock || wakeAsking) return;
+  wakeAsking = true;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+    if (!wantAwake()) keepAwake(); // things changed while waiting: let go again
+  } catch (e) {
+    // refused (e.g. battery saver): the screen sleeps as normal; asked again on the next tap
+  }
+  wakeAsking = false;
+}
+document.addEventListener('visibilitychange', keepAwake);
+document.addEventListener('pointerdown', keepAwake, true); // some browsers only allow it after a tap
+
+/// TIMER ============================================================================
+// A shared countdown in the middle of the top bar, e.g. for timed turns. The game turns it
+// on by giving GAME a timer(s) that returns { seconds, left, zero, done } (null = no timer):
+//   seconds: the full time, left: milliseconds left (-1 = not running),
+//   zero: true while it shows a red "0" because time just ran out,
+//   done: (optional) the line shown under it meanwhile (default "Time's up!").
+// Tapping it posts /timer/start (or, while it runs, asks "Stop the timer?" and posts
+// /timer/stop), which the game handles. Every phone shows the same countdown.
+// It counts in seconds ("42") for 60 seconds or less, otherwise in m:ss ("1:30").
+const HOURGLASS = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"
+  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 2h12M6 22h12M7 2v4.5a5 5 0 0 0 2 4L12 12l3-1.5a5 5 0 0 0 2-4V2M7 22v-4.5a5 5 0 0 1 2-4L12 12l3 1.5a5 5 0 0 1 2 4V22"/></svg>`;
+let timerInfo = null;   // what the game said last
+let timerEnd = 0;       // when it runs out, on this phone's clock
+
+function timerFor(s) {
+  if (!s || s.kicked || s.me < 0 || !GAME || !GAME.timer) return null;
+  try { return GAME.timer(s) || null; } catch (e) { return null; }
+}
+
+function updateTimer() {
+  const info = timerFor(state);
+  const was = timerInfo;
+  timerInfo = info;
+  if (info && info.left >= 0) {
+    const end = Date.now() + info.left;
+    if (!was || was.left < 0 || Math.abs(end - timerEnd) > 900) timerEnd = end; // no jitter
+  }
+  if (!info || info.left < 0) closeAsk('timer'); // stopped or ran out: "Stop the timer?" no longer applies
+  drawTimer();
+}
+
+function timerText(secondsLeft, total) {
+  if (total <= 60) return String(secondsLeft);
+  return Math.floor(secondsLeft / 60) + ':' + String(secondsLeft % 60).padStart(2, '0');
+}
+
+function drawTimer() {
+  const btn = document.getElementById('timer-btn');
+  const info = timerInfo;
+  btn.style.display = info ? 'flex' : 'none';
+  const note = document.getElementById('timer-note');
+  const noteText = info && info.zero ? (info.done || "Time's up!") : '';
+  note.style.display = noteText ? 'block' : 'none';
+  if (note.textContent !== noteText) note.textContent = noteText;
+  if (!info) return;
+  const running = info.left >= 0;
+  const left = running ? Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000)) : 0;
+  btn.className = info.zero ? 'zero' : !running ? 'idle'
+                : (left * 6 <= info.seconds ? 'running low' : 'running');
+  const html = info.zero ? timerText(0, info.seconds) : running ? timerText(left, info.seconds) : HOURGLASS;
+  if (btn.innerHTML !== html) btn.innerHTML = html;
+  btn.setAttribute('aria-label', running ? 'Timer: ' + left + ' seconds left' : 'Start the timer');
+}
+setInterval(drawTimer, 200);
+
+function tapTimer() {
+  if (timerInfo && timerInfo.left >= 0) {
+    askConfirm({ title: 'Stop the timer?', tag: 'timer', yes: 'Stop', yesClass: 'bad', no: 'Keep going' },
+               () => action(() => post('/timer/stop')));
+  } else {
+    action(() => post('/timer/start'));
+  }
+}
+
+/// NOTES ============================================================================
+// A private notepad (e.g. the answers you've had while guessing). Kept on this phone only
+// (sessionStorage, so it survives the screen locking or a reload), never sent anywhere.
+// The game says when it's allowed; it's emptied when that ends.
+function notesName() {
+  if (!state || state.kicked || state.me < 0 || !GAME || !GAME.notes) return null;
+  try { return GAME.notes(state) || null; } catch (e) { return null; }
+}
+
+function readNotes() {
+  try { return JSON.parse(sessionStorage.getItem('notes')) || {}; } catch (e) { return {}; }
+}
+
+function updateNotes() {
+  const name = notesName();
+  const saved = readNotes();
+  // only clear once we know we're in the game and the game's screens have loaded: right
+  // after a reload neither is known yet, and that mustn't wipe the notes
+  const inGame = state && !state.kicked && state.me >= 0 && GAME;
+  if (inGame && saved.name && saved.name !== name) {
+    try { sessionStorage.removeItem('notes'); } catch (e) {}
+    document.getElementById('notes-text').value = '';
+  }
+  const btn = document.getElementById('notes-btn');
+  btn.style.display = name ? 'flex' : 'none';
+  if (!name) closeNotes(); // e.g. the round ended while the notes were open
+}
+
+function openNotes() {
+  if (!notesName()) return;
+  closeHelp();
+  const box = document.getElementById('notes-text');
+  box.value = readNotes().text || '';
+  document.getElementById('notes').classList.add('open');
+  document.body.classList.add('notes-open');
+  fitNotes();
+  box.focus();
+}
+
+// When the keyboard opens, phones shrink the visible part of the page (and may scroll it).
+// Fit the notes to what's visible, so the ✕ in the corner stays on screen.
+function fitNotes() {
+  const panel = document.getElementById('notes');
+  const vv = window.visualViewport;
+  if (!panel.classList.contains('open') || !vv) {
+    panel.style.top = panel.style.height = '';
+    return;
+  }
+  panel.style.top = vv.offsetTop + 'px';
+  panel.style.height = vv.height + 'px';
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', fitNotes);
+  window.visualViewport.addEventListener('scroll', fitNotes);
+}
+
+function saveNotes() {
+  const text = document.getElementById('notes-text').value;
+  try { sessionStorage.setItem('notes', JSON.stringify({ name: notesName(), text })); } catch (e) {}
+}
+
+function closeNotes() {
+  const panel = document.getElementById('notes');
+  if (!panel.classList.contains('open')) return;
+  panel.classList.remove('open');
+  document.body.classList.remove('notes-open');
+  document.getElementById('notes-text').blur(); // puts the keyboard away
+  fitNotes();
+}
+
+// Shows the popup when you reach a new stage (once per stage per round).
+// Waits until any transition screen has finished.
+function maybeShowHelp() {
+  if (!helpOn || !state || transitionTimer) return;
+  const info = helpFor(state);
+  if (!info) return;
+  const shownKey = serverId + ':' + info.key; // a restarted game starts fresh
+  if (shownKey === helpShownFor) return;
+  helpShownFor = shownKey;
+  store.set('helpShownFor', shownKey);
+  fillHelp(info);
+  document.getElementById('help').classList.add('open');
+}
+
+// Puts a screen's instructions in the popup (none: just the settings)
+function fillHelp(info) {
+  document.getElementById('help-part').style.display = info ? '' : 'none'; // Settings then moves up, under the ✕
+  if (info) {
+    document.getElementById('help-title').textContent = info.title; // e.g. "How to play: Lobby"
+    document.getElementById('help-list').innerHTML = info.items.map(t => `<li>${t}</li>`).join('');
+  }
+  updateSettings();
+}
+
+function closeHelp() { document.getElementById('help').classList.remove('open'); }
+
+// The instructions for the current screen: the waiting list here, the rest from the game
+function helpFor(s) {
+  if (s.kicked) return null;
+  if (s.me < 0) {
+    if (!s.waitingName) return null; // join screen: no popup
+    return { key: 'WAIT', title: 'Wait list', items: [
+      'A game is already going.',
+      'You\'ll join automatically when the next round starts. Keep this page open.'] };
+  }
+  if (!s.game || !GAME || !GAME.help || loadedGame !== s.game.name) return null;
+  return GAME.help(s, s.players[s.me]);
+}
+
+/// COLOURS ==========================================================================
+// Up to two initials: first letter of the first word, plus the first letter of the last
+// word ("John Smith Clark" is JC). The game works these out too; this copy is only for
+// showing your initials on the join screen while you type.
+function initialsOf(name) {
+  const first = w => { const m = w.match(/[\p{L}\p{N}]/u); return m ? m[0].toUpperCase().charAt(0) : ''; };
+  const words = name.trim().split(/\s+/).filter(w => w);
+  if (!words.length) return '';
+  const out = first(words[0]) + (words.length > 1 ? first(words[words.length - 1]) : '');
+  return out || Array.from(name.trim())[0];
+}
+
+// The swatches on the join screen: Random (picked unless you choose), then the open colours
+function joinSwatches(s) {
+  if (!s.palette) return '';
+  const typed = document.getElementById('name');
+  const init = esc(initialsOf(typed ? typed.value : ''));
+  const two = init.length > 1 ? ' two' : '';
+  return `<button class="swatch random ${chosenColor < 0 ? 'picked' : ''}" onclick="chooseColor(-1)"
+            aria-label="Random colour" title="Random">?</button>`
+    + s.openColors.map(i => { const c = s.palette[i];
+        return `<button class="swatch typed${two} ${chosenColor === i ? 'picked' : ''}" onclick="chooseColor(${i})"
+          style="background:${safeColor(c.hex)};color:${safeColor(c.ink)}" aria-label="${esc(c.name)}"
+          title="${esc(c.name)}">${init}</button>`; }).join('');
+}
+
+function chooseColor(i) { chosenColor = i; render(); }
+
+// Shows your initials on the swatches as you type your name
+function showTypedInitials() {
+  const init = initialsOf(document.getElementById('name').value);
+  document.querySelectorAll('button.swatch.typed').forEach(b => {
+    b.textContent = init;
+    b.classList.toggle('two', init.length > 1);
+  });
+}
+
+// Your icon and name at the top of the screen. The icon opens the Edit player popup.
+// Your icon at the far right of the top bar (hidden until you've joined)
+function showMyIcon(p) {
+  const btn = document.getElementById('me-btn');
+  const html = p ? icon(p) : '';
+  if (btn.innerHTML !== html) btn.innerHTML = html; // only redraw when it changes
+  btn.style.display = html && !(state && state.kicked) ? 'block' : 'none';
+}
+
+// You, whether you're in the game or on the waiting list
+function myself(s) {
+  return s.me >= 0 ? s.players[s.me] : s.waiter;
+}
+
+// Tapping your icon (on any screen): change your name, or pick a new colour
+function openColorPicker() {
+  const s = state;
+  const me = s && myself(s);
+  if (!me || !s.palette) return;
+  document.getElementById('edit-name').value = me.name;
+  document.getElementById('edit-error').textContent = '';
+  fillColorSwatches(s, me);
+  document.getElementById('color-pick').classList.add('open');
+}
+
+// Your colour (ticked) and the colours you could switch to
+function fillColorSwatches(s, me) {
+  const mine = s.palette.findIndex(c => c.hex === me.color);
+  const choices = s.openColors.includes(mine) || mine < 0 ? s.openColors : [mine, ...s.openColors];
+  const two = (me.initials || '').length > 1 ? ' two' : '';
+  document.getElementById('color-pick-swatches').innerHTML = choices.map(i => { const c = s.palette[i];
+    return `<button class="swatch${two} ${i === mine ? 'picked' : ''}" onclick="recolor(${i})"
+      style="background:${safeColor(c.hex)};color:${safeColor(c.ink)}" aria-label="${esc(c.name)}"
+      title="${esc(c.name)}">${esc(me.initials)}</button>`; }).join('');
+}
+
+function closeColorPicker() { document.getElementById('color-pick').classList.remove('open'); }
+
+function recolor(i) {
+  closeColorPicker();
+  action(() => post('/color?c=' + i));
+}
+
+// Saves a new name. Problems (e.g. the name is taken) show in the popup.
+async function saveName() {
+  const name = document.getElementById('edit-name').value.trim();
+  const error = document.getElementById('edit-error');
+  if (!name) { error.textContent = 'Type your name first.'; return; }
+  error.textContent = '';
+  sendName(name, error);
+}
+
+async function sendName(name, error) {
+  try {
+    await post('/rename', name);
+    closeColorPicker();
+    poll(true);
+  } catch (e) {
+    error.textContent = e.message;
+  }
+}
+
+/// LEAVING ==========================================================================
+// Our own "are you sure?" popup, e.g.
+//   askConfirm({ title: 'End the game?', text: '...', yes: 'End game', yesClass: 'bad', no: 'Keep playing' }, () => ...)
+// onYes runs only if they tap the yes button; onNo (optional) if they tap the other one.
+// o.tag (optional) names the question, so closeAsk(tag) can close just that one.
+let askYes = null;
+let askNo = null;
+let askTag = null;
+function askConfirm(o, onYes, onNo) {
+  askTag = o.tag || null;
+  document.getElementById('ask').classList.toggle('orange', o.tone === 'orange'); // heads-up version
+  document.getElementById('ask-title').textContent = o.title;
+  document.getElementById('ask-text').textContent = o.text || '';
+  const yes = document.getElementById('ask-yes');
+  yes.textContent = o.yes || 'Yes';
+  yes.className = o.yesClass || '';
+  document.getElementById('ask-no').textContent = o.no || 'Cancel';
+  askYes = onYes;
+  askNo = onNo || null;
+  document.getElementById('ask').classList.add('open');
+}
+function answerAsk(yes) {
+  document.getElementById('ask').classList.remove('open');
+  const run = yes ? askYes : askNo;
+  askYes = askNo = null;
+  if (run) run();
+}
+// Closes the popup without running either answer, but only if it's asking the question
+// named tag (e.g. a game closing its own "End the game?" once the game has moved on)
+function closeAsk(tag) {
+  if (askTag !== tag) return;
+  document.getElementById('ask').classList.remove('open');
+  askYes = askNo = askTag = null;
+}
+
+function askLeave() { document.getElementById('leave-confirm').classList.add('open'); }
+function closeLeave() { document.getElementById('leave-confirm').classList.remove('open'); }
+
+// Takes this player out; the game carries on for everyone else
+async function leaveGame() {
+  closeLeave();
+  await action(async () => {
+    await post('/leave');
+    myId = '';
+    store.remove('playerId');
+    showTransition({ title: 'You left the game', always: true });
+  });
+}
+
+/// SMALL HELPERS (games use these too) =============================================
+// Players in scoreboard order: highest score first. Tied players are ordered by who
+// reached that score first ("reached" comes from the game); then by who joined first.
+function ranked(s) {
+  return s.players.map((p, i) => ({ p, i }))
+    .sort((a, b) => (b.p.total - a.p.total) || (a.p.reached - b.p.reached) || (a.i - b.i));
+}
+
+/// BUILDING BLOCKS ==================================================================
+// Pieces any game can use, so every game looks like part of the same set. Their styles
+// are under "BUILDING BLOCKS" in the <style> above; the README's "Building blocks"
+// section shows how to use each one.
+
+// A note for a heading, e.g. "(first to 10)": small, grey, normal weight
+function headingNote(text) {
+  return text ? ` <span class="muted">${esc(text)}</span>` : '';
+}
+
+// Everyone's score: name on the left, score on the right, best first.
+// note: optional, after the heading, e.g. "(first to 10)"
+function scoresCard(s, note) {
+  return card(`<p class="h1">Scores:${headingNote(note)}</p>
+    <ul class="players">${ranked(s).map(({ p, i }) =>
+      `<li>${who(s, i)}<b>${p.total}</b></li>`).join('')}</ul>`);
+}
+
+// Everyone and their score, under "Players (n):" (the count, like the lobby's). With isDone,
+// a green ✓ in the middle once they've done their part, e.g. "Players (5):" next to three ✓
+// means two people are still going. Without it (null), just names and scores, for screens
+// that show who's done some other way. note: optional.
+function playersCard(s, isDone, note) {
+  if (!isDone) {
+    return card(`<p class="h1">Players (${s.players.length}):${headingNote(note)}</p>
+      <ul class="players">${ranked(s).map(({ p, i }) => `<li>${who(s, i)}<b>${p.total}</b></li>`).join('')}</ul>`);
+  }
+  return card(`<p class="h1">Players (${s.players.length}):${headingNote(note)}</p>
+    <ul class="players three">${ranked(s).map(({ p, i }) => {
+      const done = isDone(p);
+      return `<li>${who(s, i)}
+           <span class="${done ? 'check' : 'muted'}">${done ? '✓' : '…'}</span>
+           <b>${p.total}</b></li>`;
+    }).join('')}</ul>`);
+}
+
+// A numbered list (e.g. who got it, in order), then anyone out with a red ✕ instead of a
+// number. ranks and outs: lists of player indexes, already in order.
+// right(i): optional HTML at the far right of player i's row (e.g. their points).
+function orderList(s, ranks, outs, emptyText, right) {
+  if (ranks.length + outs.length === 0) return `<p class="muted" style="margin:0">${esc(emptyText || 'Nobody yet')}</p>`;
+  const end = i => right ? `<span class="order-right">${right(i)}</span>` : '';
+  return (ranks.length ? '<ol class="order">' + ranks.map(i => `<li>${end(i)}${who(s, i)}</li>`).join('') + '</ol>' : '')
+       + (outs.length ? '<ul class="order out">' + outs.map(i =>
+           `<li>${end(i)}<span class="order-x">✕</span>${who(s, i)}</li>`).join('') + '</ul>' : '');
+}
+
+// One tile in a picture grid (wrap tiles in <div class="grid">). media: an <img> or e.g.
+// '<div class="hidden">?</div>'. tag: the small grey text under the name.
+// shade: "yes" (green wash) or "no" (red wash), or nothing. nameAfter: optional HTML after
+// the name, e.g. " · 4" (their score). Tapping the picture enlarges it.
+function tile(s, p, i, media, tag, shade, nameAfter) {
+  return `<div class="tile${shade ? ' ' + shade : ''}" data-name="${esc(p.name)}">${media}<div class="name">${who(s, i, '', nameAfter)}</div>
+          <div class="tag">${tag}</div></div>`;
+}
+
+// Full-screen view when a tile's picture (or any <img class="zoomable">) is tapped; tap to close.
+// The caption is the tile's player name, or the image's alt text. If the picture has a
+// data-full address (a tile showing a small copy), the full image is loaded for it.
+document.body.insertAdjacentHTML('beforeend',
+  '<div id="zoom" onclick="this.classList.remove(\'open\')"><img id="zoom-img" alt=""><p id="zoom-caption"></p></div>');
+document.addEventListener('click', e => {
+  const img = e.target.closest('.tile img, img.zoomable');
+  if (!img) return;
+  const t = img.closest('.tile');
+  document.getElementById('zoom-img').src = img.dataset.full || img.src; // tiles show a small copy
+  document.getElementById('zoom-caption').textContent = t ? t.dataset.name : (img.alt || '');
+  document.getElementById('zoom').classList.add('open');
+});
+
+// The big solid-yellow countdown, e.g. countdownBar(s.endsIn, "Everyone's in!<br>Round ends in",
+// "Tap a button below to change your mind."). ms: time left; the number ticks by itself.
+let countdownEnd = 0;
+function countdownBar(ms, title, small) {
+  countdownEnd = Date.now() + ms;
+  return `<div class="countdown-bar">${title}
+            <span id="countdown">${Math.ceil(ms / 1000)}</span>…
+            ${small ? `<span class="countdown-small">${small}</span>` : ''}</div>`;
+}
+setInterval(() => {
+  const el = document.getElementById('countdown');
+  if (el) el.textContent = Math.max(0, Math.ceil((countdownEnd - Date.now()) / 1000));
+}, 200);
+
+// A loading screen with a vertical wheel that spins through choices (e.g. everyone's
+// suggestions, in the order given) and lands on the one the server already picked. Return it from GAME.transition.
+// A choice listed twice comes up twice as often (it had twice the chance). No winner:
+// just the title.
+const WHEEL_SPIN_MS = 2600;  // spinning and slowing down
+const WHEEL_REST_MS = 1100;  // resting on the winner so it can be read
+const WHEEL_ROW = 52;        // px per row
+const WHEEL_ROWS = 5;        // rows that can be seen (the middle one is the winner)
+
+function wheelTransition(title, choices, winner) {
+  if (!winner) return { title };
+  if (!choices.some(t => t.toLowerCase() === winner.toLowerCase())) choices = choices.concat([winner]);
+  return { title, ms: WHEEL_SPIN_MS + WHEEL_REST_MS, draw: el => spinWheel(el, choices, winner) };
+}
+
+function spinWheel(el, choices, winner) {
+  // Like a real wheel: the choices go round in the order given (e.g. the order people
+  // submitted them), the same list repeating, so it's clearly everyone's choices in a row.
+  // It lands on the winner at its place in the list, with 2 more rows of the list after it
+  // so it sits in the middle. A choice listed twice is in the list twice.
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const cycle = choices.slice();
+  const winAt = cycle.findIndex(t => same(t, winner));
+  const strip = [];
+  while (strip.length < 24) strip.push(...cycle);        // a few full turns of the list
+  for (let i = 0; i <= winAt; i++) strip.push(cycle[i]); // then round to the winner
+  strip.push(cycle[(winAt + 1) % cycle.length], cycle[(winAt + 2) % cycle.length]);
+  const stop = strip.length - 3; // the winner's row
+  el.innerHTML = `<div class="wheel" style="height:${WHEEL_ROW * WHEEL_ROWS}px">
+      <div class="wheel-strip">${strip.map(t => `<div class="wheel-row">${esc(t)}</div>`).join('')}</div>
+    </div>`;
+  const stripEl = el.querySelector('.wheel-strip');
+  const rows = [...stripEl.children];
+  const middle = (WHEEL_ROWS - 1) / 2 * WHEEL_ROW;     // where the middle row sits
+  const endY = middle - stop * WHEEL_ROW;               // strip position when it lands
+  const startY = middle - 1 * WHEEL_ROW;
+  stripEl.style.transform = `translateY(${startY}px)`;
+  const t0 = performance.now();
+  const ease = x => 1 - Math.pow(1 - x, 3.2);           // fast at first, slowing to a stop
+  function frame(now) {
+    if (!el.isConnected || !el.contains(stripEl)) return;
+    const x = Math.min(1, (now - t0) / WHEEL_SPIN_MS);
+    const y = startY + (endY - startY) * ease(x);
+    stripEl.style.transform = `translateY(${y}px)`;
+    // the closer a row is to the middle, the bigger and brighter it is
+    rows.forEach((r, i) => {
+      const d = Math.min(2.5, Math.abs(i * WHEEL_ROW + y - middle) / WHEEL_ROW);
+      r.style.transform = `scale(${1.35 - d * 0.3})`;
+      r.style.opacity = String(1 - d * 0.36);
+    });
+    if (x < 1) requestAnimationFrame(frame); else rows[stop].classList.add('landed');
+  }
+  requestAnimationFrame(frame);
+}
+
+// The final scores screen every game shares: the winner (or a tie), the final scores
+// numbered, and the game's button(s) in their own block.
+// buttons: HTML for the game's button(s), e.g. '<button onclick="backToLobby()">Back to lobby</button>'
+function finalScreen(s, buttons) {
+  const order = ranked(s).map(({ p, i }) => ({ name: p.name, total: p.total, i }));
+  const top = order.length ? order[0].total : 0;
+  const winners = order.filter(p => p.total === top).map(p => esc(p.name));
+  const title = winners.length === 1 ? winners[0] + ' wins!' : 'Tie: ' + winners.join(' & ') + '!';
+  // numbered with ties sharing a place, the next place skipping ahead (1, 1, 3), like most
+  // leaderboards. The number sits in its own fixed-width space before the icon.
+  const board = order.map((p, n) => {
+    const place = order.findIndex(q => q.total === p.total) + 1; // first player with that score
+    return `<li>${who(s, p.i, `<span class="rank">${place}.</span>`)}<b>${p.total}</b></li>`;
+  }).join('');
+  return `<div class="spotlight">${title}</div>`
+       + card(`<p class="h1">Final scores:</p><ul class="players">${board}</ul>`)
+       + (buttons ? card(buttons.replace('<button', '<button style="margin-top:0"')) : ''); // own block
+}
+
+
+function card(html) { return `<div class="card">${html}</div>`; }
+
+// Only lets real colour codes into the page (they come from the game, but just in case)
+function safeColor(c) { return /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '#8b93a1'; }
+
+// A player's icon: a coloured circle with their initials. big = the one at the top.
+function icon(p, big) {
+  if (!p || !p.color) return '';
+  const init = p.initials || '';
+  return `<span class="pi${big ? ' big' : ''}${init.length > 1 ? ' two' : ''}" aria-hidden="true"
+    style="background:${safeColor(p.color)};color:${safeColor(p.ink)}">${esc(init)}</span>`;
+}
+
+// A player's icon and name (with "(you)"), for lists. before = text in front, e.g. "1. "
+// A player's icon and name (with "(you)"). before/after: optional HTML around them,
+// e.g. a number in front, or " · 4" (their score) after
+function who(s, i, before, after) {
+  const p = s.players[i];
+  return `<span class="who">${before || ''}${icon(p)}<span>${esc(p.name)}${you(s, i)}${after || ''}</span></span>`;
+}
+
+function you(s, i) { return i === s.me ? ' (you)' : ''; }
+
+function ordinal(n) {
+  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+function esc(text) {
+  return String(text ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+function showError(msg) { document.getElementById('error').textContent = msg; }
+
+// Coming back to the game (screen on again, switched back from another app, signal back):
+// catch up straight away instead of waiting for the next check
+function catchUp() {
+  if (document.hidden || !ROOM || noRoomShown) return; // the start page has nothing to catch up on
+  if (HOST_PAGE) { if (hostKey) hostPoll(); return; }  // the host page has its own screen
+  failedChecks = 0;
+  poll(true);
+}
+document.addEventListener('visibilitychange', catchUp);
+window.addEventListener('pageshow', catchUp);
+window.addEventListener('online', catchUp);
+window.addEventListener('focus', catchUp);
+
+// Keeps asking for news, one question at a time (each waits on the server until something
+// changes). After a failed try it waits a second, so a closed game isn't asked non-stop.
+async function newsLoop() {
+  while (true) {
+    const failedBefore = failedChecks;
+    await poll(false);
+    if (closedForGood || noRoomShown) return;
+    if (failedChecks > failedBefore || document.hidden) await new Promise(r => setTimeout(r, 1000));
+  }
+}
+
+
+/// CHIME ============================================================================
+// A soft five-note chime (G, C, E, G, C, rising and landing on the high C, like a little music
+// box), made by the browser itself, so there's no sound file. It plays on every phone and the
+// host page at the same moment, when the room's chime count goes up (e.g. a turn timer ran
+// out), if the host's Sound switch is on and this phone's Sounds setting is on.
+// Phones only allow sound after a tap on the page, so the first tap anywhere gets it ready.
+// iPhones on silent stay silent; it plays at the phone's media volume.
+const CHIME_NOTES = [392.00, 523.25, 659.25, 783.99, 1046.50]; // G4 C5 E5 G5 C6
+const CHIME_GAP = 0.15;     // seconds between the notes' starts
+const CHIME_LENGTH = 1.1;   // seconds each note rings for
+const CHIME_FADE = 0.28;    // how fast a note fades (smaller = faster)
+const CHIME_LOUDNESS = 0.18; // out of 1: quiet on purpose
+let audio = null;           // the browser's sound maker, once a tap has allowed it
+
+function unlockSound() {
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    // a silent moment, which some phones need before they'll play anything later
+    const silent = audio.createBuffer(1, 1, 22050);
+    const src = audio.createBufferSource();
+    src.buffer = silent;
+    src.connect(audio.destination);
+    src.start(0);
+  } catch (e) {
+    audio = null; // no sound on this browser: the game carries on quietly
+  }
+}
+document.addEventListener('pointerdown', unlockSound, true);
+document.addEventListener('keydown', unlockSound, true);
+
+function playChime() {
+  if (!audio) return;
+  try {
+    if (audio.state === 'suspended') audio.resume();
+    const start = audio.currentTime + 0.05;
+    CHIME_NOTES.forEach((freq, n) => {
+      const t = start + n * CHIME_GAP;
+      // the note: a soft sine tone that starts gently (no click) and fades like a bell
+      note(freq, t, CHIME_LOUDNESS, CHIME_FADE);
+      // a little of its octave, fading faster, for warmth
+      note(freq * 2, t, CHIME_LOUDNESS * 0.18, 0.12);
+    });
+  } catch (e) {
+    // couldn't play: carry on quietly
+  }
+}
+
+function note(freq, t, loud, fade) {
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(loud, t + 0.012);    // 12 ms soft start
+  gain.gain.setTargetAtTime(0, t + 0.012, fade);          // bell-like fade
+  gain.gain.setValueAtTime(gain.gain.value, t + CHIME_LENGTH - 0.05);
+  gain.gain.linearRampToValueAtTime(0, t + CHIME_LENGTH); // no click at the end
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start(t);
+  osc.stop(t + CHIME_LENGTH + 0.02);
+}
+
+// Plays the chime when the room's chime count has gone up since last time
+function hearChime(s) {
+  if (heardChimes !== null && s.chimes > heardChimes && s.sound && (HOST_PAGE || soundsOn)
+      && !document.hidden) {
+    playChime();
+  }
+  heardChimes = s.chimes;
+}
+
+/// NO GAME WITH THIS CODE ===========================================================
+// The room is gone (online rooms close once they've been empty for a while) or the code is
+// wrong.
+let noRoomShown = false;
+function showNoRoom() {
+  if (noRoomShown) return;
+  noRoomShown = true;
+  myId = '';
+  store.remove('playerId');
+  state = null;
+  keepAwake();
+  closeHelp();
+  hideTopBar();
+  document.getElementById('title').textContent = '';
+  document.getElementById('sub').textContent = '';
+  document.getElementById('app').innerHTML = card(`<p class="h1">No game with code ${esc(ROOM)}:</p>
+    <p class="muted">The game may have ended, or the code may be wrong.</p>
+    <button onclick="location.href = '/'">Back to the start</button>`);
+}
+
+// Hides the top bar's buttons (on the start page, the host page and "no game")
+function hideTopBar() {
+  for (const id of ['leave-btn', 'me-btn', 'notes-btn', 'timer-btn', 'timer-note', 'help-btn']) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  }
+}
+
+/// START PAGE (online) ==============================================================
+// The website's front page: Host a game (makes a room and opens its host page), or type a
+// code to join one.
+async function startPage() {
+  hideTopBar();
+  let site = 'PARTY GAMES';
+  try { site = (await (await fetch('/info')).json()).site || site; } catch (e) {}
+  document.getElementById('title').textContent = site;
+  document.title = site;
+  document.getElementById('app').innerHTML =
+    card(`<p class="h1">Join a game:</p>
+      <p class="h2" style="margin-top:0">Enter code:</p>
+      <input type="text" id="join-code" maxlength="4" class="code-input" placeholder="KQXT"
+             autocomplete="off" autocapitalize="characters"
+             onkeydown="if (event.key === 'Enter') joinByCode()">
+      <button onclick="joinByCode()">Join</button>`)
+    + card(`<p class="h1">Host a game:</p>
+      <p class="muted" style="margin-top:0">Get a code and a QR code for your group, and pick a game.
+        You can play too.</p>
+      <button onclick="hostNewGame()">Host a game</button>`);
+}
+
+function joinByCode() {
+  const code = document.getElementById('join-code').value.trim().toUpperCase();
+  if (!/^[A-Z]{4}$/.test(code)) { showError('A code is 4 letters, e.g. KQXT.'); return; }
+  location.href = '/' + code + '/';
+}
+
+async function hostNewGame() {
+  showError('');
+  try {
+    const res = await fetch('/new', { method: 'POST' });
+    if (!res.ok) throw new Error((await res.text()) || "Couldn't make a game. Try again.");
+    const room = await res.json();
+    location.href = '/' + room.code + '/host#key=' + room.key;
+  } catch (e) {
+    showError(e.message.includes('fetch') ? "Couldn't reach the game. Check your connection." : e.message);
+  }
+}
+
+/// HOST PAGE ========================================================================
+// The host's controls (/KQXT/host): the QR code to join, the players (kick), End game,
+// Change game, the game's own buttons, the Sound switch, and picking a game. Only works with
+// the room's secret host key. The host can play too: Join as a player opens the player
+// screen, and the gear there has Open host controls to come back.
+let hostState = null;
+let hostShown = '';        // what's drawn, so the screen only redraws when something changed
+let sessionEnded = false;
+
+async function startHostPage() {
+  hideTopBar();
+  document.title = 'Host - ' + ROOM;
+  if (!hostKey) {
+    document.getElementById('title').textContent = '';
+    document.getElementById('app').innerHTML = card(`<p class="h1">Host controls:</p>
+      <p class="muted">Only the device that started game ${esc(ROOM)} can use its host controls.</p>
+      <button onclick="location.href = BASE + '/'">Join as a player</button>`);
+    return;
+  }
+  await hostPoll();
+  setInterval(hostPoll, 1500); // the players' online/offline changes by itself, so it checks often
+}
+
+function hostUrl(path) {
+  return BASE + '/host' + path + (path.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(hostKey);
+}
+
+async function hostPoll() {
+  if (sessionEnded) return;
+  try {
+    const res = await fetch(hostUrl('/state'), { cache: 'no-store' });
+    const h = await res.json();
+    if (h.noroom) { showNoRoom(); return; }
+    document.getElementById('conn').textContent = '';
+    hostState = h;
+    hearChime(h);
+    keepAwake();
+    drawHost();
+  } catch (e) {
+    document.getElementById('conn').textContent = 'Lost connection to the game… retrying';
+  }
+}
+
+// Runs a host action, then checks straight away
+async function hostDo(path) {
+  showError('');
+  try {
+    const res = await fetch(hostUrl(path), { method: 'POST' });
+    if (!res.ok) showError((await res.text()) || "That didn't work.");
+  } catch (e) {
+    showError("Couldn't reach the game. Check your connection.");
+  }
+  await hostPoll();
+}
+
+// The address players join at: the internet link (laptop), or this website (online)
+function joinLink(h) {
+  if (h.online) return location.origin + BASE + '/';
+  if (h.link && h.link.url && (h.link.status === 'online' || h.link.status === 'unsure')) {
+    return h.link.url + BASE + '/';
+  }
+  return null;
+}
+
+function drawHost() {
+  const h = hostState;
+  if (!h) return;
+  const key = JSON.stringify(h);
+  if (key === hostShown) return;
+  hostShown = key;
+  showTitle(h);
+  document.getElementById('sub').textContent = '';
+
+  let html = hostJoinCard(h);
+  if (h.game) {
+    if (h.game.status) html += `<p class="host-status">${esc(h.game.status)}</p>`;
+    html += card(`<div class="host-buttons">${hostButtons(h)}</div>`);
+  }
+  html += hostPlayersCard(h);
+  if (!h.game) html += hostGamePicker(h);
+  html += card(`<button class="secondary-btn" style="margin-top:0" onclick="location.href = BASE + '/'">Join as a player</button>
+    ${h.online ? '' : `<button class="bad" onclick="askEndSession()">End session</button>`}`);
+  document.getElementById('app').innerHTML = html;
+}
+
+function hostJoinCard(h) {
+  const link = joinLink(h);
+  let status = '';
+  if (!h.online && h.link) {
+    if (h.link.status === 'starting') status = '<div class="notice">Starting the internet link…</div>';
+    if (h.link.status === 'checking') status = '<div class="notice">Checking the internet link works…</div>';
+    if (h.link.status === 'unsure') status = `<div class="notice">Couldn't confirm the link works yet.
+        If phones get an error, wait a minute.</div>`;
+    if (h.link.status === 'failed') {
+      status = `<div class="notice">The internet link didn't start: ${esc(h.link.reason || '')}
+        <button class="orange" onclick="hostDo('/retrylink')">Try again</button></div>`;
+    }
+  }
+  if (!h.online && !h.link) {
+    // the internet link is turned off (Main.USE_INTERNET): only this laptop can open it
+    const here = location.origin + BASE + '/';
+    return card(`<div class="host-join"><p class="h1">Testing on this laptop:</p>
+      <p class="muted">The internet link is off, so only this laptop can join. Open this in 2 or more tabs:</p>
+      <p class="host-link">${esc(here)}</p></div>`);
+  }
+  // testing on the laptop itself works any time, even before (or without) the link
+  const testing = h.online ? '' : `<p class="muted small" style="margin-bottom:0">Testing on this laptop?
+      Open <b>${esc(location.origin + BASE + '/')}</b> in 2 or more tabs.</p>`;
+  if (!link) return card(`<div class="host-join"><p class="h1">Internet link:</p>${status}${testing}</div>`);
+  return card(`<div class="host-join">
+      <p class="h1">Scan to join:</p>
+      ${status}
+      <img class="qr" alt="QR code to join" src="/qr.svg?t=${encodeURIComponent(link)}">
+      ${h.online ? `<p class="h2">Code:</p><p class="room-code">${esc(h.code)}</p>` : ''}
+      <p class="h2">or type:</p>
+      <p class="host-link">${esc(link)}</p>
+      <button class="secondary-btn" onclick="copyJoinLink()">Copy link</button>
+      ${testing}
+    </div>`);
+}
+
+async function copyJoinLink() {
+  const link = joinLink(hostState);
+  try {
+    await navigator.clipboard.writeText(link);
+    showError('Link copied!');
+  } catch (e) {
+    prompt('Copy this link:', link);
+  }
+}
+
+// The host's button classes, from the colour names the game gives (see HostButton)
+const BUTTON_CLASS = { blue: '', green: 'good', red: 'bad', orange: 'orange', purple: 'alt', grey: 'secondary-btn' };
+
+const SPEAKER_ON = `<svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" fill="currentColor">
+  <path d="M10 18.5h5l6.5-5.5v18l-6.5-5.5h-5z"/>
+  <path d="M26.3 17.5a6 6 0 0 1 0 9M28.8 13.5a12 12 0 0 1 0 17" fill="none" stroke="currentColor"
+        stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const SPEAKER_OFF = `<svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" fill="currentColor">
+  <path d="M10 18.5h5l6.5-5.5v18l-6.5-5.5h-5z"/>
+  <path d="M26 18l7 8M33 18l-7 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+function hostButtons(h) {
+  // the Sound switch first: it's always there, so other buttons coming and going never move it
+  let html = `<button class="speaker ${h.sound ? 'good' : 'secondary-btn'}"
+      onclick="hostDo('/sound?to=${h.sound ? 'off' : 'on'}')"
+      title="${h.sound ? 'Sound on: every phone chimes when the timer runs out (tap to turn off)' : 'Sound off (tap to turn on)'}"
+      aria-label="${h.sound ? 'Sound on' : 'Sound off'}">${h.sound ? SPEAKER_ON : SPEAKER_OFF}</button>`;
+  h.game.buttons.forEach((b, i) => {
+    if (!b.visible) return;
+    html += `<button class="${BUTTON_CLASS[b.colour] ?? ''}" onclick="hostButton(${i})">${esc(b.label)}</button>`;
+  });
+  html += `<button class="bad" onclick="hostEndGame()">End game</button>`;
+  if (h.game.inLobby) html += `<button class="secondary-btn" onclick="hostChangeGame()">Change game</button>`;
+  return html;
+}
+
+function hostButton(i) {
+  const b = hostState.game.buttons[i];
+  const go = () => hostDo('/button?i=' + i);
+  if (!b.question) { go(); return; }
+  askConfirm({ title: b.label + '?', text: b.question.replace(/\n/g, ' '), yes: b.label,
+               yesClass: BUTTON_CLASS[b.colour] ?? '', no: 'Cancel' }, go);
+}
+
+function hostEndGame() {
+  askConfirm({ title: 'End game?', text: hostState.game.endQuestion, yes: 'End game', yesClass: 'bad',
+               no: 'Cancel' }, () => hostDo('/end'));
+}
+
+function hostChangeGame() {
+  askConfirm({ title: 'Change game?', text: 'Go back to the game picker? Everyone who has joined stays joined, and their phones wait for the next game.',
+               yes: 'Change game', yesClass: '', no: 'Cancel' }, () => hostDo('/change'));
+}
+
+function hostPlayersCard(h) {
+  const rows = h.players.map(p => `<div class="host-player ${p.shade === 'green' || p.shade === 'red' ? p.shade : ''}${p.offline ? ' offline' : ''}">
+      ${icon(p)}
+      <div class="info"><b>${esc(p.name)}</b><span>${esc(p.status)}</span></div>
+      <button class="bad kick" onclick="hostKick('${esc(p.id)}')" aria-label="Kick ${esc(p.name)}" title="Kick ${esc(p.name)}">✕</button>
+    </div>`).join('');
+  return card(`<p class="h1">Players (${h.players.length}):</p>
+    ${rows || '<p class="muted" style="margin:0">Nobody has joined yet.</p>'}`);
+}
+
+function hostKick(id) {
+  const p = hostState.players.find(q => q.id === id);
+  if (!p) return;
+  askConfirm({ title: `Kick ${p.name}?`, text: `${p.name} is removed from the game, which carries on without them. They can join again as a new player.`,
+               yes: 'Kick', yesClass: 'bad', no: 'Cancel' }, () => hostDo('/kick?player=' + encodeURIComponent(id)));
+}
+
+function hostGamePicker(h) {
+  return h.games.map((g, i) => card(`<div class="game-pick">
+      ${g.logo ? `<img src="/logo/${i}.svg" alt="${esc(g.title)}">` : `<p class="game-title">${esc(g.title)}</p>`}
+      <p class="h2" style="margin:4px 0 0">Description:</p>
+      <p style="margin:0">${esc(g.description)}</p>
+      <button onclick="hostDo('/pick?game=${i}')">Play</button>
+    </div>`)).join('');
+}
+
+function askEndSession() {
+  askConfirm({ title: 'End the session?', text: 'The game closes for everyone, and the internet link stops. To play again, press Run again.',
+               yes: 'End session', yesClass: 'bad', no: 'Cancel' }, async () => {
+    try { await fetch(hostUrl('/endsession'), { method: 'POST' }); } catch (e) {}
+    sessionEnded = true;
+    document.getElementById('app').innerHTML = card(`<p class="h1">Session ended:</p>
+      <p class="muted" style="margin:0">The game has closed. You can close this tab.</p>`);
+  });
+}
+
+/// START ============================================================================
+if (!ROOM) {
+  startPage();
+} else if (HOST_PAGE) {
+  startHostPage();
+} else {
+  tryOpenInBrowser();
+  poll(true).then(newsLoop);
+}
+</script>
+</body>
+</html>
