@@ -260,7 +260,7 @@ After joining, the top of the screen has: **Leave** on the left, the **(Timer)**
 
 ### Chime
 
-When something should chime (in Headbands, a turn timer running out), every phone and the host page play a soft five-note chime at the same moment: G, C, E, G, C, rising and landing on the high C, like a gentle music box, under 2 seconds. The browser makes it (no sound file). It plays if the host's **Sound** switch is on and the phone's own **Sounds** setting is on. Phones only allow sound after a tap on the page (everyone taps Join anyway), iPhones on silent stay silent, and it plays at the phone's media volume. A game makes it happen with `room.chime()`.
+When something should chime (in Headbands, a turn timer running out), every phone and the host page play a soft five-note chime at the same moment: G, C, E, G, C, rising and landing on the high C, like a gentle music box, under 2 seconds. The browser makes it (no sound file): each note starts and ends with a short, smooth fade, so there are no clicks. It plays if the host's **Sound** switch is on and the phone's own **Sounds** setting is on. Phones only allow sound after a tap on the page (everyone taps Join anyway), iPhones on silent stay silent, and it plays at the phone's media volume. A game makes it happen with `room.chime()`.
 
 ### Staying Connected
 

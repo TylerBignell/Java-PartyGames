@@ -1656,11 +1656,15 @@ function note(freq, t, loud, fade) {
   const gain = audio.createGain();
   osc.type = 'sine';
   osc.frequency.value = freq;
+  const rise = 0.012; // 12 ms soft start, so the note doesn't click when it begins
+  const tail = CHIME_LENGTH - 0.05; // when the last, straight fade to silence begins
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(loud, t + 0.012);    // 12 ms soft start
-  gain.gain.setTargetAtTime(0, t + 0.012, fade);          // bell-like fade
-  gain.gain.setValueAtTime(gain.gain.value, t + CHIME_LENGTH - 0.05);
-  gain.gain.linearRampToValueAtTime(0, t + CHIME_LENGTH); // no click at the end
+  gain.gain.linearRampToValueAtTime(loud, t + rise);
+  gain.gain.setTargetAtTime(0, t + rise, fade); // bell-like fade
+  // carry on from exactly where the fade has got to by then (a jump here would click),
+  // then go smoothly to silence before the note stops
+  gain.gain.setValueAtTime(loud * Math.exp(-(tail - rise) / fade), t + tail);
+  gain.gain.linearRampToValueAtTime(0, t + CHIME_LENGTH);
   osc.connect(gain);
   gain.connect(audio.destination);
   osc.start(t);
