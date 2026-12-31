@@ -12,36 +12,47 @@ import java.util.Random;
 /**
  * The colours players can have for their icon (a coloured circle with their initials).
  * <p>
- * They unlock in stages of 6: everyone picks from the first 6 (red, orange, yellow, green,
- * blue, purple) until all 6 are taken, then the next 6 unlock, and so on up to 30.
- * Each stage was chosen to be as different as possible from the colours before it, and
- * every colour is bright enough to stand out on the dark background.
- * If more than 30 people join, colours can repeat (the initials still tell them apart).
+ * There are 30: the six main colours (red, orange, yellow, green, blue and purple, the
+ * colours of the whole project) and 24 extras, picked to look good on the dark background
+ * and to be as different from each other and from the main six as possible. There's no
+ * white, black or grey: those mean "background", "outline" and "off".
+ * <p>
+ * The colour picker always offers 6 colours: every free main colour first, then extras.
+ * Each extra on offer is the one that looks most different from every colour in use and on
+ * offer, so whoever joins next always gets colours that stand apart from everyone else's.
+ * When someone takes a colour, one more extra appears at the end; when a main colour is
+ * freed (its player left or changed colour), it comes back in its usual place and the
+ * newest extra drops off. If more than 30 people join, colours can repeat.
  * <p>
  * Colours are only kept while the program runs, so everyone picks fresh each game night.
  */
 public final class PlayerColors {
     /// CLASS ATTRIBUTES ===================================================================
-    public static final int PER_STAGE = 6;
+    public static final int MAIN = 6;     // the main colours: always offered first
+    public static final int OFFERED = 6;  // how many colours the picker shows
 
-    // {name, colour}, in the order they unlock
+    // {name, colour}: the main six, then the extras. The extras were picked to look as
+    // different as possible from the main six and from each other (at least 0.1 apart as the
+    // eye sees colour), while staying bright, clear colours (no neon, no muddy browns).
     private static final String[][] COLORS = {
-        // stage 1
-        {"Red", "#e5484d"}, {"Orange", "#ff8a1f"}, {"Yellow", "#ffd60a"},
-        {"Green", "#2fbf71"}, {"Blue", "#3b82f6"}, {"Purple", "#9b5de5"},
-        // stage 2
-        {"Cyan", "#1ae0ff"}, {"Pink", "#ff4dac"}, {"Lime", "#94ff1a"},
-        {"Light blue", "#b2ccff"}, {"Copper", "#b26634"}, {"Light pink", "#eec4dd"},
-        // stage 3
-        {"Cream", "#e0eec4"}, {"Peach", "#ffd1b2"}, {"Gold", "#b29034"},
-        {"Aqua", "#1affe0"}, {"Ocean", "#3499b2"}, {"Olive", "#99b234"},
-        // stage 4
-        {"Salmon", "#ec9993"}, {"Lilac", "#d493ec"}, {"White", "#f2f2f2"},
-        {"Teal", "#34b2a1"}, {"Ice", "#bef4f0"}, {"Sky", "#4db8ff"},
-        // stage 5
-        {"Mint", "#1aff94"}, {"Flame", "#ff571a"}, {"Lemon", "#f6ff80"},
-        {"Apricot", "#f2b55a"}, {"Magenta", "#ff1aff"}, {"Periwinkle", "#9393ec"},
+        {"Red", "#e94b4d"}, {"Orange", "#fd8a1c"}, {"Yellow", "#fcd21c"},
+        {"Green", "#1bc87c"}, {"Blue", "#3672e9"}, {"Purple", "#b97bfd"},
+        {"Blush", "#ff9cb3"}, {"Rose", "#d68585"}, {"Brick", "#ad6351"},
+        {"Peach", "#feb98b"}, {"Old gold", "#b3a90f"}, {"Olive", "#73833a"},
+        {"Lime", "#89d000"}, {"Grass", "#30a100"}, {"Mint", "#a8db9d"},
+        {"Spring green", "#7ef962"}, {"Turquoise", "#0bdac9"}, {"Teal", "#43b2ac"},
+        {"Aqua", "#6cf6fd"}, {"Ocean", "#1b8fa5"}, {"Sky", "#22b8fb"},
+        {"Periwinkle", "#768edc"}, {"Lavender", "#b6adf3"}, {"Violet", "#914de6"},
+        {"Mauve", "#8c69a7"}, {"Orchid", "#f791fd"}, {"Cotton candy", "#fec0f7"},
+        {"Heather", "#c66eb4"}, {"Fuchsia", "#c72da2"}, {"Hot pink", "#ff71bb"},
     };
+    // each colour as the eye sees it (OKLab), for measuring how different two colours look
+    private static final double[][] LAB = new double[COLORS.length][];
+    static {
+        for (int i = 0; i < COLORS.length; i++) {
+            LAB[i] = oklab(COLORS[i][1]);
+        }
+    }
     public static final String DARK_INK = "#14161c";  // initials on light colours
     public static final String LIGHT_INK = "#ffffff"; // initials on darker colours
 
@@ -65,7 +76,7 @@ public final class PlayerColors {
 
     /**
      * @param index a colour's number (0 = red).
-     * @return its colour code, e.g. "#e5484d".
+     * @return its colour code, e.g. "#e94b4d".
      */
     public static String hex(int index) {
         return COLORS[index][1];
@@ -84,7 +95,7 @@ public final class PlayerColors {
     /**
      * The colour for text on top of any colour: white on darker colours (where it's
      * easy to read, at least 3:1 contrast), otherwise near-black.
-     * @param h the colour, e.g. "#3b82f6".
+     * @param h the colour, e.g. "#3672e9".
      * @return DARK_INK or LIGHT_INK.
      */
     public static String inkFor(String h) {
@@ -94,7 +105,7 @@ public final class PlayerColors {
 
     /**
      * One part of a colour (red, green or blue) as the eye sees its brightness.
-     * @param hex e.g. "#e5484d".
+     * @param hex e.g. "#e94b4d".
      * @param at where the part starts in the text (1, 3 or 5).
      * @return 0 (none) to 1 (full).
      */
@@ -104,10 +115,23 @@ public final class PlayerColors {
     }
 
     /**
-     * The colours someone can pick right now: the free colours in the first stage that
-     * still has any (earlier stages are all taken). If every colour is taken, all of them.
+     * How different two colours look: the distance between them as the eye sees colour
+     * (OKLab). Around 0.1 is clearly different; 0.02 is hard to tell apart.
+     * @param a a colour's number.
+     * @param b another colour's number.
+     * @return the distance.
+     */
+    public static double difference(int a, int b) {
+        double dl = LAB[a][0] - LAB[b][0], da = LAB[a][1] - LAB[b][1], db = LAB[a][2] - LAB[b][2];
+        return Math.sqrt(dl * dl + da * da + db * db);
+    }
+
+    /**
+     * The colours someone can pick right now: every free main colour, then the extras that
+     * look most different from everything in use and on offer, up to 6 in all. If every
+     * colour is taken, all of them (colours repeat).
      * @param everyone everyone who has joined (playing or waiting).
-     * @return the colours' numbers.
+     * @return the colours' numbers, main colours first.
      */
     public static List<Integer> open(Collection<Player> everyone) {
         boolean[] used = new boolean[COLORS.length];
@@ -117,12 +141,34 @@ public final class PlayerColors {
             }
         }
         List<Integer> open = new ArrayList<>();
-        for (int stage = 0; stage * PER_STAGE < COLORS.length && open.isEmpty(); stage++) {
-            for (int i = stage * PER_STAGE; i < Math.min((stage + 1) * PER_STAGE, COLORS.length); i++) {
-                if (!used[i]) {
-                    open.add(i);
+        for (int i = 0; i < MAIN; i++) {
+            if (!used[i]) {
+                open.add(i);
+            }
+        }
+        // add extras one at a time, each the farthest from everything in use or already offered
+        while (open.size() < OFFERED) {
+            int best = -1;
+            double bestGap = -1;
+            for (int i = MAIN; i < COLORS.length; i++) {
+                if (used[i] || open.contains(i)) {
+                    continue;
+                }
+                double gap = Double.MAX_VALUE;
+                for (int j = 0; j < COLORS.length; j++) {
+                    if (used[j] || open.contains(j)) {
+                        gap = Math.min(gap, difference(i, j));
+                    }
+                }
+                if (gap > bestGap) {
+                    bestGap = gap;
+                    best = i;
                 }
             }
+            if (best < 0) {
+                break; // no free extras left
+            }
+            open.add(best);
         }
         if (open.isEmpty()) {
             for (int i = 0; i < COLORS.length; i++) {
@@ -133,8 +179,9 @@ public final class PlayerColors {
     }
 
     /**
-     * A random colour for someone who didn't pick one: one of the open colours.
-     * If every colour is taken, one of the least used ones.
+     * A random colour for someone who didn't pick one: one of the free main colours if there
+     * are any, otherwise one of the extras on offer. If every colour is taken, one of the
+     * least used ones.
      * @param everyone everyone who has joined.
      * @param random the random generator.
      * @return the colour's number.
@@ -156,15 +203,44 @@ public final class PlayerColors {
                     least.add(i);
                 }
             }
-            open = least;
+            return least.get(random.nextInt(least.size()));
         }
-        return open.get(random.nextInt(open.size()));
+        List<Integer> main = new ArrayList<>();
+        for (int i : open) {
+            if (i < MAIN) {
+                main.add(i);
+            }
+        }
+        List<Integer> from = main.isEmpty() ? open : main;
+        return from.get(random.nextInt(from.size()));
+    }
+
+    /**
+     * A colour as the eye sees it: OKLab (lightness, green-red, blue-yellow).
+     * @param hex e.g. "#e94b4d".
+     * @return {L, a, b}.
+     */
+    private static double[] oklab(String hex) {
+        double r = linear(hex, 1), g = linear(hex, 3), b = linear(hex, 5);
+        double l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        double m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        double s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return new double[] {
+            0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+        };
+    }
+
+    private static double linear(String hex, int at) {
+        double c = Integer.parseInt(hex.substring(at, at + 2), 16) / 255.0;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     }
 
     /**
      * The palette and which colours can be picked now, as JSON for the phones' colour picker.
      * @param everyone everyone who has joined.
-     * @return e.g. ,"palette":[{"name":"Red","hex":"#e5484d","ink":"#ffffff"},...],"openColors":[0,1,2]
+     * @return e.g. ,"palette":[{"name":"Red","hex":"#e94b4d","ink":"#ffffff"},...],"openColors":[0,1,2]
      */
     static String pickerJson(Collection<Player> everyone) {
         StringBuilder sb = new StringBuilder(",\"palette\":[");

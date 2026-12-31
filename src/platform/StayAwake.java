@@ -89,9 +89,4 @@ public final class StayAwake {
         }
         return null;
     }
-
-    /** @return true while the laptop is being kept awake. */
-    public static synchronized boolean isOn() {
-        return helper != null && helper.isAlive();
-    }
 }

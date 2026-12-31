@@ -4,7 +4,7 @@
 # Builds Party Games and runs the online version (the website), e.g. on Render.
 
 # 1. Build: compile the Java code, and copy the other files the game reads (the phone page,
-#    each game's phone.js, phone.css and logo.svg) next to it
+#    each game's phone.js, phone.css, logo.svg and screen.svg) next to it
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
 COPY src ./src

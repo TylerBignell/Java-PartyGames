@@ -17,6 +17,10 @@ public class Player {
     private long lastSeen;      // last time their phone checked in (for "offline" on the host list)
     private String joinKey;     // one-time code from the phone, so a repeated join isn't a new player
     private int color = -1;     // their icon's colour (see PlayerColors)
+    // the session: their points in each game type this session, e.g. {"HEADBANDS": 14, "MAP QUIZ": 22},
+    // added to with every round's points, and kept until the session ends (even if they leave)
+    private final java.util.LinkedHashMap<String, Integer> session = new java.util.LinkedHashMap<>();
+    private String sessionGame;  // the game type their points go to now, e.g. "HEADBANDS" (null: none)
 
     ///CONSTRUCTORS ===================================================================
     /**
@@ -38,6 +42,33 @@ public class Player {
         this.lastSeen = from.lastSeen;
         this.joinKey = from.joinKey;
         this.color = from.color;
+        this.session.putAll(from.session);
+    }
+
+    /**
+     * Says which game type their points go to in the session scores (the room sets it when
+     * they join a game).
+     * @param game the game's title, e.g. "MAP QUIZ".
+     */
+    public void setSessionGame(String game) {
+        this.sessionGame = game;
+    }
+
+    /**
+     * Puts them in this game type's session scores with 0 points if they aren't yet, e.g. when
+     * a round ends and they scored nothing (they still played, so they rank).
+     */
+    public void joinSession() {
+        if (this.sessionGame != null) {
+            this.session.putIfAbsent(this.sessionGame, 0);
+        }
+    }
+
+    /**
+     * @return their session points in each game type they've played, e.g. {"HEADBANDS": 14}.
+     */
+    public java.util.Map<String, Integer> getSession() {
+        return java.util.Collections.unmodifiableMap(this.session);
     }
 
     /**
@@ -47,8 +78,22 @@ public class Player {
      *              be ordered by who reached that score first.
      */
     public void addPoints(int points, long order) {
+        this.addPoints(points, order, points);
+    }
+
+    /**
+     * Adds points to the total, and a (possibly different) number to their session score for
+     * this game type, e.g. MAP QUIZ with Land scoring: km² for the game, 1 a country for the session.
+     * @param points how many for the game.
+     * @param order see addPoints(points, order).
+     * @param sessionPoints how many for the session.
+     */
+    public void addPoints(int points, long order, int sessionPoints) {
         this.totalScore += points;
         this.reachedAt = order;
+        if (this.sessionGame != null) {
+            this.session.merge(this.sessionGame, sessionPoints, Integer::sum);
+        }
     }
 
     /**

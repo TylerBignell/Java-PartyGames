@@ -2,6 +2,7 @@
 // Licensed under the MIT License - see LICENSE file for details
 
 import games.headbands.HeadbandsGame;
+import games.mapquiz.MapQuizGame;
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
@@ -31,18 +32,15 @@ import platform.StayAwake;
  */
 class Main {
     /// CLASS ATTRIBUTES ===================================================================
-    // reassign these to fit your specifications
     static final String TITLE = "PARTY GAMES"; // shown on the game picker (each game has its own title)
     static final int PORT = 80;                // laptop: 80 means the address has no port number
     static final int BACKUP_PORT = 7070;       // laptop: used if port 80 is taken or not allowed
-    static final boolean USE_INTERNET = true;  // laptop: share over the internet with Cloudflare
-    static final String CLOUDFLARED = "";      // laptop: leave blank to find it, or the full path to cloudflared
-    static final boolean OPEN_BROWSER = true;  // laptop: open the host page by itself
 
     // every game the host can pick, in the order they show on the game picker.
     // To add a game: make its folder in src/games, then add it here.
     static final List<Supplier<Game>> GAMES = List.of(
-            HeadbandsGame::new
+            HeadbandsGame::new,
+            MapQuizGame::new
     );
 
     /// METHODS ===================================================================
@@ -57,18 +55,13 @@ class Main {
         server.start();
         String here = "http://localhost" + (server.getPort() == 80 ? "" : ":" + server.getPort());
 
-        InternetLink link = null;
-        if (USE_INTERNET) {
-            link = new InternetLink(CLOUDFLARED, server.getPort());
-            server.setLink(link);
-            link.start();
-        }
-        final InternetLink running = link;
+        // the free Cloudflare link, so players can join from anywhere
+        InternetLink link = new InternetLink(server.getPort());
+        server.setLink(link);
+        link.start();
         server.setOnEndSession(() -> {
             System.out.println("The host ended the session.");
-            if (running != null) {
-                running.stop();
-            }
+            link.stop();
             System.exit(0);
         });
 
@@ -82,9 +75,7 @@ class Main {
         System.out.println("Host page: " + hostPage);
         System.out.println("Testing on this laptop: open " + here + "/" + room.getCode()
                 + "/ in 2 or more browser tabs (one per player).");
-        if (OPEN_BROWSER) {
-            openBrowser(hostPage);
-        }
+        openBrowser(hostPage);
     }
 
     /**

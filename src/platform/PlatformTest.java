@@ -18,9 +18,10 @@ class PlatformTest {
         Room room;
         boolean playing;
         int ended; // how many times the host pressed End game
+        String title = "TINY"; // (two games with different titles: two game types in the session scores)
 
         @Override public String getName() {return "Tiny";}
-        @Override public String getTitle() {return "TINY";}
+        @Override public String getTitle() {return this.title;}
         @Override public String getDescription() {return "A test game";}
         @Override public String getFolder() {return "games/tiny";}
         @Override public boolean hasLogo() {return false;}
@@ -38,10 +39,11 @@ class PlatformTest {
         @Override public void writeState(StringBuilder json, Player viewer) {
             json.append(",\"state\":").append(Json.text(this.playing ? "PLAYING" : "LOBBY"));
         }
-        @Override public String getHostStatus() {return this.playing ? "Playing" : "Lobby";}
         @Override public PlayerStatus getStatus(Player p) {return new PlayerStatus("Here", PlayerStatus.GREEN);}
+        @Override public String getHostStatus() {return this.playing ? "Playing" : "";}
         @Override public List<HostButton> getHostButtons() {return List.of();}
         @Override public String getEndGameQuestion() {return "End?";}
+        @Override public String getEndGameLabel() {return "End game";}
         @Override public void hostEndGame() {this.ended++; this.playing = false;}
         @Override public Response handle(Request r, Player p) {
             if (p == null) {
@@ -93,7 +95,7 @@ class PlatformTest {
         String json = room.stateJson(a);
         assertTrue(json.contains("\"game\":{\"name\":\"Tiny\",\"title\":\"TINY\",\"logo\":false}"));
         assertTrue(json.contains("\"me\":0"));
-        assertTrue(json.contains("{\"name\":\"A\",\"total\":0,\"reached\":0,\"color\":"));
+        assertTrue(json.contains("{\"name\":\"A\",\"total\":0,\"reached\":0,\"party\":{\"points\":0,\"results\":[]},\"color\":"));
         assertTrue(json.contains("\"initials\":\"A\",\"tiny\":true}"));
         assertTrue(json.contains("\"state\":\"LOBBY\""));
         assertEquals("Here", room.hostList().get(0)[2]);
@@ -165,26 +167,80 @@ class PlatformTest {
         assertEquals("\uD83D\uDE00", Text.initials("\uD83D\uDE00"));   // an emoji name shows the emoji
     }
 
-    /// The first 6 colours are used first; the next 6 only unlock once those are all taken
+    /// The picker always offers 6 colours: the free main colours first, then the extras that
+    /// look most different from everyone's; a freed main colour comes back first
     @org.junit.jupiter.api.Test
-    void testColourStages() {
+    void testColourPicker() {
         Room room = new Room("PARTY");
+        assertEquals(List.of(0, 1, 2, 3, 4, 5), PlayerColors.open(room.getPlayers())); // the main six
         java.util.HashSet<Integer> used = new java.util.HashSet<>();
         for (int i = 0; i < 6; i++) {
+            List<Integer> before = PlayerColors.open(room.getPlayers());
+            assertEquals(6, before.size());
             String id = room.join("P" + i);                  // random colours
             int c = room.find(id).getColor();
-            assertTrue(c >= 0 && c < 6);                     // always from stage 1
+            assertTrue(c >= 0 && c < 6);                     // random picks a main colour first
             assertTrue(used.add(c));                         // never a repeat
+            List<Integer> after = PlayerColors.open(room.getPlayers());
+            assertEquals(6, after.size());                   // still 6 on offer
+            assertFalse(after.contains(c));
+            // the extras already on offer stay, in order, and one more is added at the end
+            List<Integer> extrasBefore = before.stream().filter(x -> x >= 6).toList();
+            List<Integer> extrasAfter = after.stream().filter(x -> x >= 6).toList();
+            assertEquals(extrasBefore, extrasAfter.subList(0, extrasBefore.size()));
         }
-        assertEquals(List.of(6, 7, 8, 9, 10, 11), PlayerColors.open(room.getPlayers())); // stage 2 open
+        assertTrue(PlayerColors.open(room.getPlayers()).stream().allMatch(x -> x >= 6)); // only extras now
         String seventh = room.join("P6");
         assertTrue(room.find(seventh).getColor() >= 6);
 
-        // someone leaves: their stage 1 colour is the only one offered again
-        Player first = room.getPlayers().get(0);
-        int freed = first.getColor();
-        room.leave(first.getId());
-        assertEquals(List.of(freed), PlayerColors.open(room.getPlayers()));
+        // each extra offered is the one farthest from everything in use or already offered
+        List<Integer> offer = PlayerColors.open(room.getPlayers());
+        java.util.HashSet<Integer> inPlay = new java.util.HashSet<>();
+        room.getPlayers().forEach(p -> inPlay.add(p.getColor()));
+        int first = offer.get(0);
+        double gap = inPlay.stream().mapToDouble(x -> PlayerColors.difference(first, x)).min().orElse(0);
+        for (int i = 6; i < PlayerColors.count(); i++) {
+            final int k = i;
+            if (!inPlay.contains(k)) {
+                double g = inPlay.stream().mapToDouble(x -> PlayerColors.difference(k, x)).min().orElse(0);
+                assertTrue(g <= gap + 1e-9);
+            }
+        }
+
+        // someone takes an extra on offer: the other colours on offer stay (their order can
+        // shift), and one more is added at the end: the one most different from everything in
+        // use and on offer
+        for (int i = 0; i < 5; i++) {
+            List<Integer> before = PlayerColors.open(room.getPlayers());
+            int pick = before.get(2);
+            room.joinPlayer("X" + i, null, pick);
+            List<Integer> after = PlayerColors.open(room.getPlayers());
+            List<Integer> kept = new java.util.ArrayList<>(before);
+            kept.remove(Integer.valueOf(pick));
+            assertEquals(new java.util.HashSet<>(kept), new java.util.HashSet<>(after.subList(0, 5)));
+            java.util.HashSet<Integer> taken = new java.util.HashSet<>(kept);
+            room.getPlayers().forEach(p -> taken.add(p.getColor()));
+            int added = after.get(5);
+            double addedGap = taken.stream().mapToDouble(x -> PlayerColors.difference(added, x)).min().orElse(0);
+            for (int k = 6; k < PlayerColors.count(); k++) {
+                final int c = k;
+                if (!taken.contains(c)) {
+                    assertTrue(taken.stream().mapToDouble(x -> PlayerColors.difference(c, x)).min().orElse(0) <= addedGap + 1e-9);
+                }
+            }
+        }
+
+        // someone with a main colour leaves: it's offered again, first, and the newest extra drops
+        Player p0 = room.getPlayers().get(0);
+        int freed = p0.getColor();
+        List<Integer> extras = PlayerColors.open(room.getPlayers());
+        room.leave(p0.getId());
+        List<Integer> now = PlayerColors.open(room.getPlayers());
+        assertEquals(freed, (int) now.get(0));
+        assertEquals(6, now.size());
+        assertEquals(extras.subList(0, 5), now.subList(1, 6));
+        int random = PlayerColors.random(room.getPlayers(), new java.util.Random(3));
+        assertEquals(freed, random);                         // random takes the main colour
     }
 
     /// Picking a colour that's taken (or not unlocked yet) doesn't join; picking an open one does
@@ -197,7 +253,11 @@ class PlatformTest {
         Room.JoinResult b = room.joinPlayer("B", null, 4);   // blue again
         assertNull(b.getId());
         assertEquals("That colour was just taken. Pick another one.", b.getError());
-        assertNull(room.joinPlayer("B", null, 7).getId());  // stage 2 isn't open yet
+        int notOffered = 6;
+        while (PlayerColors.open(room.getPlayers()).contains(notOffered)) {
+            notOffered++;
+        }
+        assertNull(room.joinPlayer("B", null, notOffered).getId()); // an extra that isn't on offer
         assertNotNull(room.joinPlayer("B", null, 0).getId());
         assertEquals("Type your name first.", room.joinPlayer(" ", null, -1).getError());
     }
@@ -214,7 +274,7 @@ class PlatformTest {
         assertFalse(room.setColor(a, 1));                    // B has it
         assertTrue(room.setColor(a, 2));
         assertEquals(2, room.find(a).getColor());
-        assertTrue(room.stateJson(a).contains("\"openColors\":[0,1,3,4,5]".replace("1,", "")));
+        assertTrue(room.stateJson(a).contains("\"openColors\":[0,3,4,5,"));
 
         TinyGame tiny = new TinyGame();
         room.setGame(tiny);
@@ -249,7 +309,7 @@ class PlatformTest {
         assertEquals("ann lee", room.find(a).getName());
     }
 
-    /// The palette: 30 colours, all different, each stage chosen in order
+    /// The palette: 30 colours, all different, with no white, black or grey
     @org.junit.jupiter.api.Test
     void testPalette() {
         assertEquals(30, PlayerColors.count());
@@ -259,6 +319,16 @@ class PlatformTest {
             assertTrue(PlayerColors.hex(i).matches("#[0-9a-f]{6}"));
         }
         assertEquals("Red", PlayerColors.name(0));
+        for (int i = 0; i < PlayerColors.count(); i++) {
+            int r = Integer.parseInt(PlayerColors.hex(i).substring(1, 3), 16);
+            int g = Integer.parseInt(PlayerColors.hex(i).substring(3, 5), 16);
+            int b = Integer.parseInt(PlayerColors.hex(i).substring(5, 7), 16);
+            assertTrue(Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) > 60); // a real colour
+            for (int j = 0; j < i; j++) {
+                // clearly different from each other, and the extras clearly different from the main six
+                assertTrue(PlayerColors.difference(i, j) > (j < PlayerColors.MAIN && i >= PlayerColors.MAIN ? 0.1 : 0.095));
+            }
+        }
         assertEquals(PlayerColors.LIGHT_INK, PlayerColors.ink(0));   // white on red
         assertEquals(PlayerColors.DARK_INK, PlayerColors.ink(2));    // dark on yellow
         // with every colour taken, colours repeat (least used first)
@@ -271,6 +341,154 @@ class PlatformTest {
             uses.merge(p.getColor(), 1, Integer::sum);
         }
         assertEquals(30, uses.size());                       // the first 30 were all different
+    }
+
+    /// Session scores: every point goes to the player's total for that game type, kept across
+    /// games; places in each game type give 3/2/1 party points; a type doesn't count with one
+    /// player or when everyone's tied
+    @org.junit.jupiter.api.Test
+    void testSessionScores() {
+        Room room = new Room("PARTY");
+        TinyGame first = new TinyGame();
+        first.title = "GAME A";
+        room.setGame(first);
+        String a = room.join("Ann");
+        String b = room.join("Ben");
+        String c = room.join("Cal");
+        assertTrue(room.stateJson(a).contains("\"party\":{\"points\":0,\"results\":[]}"));
+        room.find(a).addPoints(2, 1);
+        room.find(b).addPoints(1, 2);
+        room.find(c).joinSession();                                         // played, no points
+        assertTrue(room.stateJson(a).contains("{\"points\":3,\"results\":[[\"GAME A\",1,2]]}"));
+        assertTrue(room.stateJson(a).contains("{\"points\":1,\"results\":[[\"GAME A\",3,0]]}"));
+        TinyGame second = new TinyGame();
+        second.title = "GAME B";
+        assertTrue(room.setGame(second));                                   // kept across games
+        room.find(b).addPoints(500, 3, 1);                                  // a different number for the session
+        room.find(c).addPoints(900, 4, 2);
+        String json = room.stateJson(b);
+        assertTrue(json.contains("{\"points\":4,\"results\":[[\"GAME A\",2,1],[\"GAME B\",2,1]]}"));
+        assertTrue(json.contains("{\"points\":4,\"results\":[[\"GAME A\",3,0],[\"GAME B\",1,2]]}"));
+        assertTrue(json.contains("{\"points\":3,\"results\":[[\"GAME A\",1,2]]}")); // Ann: no GAME B yet
+        assertTrue(room.hostJson("").contains("\"party\":{\"points\":4"));
+    }
+
+    /// Leaving: you're remembered for the session (no icon, colour free, not counted in the
+    /// limit), stay on the game's scoreboard until it's over, and come back by typing your name,
+    /// with your scores; renaming frees your old name
+    @org.junit.jupiter.api.Test
+    void testLeavingIsRemembered() {
+        Room room = new Room("PARTY");
+        room.setMaxPlayers(2);
+        String a = room.join("Ann");
+        String b = room.join("Ben");
+        int bensColour = room.find(b).getColor();
+        assertTrue(room.leave(b));
+        String host = room.hostJson("");
+        assertTrue(host.contains("\"name\":\"Ben\",\"status\":\"Left the game\""));
+        assertTrue(host.contains("\"color\":\"\",\"initials\":\"B\",\"ink\":\"\""));     // no icon
+        assertTrue(host.endsWith("\"left\":true}]}"));                         // at the bottom
+        assertTrue(room.stateJson(a).contains("\"away\":[{\"name\":\"Ben\""));  // in the session scores
+        assertTrue(room.isNameTaken("ben"));                                 // still his name
+        assertEquals("rejoin:Ben", room.checkName(null, "BEN"));
+        String c = room.join("Cal");                                         // Ben doesn't count: room for Cal
+        assertNotNull(c);
+        assertNull(room.joinPlayer("Ben", null, -1).getId());                   // full now: Ben has to wait
+        assertTrue(room.kick(c));                                            // kicking = leaving
+        String back = room.joinPlayer("Ben", null, -1).getId();
+        assertEquals(b, back);                                               // the same Ben
+        assertEquals(bensColour, room.find(back).getColor());                // his colour was still free
+        assertFalse(room.stateJson(back).contains("\"kicked\":true"));
+        assertNull(room.rename(a, "Annie"));
+        assertFalse(room.isNameTaken("Ann"));                                 // "Ann" is free again
+    }
+
+    /// Someone who leaves mid-game stays on its scoreboards with their score until the game is
+    /// over, and gets their score back if they return before then
+    @org.junit.jupiter.api.Test
+    void testLeavingMidGame() {
+        Room room = new Room("PARTY");
+        TinyGame tiny = new TinyGame();
+        room.setGame(tiny);
+        String a = room.join("A");
+        String b = room.join("B");
+        tiny.playing = true;
+        room.find(b).addPoints(7, 1);
+        assertTrue(room.leave(b));
+        assertTrue(room.stateJson(a).contains("\"gone\":[{\"name\":\"B\",\"total\":7"));
+        assertEquals(b, room.joinPlayer("B", null, -1).getId());
+        assertEquals(7, room.getWaiting().get(0).getTotalScore());           // back (waiting for the next round) with their score
+        assertTrue(room.leave(b));
+        tiny.playing = false;                                                // back in the lobby
+        assertTrue(room.stateJson(a).contains("\"gone\":[]"));             // off the lists
+        assertTrue(room.stateJson(a).contains("\"away\":[{\"name\":\"B\""));
+    }
+
+    /// The PARTY GAMES logo: six phones, each showing one of the games' screens (picked at
+    /// random, so a game can be on more than one), the six main colours on the player icons once
+    /// each, exactly one phone with the Host button instead of Leave, every phone's "?" card (a
+    /// screen with data-cell cards) in its own player's colour, and 3 to 6 differently coloured
+    /// data-piece shapes on every screen that has them (a map). The screens here are made up, in
+    /// the same shape as the games' own screen.svg files (each game's tests check those).
+    @org.junit.jupiter.api.Test
+    void testSiteLogo() throws java.io.IOException {
+        String svg = new String(Resources.read("platform/web/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        String cards = "<svg viewBox=\"0 0 96 180\"><!-- cards -->"
+                + "<g transform=\"translate(11 46)\" data-cell=\"phone\"><use href=\"#hidden\"/></g>"
+                + "<g transform=\"translate(51 46)\" data-cell=\"phone\"><use href=\"#hidden\"/></g>"
+                + "<g data-choose=\"phone\"><rect/></g><g data-choose=\"phone\" display=\"none\"><rect/></g>"
+                + "<g data-choose=\"phone\" display=\"none\"><rect/></g></svg>";
+        String map = "<svg viewBox=\"0 0 96 180\"><rect fill=\"#0f1116\"/>"
+                + "<path d=\"M0 0\" fill=\"#3a4150\" data-piece=\"\"/>".repeat(8) + "</svg>";
+        List<String> screens = List.of(cards, map);
+        java.util.Set<String> main = new java.util.HashSet<>();
+        for (int i = 0; i < PlayerColors.MAIN; i++) {
+            main.add(PlayerColors.hex(i));
+        }
+        java.util.Random random = new java.util.Random(5);
+        java.util.HashSet<String> mixes = new java.util.HashSet<>();
+        java.util.HashSet<Integer> pieceCounts = new java.util.HashSet<>();
+        for (int run = 0; run < 80; run++) {
+            String out = SiteLogo.draw(svg, screens, random);
+            assertFalse(out.contains("data-screen"));                               // every phone filled
+            assertEquals(1, out.split("<g data-host=\"p\\d\">", -1).length - 1);   // one host phone
+            assertEquals(5, out.split("<g data-leave=\"p\\d\">", -1).length - 1);
+            assertEquals(6, out.split("data-initial=\"p\\d\" href=\"#ini-", -1).length - 1);
+            StringBuilder mix = new StringBuilder();
+            java.util.Set<String> colours = new java.util.HashSet<>();
+            for (String phone : out.split("<!-- phone ")) {
+                java.util.regex.Matcher icon = java.util.regex.Pattern
+                        .compile("<circle data-profile=\"p\\d\" [^>]*?fill=\"(#[0-9a-f]{6})\"").matcher(phone);
+                if (!icon.find()) {
+                    continue;
+                }
+                colours.add(icon.group(1));
+                if (phone.contains("data-cell=")) {
+                    mix.append('H');
+                    assertEquals(1, phone.split("data-choose=", -1).length - 1);      // one set of buttons kept
+                    assertFalse(phone.contains("<use href=\"#hidden\"/>") && phone.contains("fill=\"" + icon.group(1) + "\"/><use href=\"#person\"/>"));
+                } else {
+                    mix.append('M');
+                    java.util.regex.Matcher piece = java.util.regex.Pattern
+                            .compile("fill=\"(#[0-9a-f]{6})\" data-piece").matcher(phone);
+                    java.util.List<String> filled = new java.util.ArrayList<>();
+                    while (piece.find()) {
+                        if (!piece.group(1).equals("#3a4150")) {
+                            filled.add(piece.group(1));
+                        }
+                    }
+                    assertTrue(filled.size() >= 3 && filled.size() <= 6);
+                    assertEquals(filled.size(), new java.util.HashSet<>(filled).size()); // all different
+                    assertTrue(main.containsAll(filled));
+                    pieceCounts.add(filled.size());
+                }
+            }
+            assertEquals(main, colours);                                           // the six, once each
+            assertEquals(6, mix.length());
+            mixes.add(mix.toString());
+        }
+        assertTrue(mixes.size() > 20);                                             // really random
+        assertEquals(java.util.Set.of(3, 4, 5, 6), pieceCounts);
     }
 
     /// The logo's cards always get all six theme colours once each; the two phone screens
@@ -303,141 +521,6 @@ class PlatformTest {
             arrangements.add(String.join(",", cards) + "|" + String.join(",", screens));
         }
         assertTrue(arrangements.size() > 40);                           // really shuffled
-    }
-
-    /// The real Headbands logo has its six cards marked, and two little cards on each phone
-    @org.junit.jupiter.api.Test
-    void testHeadbandsLogoMarked() throws Exception {
-        String svg = new String(Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("data-shuffle=\"(card|screen)\" fill=").matcher(svg);
-        int cards = 0;
-        int screens = 0;
-        while (m.find()) {
-            if (m.group(1).equals("card")) {
-                cards++;
-            } else {
-                screens++;
-            }
-        }
-        assertEquals(6, cards);
-        assertEquals(0, screens);
-        java.util.regex.Matcher c = java.util.regex.Pattern.compile("data-cell=\"(phone[12])\">").matcher(svg);
-        int phone1 = 0;
-        int phone2 = 0;
-        while (c.find()) {
-            if (c.group(1).equals("phone1")) {
-                phone1++;
-            } else {
-                phone2++;
-            }
-        }
-        assertEquals(2, phone1);
-        assertEquals(2, phone2);
-        assertTrue(svg.contains("<g id=\"hidden\">"));     // the little "?" card
-    }
-
-    /// The phones' little cards: one shared 3 x 2 grid of the six colours, each phone shows one
-    /// row of it, and each phone's own card is a "?", never the same one as the other phone's
-    @org.junit.jupiter.api.Test
-    void testLogoPhoneGrid() throws Exception {
-        String svg = new String(Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
-        java.util.regex.Pattern cell = java.util.regex.Pattern.compile(
-                "data-cell=\"(phone[12])\">(?:<rect[^>]*fill=\"(#[0-9a-f]{6})\"/><use href=\"#person\"/>|(<use href=\"#hidden\"/>))</g>");
-        java.util.Random random = new java.util.Random(11);
-        int questionMarks = 0;
-        int sameRow = 0;
-        java.util.Set<String> phone1Looks = new java.util.HashSet<>();
-        for (int run = 0; run < 600; run++) {
-            String out = LogoColors.shuffle(svg, random);
-            java.util.List<String> p1 = new java.util.ArrayList<>();
-            java.util.List<String> p2 = new java.util.ArrayList<>();
-            java.util.regex.Matcher m = cell.matcher(out);
-            while (m.find()) {
-                (m.group(1).equals("phone1") ? p1 : p2).add(m.group(2) != null ? m.group(2) : "?");
-            }
-            assertEquals(2, p1.size());
-            assertEquals(2, p2.size());
-            for (java.util.List<String> phone : java.util.List.of(p1, p2)) {
-                assertFalse(phone.get(0).equals(phone.get(1)));   // two different cards
-                questionMarks += phone.contains("?") ? 1 : 0;
-            }
-            // a phone's colours are all theme colours, and if both phones show the same row,
-            // they match except for their own "?"s, which are never in the same spot
-            java.util.Set<String> p1Colours = new java.util.HashSet<>(p1);
-            p1Colours.remove("?");
-            java.util.Set<String> shared = new java.util.HashSet<>(p2);
-            shared.retainAll(p1Colours);
-            boolean overlap = !shared.isEmpty();
-            if (overlap) {
-                sameRow++;
-                for (int i = 0; i < 2; i++) {
-                    assertFalse(p1.get(i).equals("?") && p2.get(i).equals("?"));
-                    if (!p1.get(i).equals("?") && !p2.get(i).equals("?")) {
-                        assertEquals(p1.get(i), p2.get(i));
-                    }
-                }
-            }
-            phone1Looks.add(p1.toString());
-        }
-        // fully random rows: a "?" shows about 1 time in 3 per phone
-        assertTrue(questionMarks > 250 && questionMarks < 550);
-        assertTrue(sameRow > 50);              // both phones on the same row now and then
-        assertTrue(phone1Looks.size() > 30);   // lots of different looks
-    }
-
-    /// Each phone's buttons: one of the three versions is kept (shown), on its own,
-    /// and the two phones are picked separately
-    @org.junit.jupiter.api.Test
-    void testLogoChoices() throws Exception {
-        String svg = new String(Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
-        java.util.Set<String> combos = new java.util.HashSet<>();
-        java.util.Random random = new java.util.Random(5);
-        for (int run = 0; run < 100; run++) {
-            String out = LogoColors.shuffle(svg, random);
-            java.util.regex.Matcher m = java.util.regex.Pattern
-                    .compile("<g data-choose=\"(phone[12])\"( display=\"none\")?><!-- (\\w+) -->").matcher(out);
-            java.util.Map<String, String> kept = new java.util.HashMap<>();
-            while (m.find()) {
-                assertNull(m.group(2));                               // the kept one is shown
-                assertNull(kept.put(m.group(1), m.group(3)));         // only one per phone
-            }
-            assertEquals(2, kept.size());
-            combos.add(kept.get("phone1") + "/" + kept.get("phone2"));
-        }
-        assertEquals(9, combos.size()); // every mix: each phone neither / got / forfeit, separately
-    }
-
-    /// The ? card swaps places with the coloured cards: each time, the seven card spots have
-    /// the six colours and the ? card once each, and the ? card turns up in every spot
-    @org.junit.jupiter.api.Test
-    void testLogoMysteryCard() throws Exception {
-        String svg = new String(Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
-        java.util.Set<Integer> mysterySpots = new java.util.HashSet<>();
-        java.util.Random random = new java.util.Random(9);
-        java.util.regex.Pattern face = java.util.regex.Pattern.compile("<g data-face=\"card\"[^>]*>(.*?)</g>",
-                java.util.regex.Pattern.DOTALL);
-        for (int run = 0; run < 200; run++) {
-            String out = LogoColors.shuffle(svg, random);
-            java.util.regex.Matcher m = face.matcher(out);
-            java.util.Set<String> colours = new java.util.HashSet<>();
-            int spot = 0;
-            int mysteries = 0;
-            while (m.find()) {
-                if (m.group(1).contains("#0c0d10")) {
-                    mysteries++;
-                    mysterySpots.add(spot);
-                } else {
-                    java.util.regex.Matcher c = java.util.regex.Pattern.compile("fill=\"(#[0-9a-f]{6})\"").matcher(m.group(1));
-                    assertTrue(c.find());
-                    colours.add(c.group(1));
-                }
-                spot++;
-            }
-            assertEquals(7, spot);
-            assertEquals(1, mysteries);       // exactly one ? card
-            assertEquals(6, colours.size());  // and all six colours
-        }
-        assertEquals(7, mysterySpots.size()); // the ? card has been in every spot
     }
 
     /// A name belonging to an online player is taken; once they're offline (5 seconds), the
@@ -518,9 +601,10 @@ class PlatformTest {
         assertTrue(full.getError().contains("full"));
         Rooms laptop = new Rooms("PARTY", false, List.of(TinyGame::new));
         Room only = laptop.create(null);
-        for (int i = 0; i < 40; i++) {
-            assertTrue(only.join("P" + i) != null);           // no player limit on a laptop
+        for (int i = 0; i < Rooms.MAX_PLAYERS_LAPTOP; i++) {
+            assertTrue(only.join("P" + i) != null);           // 30 players on a laptop...
         }
+        assertTrue(only.joinPlayer("One more", null, -1).getError().contains("30")); // ...and no more
         assertTrue(laptop.newGame(0) instanceof TinyGame);
         assertNull(laptop.newGame(1));
         assertTrue(laptop.gamesJson().contains("\"name\":\"Tiny\""));

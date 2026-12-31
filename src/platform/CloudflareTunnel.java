@@ -39,13 +39,13 @@ public class CloudflareTunnel {
     /// METHODS ===================================================================
     /**
      * Starts cloudflared in the background. Exactly one of the two callbacks is called.
-     * @param exe the cloudflared program set by the user ("" to search the usual places).
      * @param port the port the game server is running on.
-     * @param onReady called with the public address once the tunnel is up.
+     * @param onReady called with the public address as soon as cloudflared prints it.
+     * @param onConnected called once cloudflared says the tunnel is connected to Cloudflare.
      * @param onFailed called with a short reason if it can't start.
      */
-    public void start(String exe, int port, Consumer<String> onReady, Consumer<String> onFailed) {
-        Thread reader = new Thread(() -> this.run(exe, port, onReady, onFailed), "cloudflared");
+    public void start(int port, Consumer<String> onReady, Runnable onConnected, Consumer<String> onFailed) {
+        Thread reader = new Thread(() -> this.run(port, onReady, onConnected, onFailed), "cloudflared");
         reader.setDaemon(true);
         reader.start();
 
@@ -71,8 +71,8 @@ public class CloudflareTunnel {
     /**
      * Launches cloudflared and watches its output for the public address.
      */
-    private void run(String exe, int port, Consumer<String> onReady, Consumer<String> onFailed) {
-        for (String candidate : candidates(exe)) {
+    private void run(int port, Consumer<String> onReady, Runnable onConnected, Consumer<String> onFailed) {
+        for (String candidate : candidates()) {
             try {
                 ProcessBuilder pb = new ProcessBuilder(candidate, "tunnel", "--no-autoupdate",
                         "--url", "http://127.0.0.1:" + port); // the server only listens on this laptop
@@ -91,11 +91,16 @@ public class CloudflareTunnel {
         }
 
         String lastLine = "";
+        boolean connected = false;
         try (BufferedReader out = new BufferedReader(new InputStreamReader(this.process.getInputStream()))) {
             String line;
             // keep reading until cloudflared closes, otherwise its output backs up and it freezes
             while ((line = out.readLine()) != null) {
                 lastLine = line;
+                if (!connected && line.contains("Registered tunnel connection")) {
+                    connected = true;
+                    onConnected.run();
+                }
                 Matcher m = ADDRESS.matcher(line);
                 while (m.find()) {
                     String found = m.group();
@@ -167,16 +172,12 @@ public class CloudflareTunnel {
     }
 
     /**
-     * Where to look for cloudflared: the path the user set, the PATH, then where the
-     * Windows installer and Homebrew (Mac) usually put it.
-     * @param exe the path the user set ("" if none).
+     * Where to look for cloudflared: next to the program (the laptop apps have it built in),
+     * the PATH, then where the Windows installer and Homebrew (Mac) usually put it.
      * @return places to try, in order.
      */
-    private static ArrayList<String> candidates(String exe) {
+    private static ArrayList<String> candidates() {
         ArrayList<String> list = new ArrayList<>();
-        if (exe != null && !exe.isBlank()) {
-            list.add(exe);
-        }
         String inside = bundled();
         if (inside != null) {
             list.add(inside);

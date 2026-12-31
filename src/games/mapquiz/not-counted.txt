@@ -1,0 +1,89 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+# typed name	reply
+Abkhazia	Abkhazia isn't counted in this game
+Africa	Africa is a continent
+Alaska	Alaska is part of the United States
+American Samoa	American Samoa belongs to United States
+Anguilla	Anguilla belongs to United Kingdom
+Antarctica	Antarctica isn't a country
+Aruba	Aruba belongs to Netherlands
+Asia	Asia is a continent
+Azores	The Azores are part of Portugal
+Bali	Bali is part of Indonesia
+Bermuda	Bermuda belongs to the United Kingdom
+Borneo	Borneo is an island shared by Indonesia, Malaysia and Brunei
+British Indian Ocean Territory	British Indian Ocean Territory belongs to United Kingdom
+British Virgin Islands	British Virgin Islands belongs to United Kingdom
+Canary Islands	The Canary Islands are part of Spain
+Catalonia	Catalonia is part of Spain
+Cayman Islands	Cayman Islands belongs to United Kingdom
+Congo	Which Congo? Try DR Congo or Republic of the Congo
+Cook Islands	The Cook Islands aren't counted in this game
+Corsica	Corsica is part of France
+Crimea	Crimea isn't counted on its own in this game
+Curaçao	Curaçao belongs to Netherlands
+Czechoslovakia	Czechoslovakia doesn't exist any more
+England	England is part of the United Kingdom
+Europe	Europe is a continent
+Falkland Islands	Falkland Islands belongs to United Kingdom
+Faroe Islands	Faroe Islands belongs to Denmark
+French Guiana	French Guiana belongs to France
+French Polynesia	French Polynesia belongs to France
+French Southern and Antarctic Lands	French Southern and Antarctic Lands belongs to France
+Gaza	Gaza is part of Palestine
+Gibraltar	Gibraltar is a British territory
+Greenland	Greenland belongs to Denmark
+Guadeloupe	Guadeloupe belongs to France
+Guam	Guam belongs to United States
+Guernsey	Guernsey belongs to United Kingdom
+Hawaii	Hawaii is part of the United States
+Heard Island and McDonald Islands	Heard Island and McDonald Islands belongs to Australia
+Hong Kong	Hong Kong is part of China
+Isle of Man	Isle of Man belongs to United Kingdom
+Jersey	Jersey belongs to United Kingdom
+Korea	Which Korea? Try North Korea or South Korea
+Kurdistan	Kurdistan isn't counted in this game
+Macao	Macao is part of China
+Macau	Macau is part of China
+Madeira	Madeira is part of Portugal
+Martinique	Martinique belongs to France
+Mayotte	Mayotte belongs to France
+Montserrat	Montserrat belongs to United Kingdom
+New Caledonia	New Caledonia belongs to France
+Niue	Niue isn't counted in this game
+Norfolk Island	Norfolk Island belongs to Australia
+North America	North America is a continent
+Northern Cyprus	Northern Cyprus isn't counted in this game
+Northern Ireland	Northern Ireland is part of the United Kingdom
+Northern Mariana Islands	Northern Mariana Islands belongs to United States
+Oceania	Oceania is a region
+Pitcairn Islands	Pitcairn Islands belongs to United Kingdom
+Puerto Rico	Puerto Rico belongs to United States
+Reunion	Réunion belongs to France
+Saint Barthelemy	Saint Barthelemy belongs to France
+Saint Helena	Saint Helena belongs to United Kingdom
+Saint Martin	Saint Martin belongs to France
+Saint Pierre and Miquelon	Saint Pierre and Miquelon belongs to France
+Sardinia	Sardinia is part of Italy
+Scotland	Scotland is part of the United Kingdom
+Siberia	Siberia is part of Russia
+Sicily	Sicily is part of Italy
+Sint Maarten	Sint Maarten belongs to Netherlands
+Somaliland	Somaliland isn't counted in this game
+South America	South America is a continent
+South Georgia and the Islands	South Georgia and the Islands belongs to United Kingdom
+South Ossetia	South Ossetia isn't counted in this game
+Soviet Union	The Soviet Union doesn't exist any more
+Tahiti	Tahiti is part of France
+Tibet	Tibet is part of China
+Transnistria	Transnistria isn't counted in this game
+Turks and Caicos Islands	Turks and Caicos Islands belongs to United Kingdom
+USSR	The USSR doesn't exist any more
+United States Virgin Islands	United States Virgin Islands belongs to United States
+Virgin Islands	The Virgin Islands are territories, not countries
+Wales	Wales is part of the United Kingdom
+Wallis and Futuna	Wallis and Futuna belongs to France
+West Bank	The West Bank is part of Palestine
+Yugoslavia	Yugoslavia doesn't exist any more
+Åland	Åland belongs to Finland

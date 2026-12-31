@@ -1,0 +1,53 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+# code	name	postal	area km2	neighbours (;)	other names (;)
+01	Alabama	AL	134037	12;13;28;47	State of Alabama;Alabama State
+02	Alaska	AK	1518860		State of Alaska;Alaska State
+04	Arizona	AZ	295365	06;32;35;49	State of Arizona;Arizona State
+05	Arkansas	AR	137727	22;28;29;40;47;48	State of Arkansas;Arkansas State
+06	California	CA	409769	04;32;41	State of California;California State
+08	Colorado	CO	269354	20;31;35;40;49;56	State of Colorado;Colorado State
+09	Connecticut	CT	12913	25;36;44	State of Connecticut;Connecticut State
+10	Delaware	DE	5263	24;34;42	State of Delaware;Delaware State
+12	Florida	FL	151820	01;13	State of Florida;Florida State
+13	Georgia	GA	152681	01;12;37;45;47	State of Georgia;Georgia State
+15	Hawaii	HI	16741		State of Hawaii;Hawaii State
+16	Idaho	ID	216019	30;32;41;49;53;56	State of Idaho;Idaho State
+17	Illinois	IL	145734	18;19;21;29;55	State of Illinois;Illinois State
+18	Indiana	IN	93641	17;21;26;39	State of Indiana;Indiana State
+19	Iowa	IA	145518	17;27;29;31;46;55	State of Iowa;Iowa State
+20	Kansas	KS	212961	08;29;31;40	State of Kansas;Kansas State
+21	Kentucky	KY	104589	17;18;29;39;47;51;54	State of Kentucky;Kentucky State;Commonwealth of Kentucky
+22	Louisiana	LA	123058	05;28;48	State of Louisiana;Louisiana State
+23	Maine	ME	85527	33	State of Maine;Maine State
+24	Maryland	MD	27134	10;42;51;54	State of Maryland;Maryland State
+25	Massachusetts	MA	21262	09;33;36;44;50	State of Massachusetts;Massachusetts State;Commonwealth of Massachusetts
+26	Michigan	MI	150912	18;39;55	State of Michigan;Michigan State
+27	Minnesota	MN	218053	19;38;46;55	State of Minnesota;Minnesota State
+28	Mississippi	MS	123654	01;05;22;47	State of Mississippi;Mississippi State
+29	Missouri	MO	180418	05;17;19;20;21;31;40;47	State of Missouri;Missouri State
+30	Montana	MT	379789	16;38;46;56	State of Montana;Montana State
+31	Nebraska	NE	200058	08;19;20;29;46;56	State of Nebraska;Nebraska State
+32	Nevada	NV	286084	04;06;16;41;49	State of Nevada;Nevada State
+33	New Hampshire	NH	23993	23;25;50	State of New Hampshire;New Hampshire State
+34	New Jersey	NJ	20132	10;36;42	State of New Jersey;New Jersey State
+35	New Mexico	NM	314969	04;08;40;48	State of New Mexico;New Mexico State
+36	New York	NY	126930	09;25;34;42;50	State of New York;New York State
+37	North Carolina	NC	129253	13;45;47;51	State of North Carolina;North Carolina State;N Carolina;N. Carolina;No Carolina
+38	North Dakota	ND	182603	27;30;46	State of North Dakota;North Dakota State;N Dakota;N. Dakota;No Dakota
+39	Ohio	OH	106922	18;21;26;42;54	State of Ohio;Ohio State
+40	Oklahoma	OK	181010	05;08;20;29;35;48	State of Oklahoma;Oklahoma State
+41	Oregon	OR	250849	06;16;32;53	State of Oregon;Oregon State
+42	Pennsylvania	PA	117207	10;24;34;36;39;54	State of Pennsylvania;Pennsylvania State;Commonwealth of Pennsylvania
+44	Rhode Island	RI	2850	09;25	State of Rhode Island;Rhode Island State
+45	South Carolina	SC	80679	13;37	State of South Carolina;South Carolina State;S Carolina;S. Carolina;So Carolina
+46	South Dakota	SD	199281	19;27;30;31;38;56	State of South Dakota;South Dakota State;S Dakota;S. Dakota;So Dakota
+47	Tennessee	TN	109139	01;05;13;21;28;29;37;51	State of Tennessee;Tennessee State
+48	Texas	TX	688743	05;22;35;40	State of Texas;Texas State
+49	Utah	UT	219671	04;08;16;32;56	State of Utah;Utah State
+50	Vermont	VT	24851	25;33;36	State of Vermont;Vermont State
+51	Virginia	VA	104987	21;24;37;47;54	State of Virginia;Virginia State;Commonwealth of Virginia
+53	Washington	WA	175274	16;41	State of Washington;Washington State
+54	West Virginia	WV	62649	21;24;39;42;51	State of West Virginia;West Virginia State;W Virginia;W. Virginia
+55	Wisconsin	WI	145157	17;19;26;27	State of Wisconsin;Wisconsin State
+56	Wyoming	WY	252919	08;16;30;31;46;49	State of Wyoming;Wyoming State

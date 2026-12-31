@@ -31,7 +31,15 @@ import java.util.regex.Pattern;
  * a different player: one cell of the grid is theirs, shown as a "?" (the logo's #hidden),
  * and no two names get the same one. Each name then shows one row of the grid, picked at
  * random, as coloured cards (a #person on a card of that colour) or its own "?". (These
- * groups can't have other groups inside them.)
+ * groups can't have other groups inside them.) A phone's player icon, marked
+ * data-profile="the same name", gets the colour of that name's own card.
+ * <p>
+ * Phones can have a top bar: a Leave button (data-leave="name"), a Host button
+ * (data-host="name", hidden), and a player icon (data-profile="name") with a letter on it
+ * (data-initial="name", one of the #ini-A to #ini-F letters). Each icon's letter is different
+ * and readable on its colour. A logo is one imaginary game of six players, even if it shows
+ * fewer phones, so the host is one of the six: if the host's phone is shown, it has the Host
+ * button instead of Leave (with two phones shown, that's a 2 in 6 chance).
  * <p>
  * It can also have alternatives: groups marked data-choose="some name" (e.g. "phone1"),
  * one per version, with display="none" on all but the main design's. One group of each
@@ -41,7 +49,7 @@ import java.util.regex.Pattern;
  * Anything not marked stays as it is. What's written in the file is the main design.
  */
 public final class LogoColors {
-    // e.g. data-shuffle="card" fill="#e5484d"
+    // e.g. data-shuffle="card" fill="#e94b4d"
     private static final Pattern MARKED = Pattern.compile("data-shuffle=\"(card|screen)\" fill=\"#[0-9a-fA-F]{6}\"");
 
     // e.g. <g data-face="card" transform="scale(1.09)">...</g>
@@ -53,6 +61,14 @@ public final class LogoColors {
     // e.g. <g data-choose="phone1" display="none">...</g>
     private static final Pattern CHOICE = Pattern.compile(
             "<g data-choose=\"([\\w-]+)\"(?: display=\"none\")?>(.*?)</g>", Pattern.DOTALL);
+
+    // e.g. <circle data-profile="phone1" cx="79" cy="26" r="6.5" fill="#e94b4d"
+    static final Pattern PROFILE = Pattern.compile("(<circle data-profile=\"([\\w-]+)\"[^>]*?fill=\")(#[0-9a-fA-F]{6})\"");
+    // e.g. <use data-initial="phone1" href="#ini-A" fill="#ffffff"
+    private static final Pattern INITIAL = Pattern.compile("<use data-initial=\"([\\w-]+)\" href=\"#ini-[A-Z]\" fill=\"#[0-9a-fA-F]{6}\"");
+    // e.g. <g data-leave="phone1">
+    private static final Pattern LEAVE = Pattern.compile("<g data-leave=\"([\\w-]+)\">");
+    private static final String LETTERS = "ABCDEF"; // the letters a logo has (#ini-A to #ini-F)
 
     private LogoColors() {
         // only static methods
@@ -78,17 +94,20 @@ public final class LogoColors {
             m.appendReplacement(sb, "data-shuffle=\"" + m.group(1) + "\" fill=\"" + colour + "\"");
         }
         m.appendTail(sb);
-        return choose(dealCells(sb.toString(), random), random);
+        return topBars(choose(dealCells(sb.toString(), random, Map.of()), random), random);
     }
 
     /**
      * Deals the six colours into one grid shared by every data-cell name, gives each name its
-     * own "?" cell (never the same as another's), and shows one random row for each name.
+     * own "?" cell (never the same as another's), and shows one random row for each name. Each
+     * name's player icon (data-profile) gets the colour of its own cell.
      * @param svg the logo.
      * @param random the random generator.
+     * @param own each name's own colour, if it's already decided (e.g. by its player icon);
+     *            names not in it get a random cell.
      * @return the logo with its little cards dealt.
      */
-    static String dealCells(String svg, Random random) {
+    static String dealCells(String svg, Random random, Map<String, String> own) {
         Map<String, Integer> perName = new java.util.LinkedHashMap<>();
         Matcher m = CELL.matcher(svg);
         while (m.find()) {
@@ -105,11 +124,16 @@ public final class LogoColors {
             mine.add(i);
         }
         Collections.shuffle(mine, random);
+        for (String name : perName.keySet()) {
+            if (own.containsKey(name)) {
+                mine.remove(Integer.valueOf(grid.indexOf(own.get(name)))); // taken
+            }
+        }
         Map<String, Integer> hidden = new HashMap<>();
         Map<String, Integer> row = new HashMap<>();
         int n = 0;
         for (String name : perName.keySet()) {
-            hidden.put(name, mine.get(n++ % mine.size()));
+            hidden.put(name, own.containsKey(name) ? grid.indexOf(own.get(name)) : mine.get(n++ % mine.size()));
             row.put(name, random.nextInt(rows));
         }
         Map<String, Integer> seen = new HashMap<>();
@@ -125,7 +149,64 @@ public final class LogoColors {
             m.appendReplacement(sb, Matcher.quoteReplacement(m.group(1) + inside + "</g>"));
         }
         m.appendTail(sb);
+        svg = sb.toString();
+        // each player icon: the colour of its own "?" card
+        m = PROFILE.matcher(svg);
+        sb = new StringBuilder();
+        while (m.find()) {
+            Integer mineCell = hidden.get(m.group(2));
+            String colour = mineCell == null ? m.group(3) : grid.get(mineCell % grid.size());
+            m.appendReplacement(sb, Matcher.quoteReplacement(m.group(1) + colour + "\""));
+        }
+        m.appendTail(sb);
         return sb.toString();
+    }
+
+    /**
+     * Finishes the phones' top bars: each player icon gets a different letter, readable on its
+     * colour. The host is one of six players, so if the host's phone is shown, it gets the
+     * Host button instead of Leave.
+     * @param svg the logo, with its player icons' colours set.
+     * @param random the random generator.
+     * @return the logo with its top bars done.
+     */
+    static String topBars(String svg, Random random) {
+        Map<String, String> colours = new HashMap<>();
+        Matcher m = PROFILE.matcher(svg);
+        while (m.find()) {
+            colours.put(m.group(2), m.group(3));
+        }
+        List<Character> letters = new ArrayList<>();
+        for (char c : LETTERS.toCharArray()) {
+            letters.add(c);
+        }
+        Collections.shuffle(letters, random);
+        Map<String, Character> letter = new HashMap<>();
+        m = INITIAL.matcher(svg);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) {
+            String name = m.group(1);
+            letter.putIfAbsent(name, letters.get(letter.size() % letters.size()));
+            String colour = colours.getOrDefault(name, "#8b93a1");
+            m.appendReplacement(sb, Matcher.quoteReplacement("<use data-initial=\"" + name + "\" href=\"#ini-"
+                    + letter.get(name) + "\" fill=\"" + PlayerColors.inkFor(colour) + "\""));
+        }
+        m.appendTail(sb);
+        svg = sb.toString();
+
+        // the host: one of the six players, who may not be one of the phones shown
+        List<String> phones = new ArrayList<>();
+        m = LEAVE.matcher(svg);
+        while (m.find()) {
+            phones.add(m.group(1));
+        }
+        int player = random.nextInt(Math.max(PlayerColors.MAIN, phones.size()));
+        if (player >= phones.size()) {
+            return svg; // the host's phone isn't in the logo
+        }
+        String host = phones.get(player);
+        return svg.replace("<g data-leave=\"" + host + "\">", "<g data-leave=\"" + host + "\" display=\"none\">")
+                .replace("<g data-host=\"" + host + "\" display=\"none\">", "<g data-host=\"" + host + "\">");
     }
 
     /**
@@ -187,11 +268,11 @@ public final class LogoColors {
     /**
      * The six theme colours in a random order.
      * @param random the random generator.
-     * @return e.g. ["#3b82f6", "#e5484d", ...].
+     * @return e.g. ["#3672e9", "#e94b4d", ...].
      */
     private static List<String> shuffled(Random random) {
         List<String> colours = new ArrayList<>();
-        for (int i = 0; i < PlayerColors.PER_STAGE; i++) {
+        for (int i = 0; i < PlayerColors.MAIN; i++) {
             colours.add(PlayerColors.hex(i)); // the first six player colours are the theme
         }
         Collections.shuffle(colours, random);

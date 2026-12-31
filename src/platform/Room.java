@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.function.LongSupplier;
@@ -49,6 +50,14 @@ public class Room {
     private final ArrayList<Player> players = new ArrayList<>();
     private final ArrayList<Player> waiting = new ArrayList<>(); // joined mid-game, enter when the game lets them
     private final HashSet<String> kicked = new HashSet<>();        // ids the host removed
+    // everyone who left this session (or was removed), remembered with their session scores until
+    // the session ends, so they stay on the scoreboard and can come back by typing their name.
+    // Their icon is gone (so others can take the colour) and they don't count towards the limit.
+    private final ArrayList<Player> gone = new ArrayList<>();
+    // those who left during the game being played: still on its scoreboards until it's over
+    private final ArrayList<Player> leftThisGame = new ArrayList<>();
+    private static final int PARTY_FIRST = 3; // party points for 1st place in a game type (2nd one less, ...)
+    private static final int MAX_GONE = 60;   // the most who left that a session remembers (the oldest go first)
 
     private Game game;                 // null while the host is choosing a game
     private int version = 0;           // goes up on every change so phones know to redraw
@@ -138,6 +147,7 @@ public class Room {
         this.players.addAll(this.waiting); // nobody needs to wait when a new game starts
         this.waiting.clear();
         this.game = newGame;
+        this.leftThisGame.clear(); // a new game: only the players in it are on its scoreboards
         if (newGame != null) {
             newGame.attach(this);
         }
@@ -156,6 +166,7 @@ public class Room {
             Player fresh = newGame == null ? new Player(old.getId(), old.getName())
                                            : newGame.newPlayer(old.getId(), old.getName());
             fresh.copyFrom(old);
+            fresh.setSessionGame(newGame == null ? null : newGame.getTitle());
             list.set(i, fresh);
         }
     }
@@ -221,6 +232,14 @@ public class Room {
         if (this.maxPlayers > 0 && this.everyone().size() >= this.maxPlayers) {
             return new JoinResult(null, "This game is full (" + this.maxPlayers + " players).");
         }
+        // coming back: that name belongs to someone who left this session, so they get their
+        // profile and session scores back (and, if the game they left is still going, their
+        // score in it)
+        for (Player old : this.gone) {
+            if (old.getName().equalsIgnoreCase(name)) {
+                return this.comeBack(old, joinKey, color, now);
+            }
+        }
         if (this.isNameTaken(name)) {
             // someone online already has this name
             return new JoinResult(null, "That name is already taken, pick another. "
@@ -232,6 +251,7 @@ public class Room {
         }
         String id = UUID.randomUUID().toString();
         Player p = this.game == null ? new Player(id, name) : this.game.newPlayer(id, name);
+        p.setSessionGame(this.game == null ? null : this.game.getTitle());
         p.setLastSeen(now);
         p.setJoinKey(joinKey);
         p.setColor(color >= 0 ? color : PlayerColors.random(this.everyone(), this.random));
@@ -242,6 +262,42 @@ public class Room {
         }
         this.bump();
         return new JoinResult(id, null);
+    }
+
+    /**
+     * Brings back someone who left this session (see joinPlayer).
+     * @param old the player who left.
+     * @param joinKey the phone's one-time code for this join.
+     * @param color the colour they picked, or -1 for their old one if it's free (else random).
+     * @return their secret id, or why they couldn't join.
+     */
+    private JoinResult comeBack(Player old, String joinKey, int color, long now) {
+        List<Integer> open = PlayerColors.open(this.everyone());
+        if (color >= 0 && !open.contains(color)) {
+            return new JoinResult(null, "That colour was just taken. Pick another one.");
+        }
+        int wanted = color >= 0 ? color : old.getColor();
+        Player p;
+        if (this.leftThisGame.contains(old)) {
+            p = old; // back to the game they left, with their score in it
+        } else {
+            p = this.game == null ? new Player(old.getId(), old.getName()) : this.game.newPlayer(old.getId(), old.getName());
+            p.copyFrom(old);
+            p.setSessionGame(this.game == null ? null : this.game.getTitle());
+        }
+        this.gone.remove(old);
+        this.leftThisGame.remove(old);
+        this.kicked.remove(p.getId());
+        p.setLastSeen(now);
+        p.setJoinKey(joinKey);
+        p.setColor(wanted >= 0 && open.contains(wanted) ? wanted : PlayerColors.random(this.everyone(), this.random));
+        if (this.game == null || this.game.canJoinNow()) {
+            this.players.add(p);
+        } else {
+            this.waiting.add(p);
+        }
+        this.bump();
+        return new JoinResult(p.getId(), null);
     }
 
     /**
@@ -285,12 +341,12 @@ public class Room {
         if (newName.equals(p.getName())) {
             return null; // nothing to change
         }
-        for (Player other : this.everyone()) {
+        for (Player other : this.known()) {
             if (other != p && other.getName().equalsIgnoreCase(newName)) {
                 return "That name is already taken, pick another.";
             }
         }
-        p.setName(newName);
+        p.setName(newName); // (their old name is free again)
         this.bump();
         return null;
     }
@@ -318,6 +374,11 @@ public class Room {
                 return offline && !p.getId().equals(id) ? "rejoin:" + p.getName() : "none";
             }
         }
+        for (Player p : this.gone) {
+            if (p.getName().equalsIgnoreCase(name)) {
+                return "rejoin:" + p.getName(); // someone who left this session
+            }
+        }
         return "none";
     }
 
@@ -329,7 +390,7 @@ public class Room {
      */
     public synchronized boolean isNameTaken(String name) {
         name = Text.clean(name, maxNameLength);
-        for (Player p : this.everyone()) {
+        for (Player p : this.known()) {
             if (p.getName().equalsIgnoreCase(name)) {
                 return true;
             }
@@ -377,6 +438,7 @@ public class Room {
         this.bump();
         if (w != null) {
             this.waiting.remove(w);
+            this.remember(w);
             return true;
         }
         int k = this.players.indexOf(p);
@@ -388,7 +450,23 @@ public class Room {
         if (this.game != null) {
             this.game.afterRemoving(k);
         }
+        this.remember(p);
+        if (this.game != null && !this.game.isInLobby()) {
+            this.leftThisGame.add(p); // stays on this game's scoreboards, with their score
+        }
         return true;
+    }
+
+    /**
+     * Remembers someone who left, for the session scores and so they can come back. A session
+     * only remembers so many (MAX_GONE), so it can't grow forever: the first to leave go first.
+     * @param p who left.
+     */
+    private void remember(Player p) {
+        this.gone.add(p);
+        while (this.gone.size() > MAX_GONE) {
+            this.leftThisGame.remove(this.gone.remove(0));
+        }
     }
 
     /// USED BY GAMES (while the room's lock is held) =========================================
@@ -404,6 +482,9 @@ public class Room {
      * Tells phones something changed, so they redraw.
      */
     public void changed() {
+        if (this.game != null && this.game.isInLobby()) {
+            this.leftThisGame.clear(); // back in the lobby: those who left drop off the game's lists
+        }
         this.bump();
     }
 
@@ -529,6 +610,7 @@ public class Room {
             sb.append("{\"name\":").append(Json.text(p.getName()));
             sb.append(",\"total\":").append(p.getTotalScore());
             sb.append(",\"reached\":").append(p.getReachedAt()); // ties: who got there first
+            sb.append(",\"party\":").append(this.partyJson(p));   // their session scores
             appendIcon(sb, p);
             if (this.game != null) {
                 this.game.writePlayer(sb, p, i, me);
@@ -541,7 +623,25 @@ public class Room {
         } else {
             this.game.writeState(sb, me);
         }
-        sb.append('}');
+        // who left during this game (on its scoreboards until it's over), and everyone who left
+        // this session (for the session scores)
+        if (this.game == null || this.game.isInLobby()) {
+            this.leftThisGame.clear();
+        }
+        sb.append(",\"gone\":[");
+        for (int i = 0; i < this.leftThisGame.size(); i++) {
+            Player p = this.leftThisGame.get(i);
+            sb.append(i > 0 ? "," : "").append("{\"name\":").append(Json.text(p.getName()))
+              .append(",\"total\":").append(p.getTotalScore())
+              .append(",\"reached\":").append(p.getReachedAt()).append(",\"left\":true}");
+        }
+        sb.append("],\"away\":[");
+        for (int i = 0; i < this.gone.size(); i++) {
+            Player p = this.gone.get(i);
+            sb.append(i > 0 ? "," : "").append("{\"name\":").append(Json.text(p.getName()))
+              .append(",\"party\":").append(this.partyJson(p)).append(",\"left\":true}");
+        }
+        sb.append("]}");
         return sb.toString();
     }
 
@@ -633,6 +733,7 @@ public class Room {
               .append(",\"inLobby\":").append(this.game.isInLobby())
               .append(",\"status\":").append(Json.text(this.game.getHostStatus()))
               .append(",\"endQuestion\":").append(Json.text(this.game.getEndGameQuestion()))
+              .append(",\"endLabel\":").append(Json.text(this.game.getEndGameLabel()))
               .append(",\"buttons\":[");
             List<HostButton> buttons = this.game.getHostButtons();
             for (int i = 0; i < buttons.size(); i++) {
@@ -663,6 +764,8 @@ public class Room {
               .append(",\"color\":").append(Json.text(row[5]))
               .append(",\"initials\":").append(Json.text(row[6]))
               .append(",\"ink\":").append(Json.text(row[7]))
+              .append(",\"party\":").append(row[8])
+              .append(",\"left\":").append(row[9])
               .append('}');
         }
         sb.append(']');
@@ -702,8 +805,9 @@ public class Room {
      * The players list on the host page: everyone who has joined, with what they're
      * doing. Players first, then the waiting list.
      * @return rows of {secret id, name, status, row colour, offline, icon colour, initials,
-     *         initials colour}, where row colour is "green", "red" or "gray", and offline
-     *         is "true"/"false".
+     *         initials colour, session scores (JSON, see partyJson), left}, where row colour is
+     *         "green", "red" or "gray", and offline and left are "true"/"false". Players who left
+     *         this session come last, with no icon colour.
      */
     public synchronized ArrayList<String[]> hostList() {
         ArrayList<String[]> rows = new ArrayList<>();
@@ -713,14 +817,60 @@ public class Room {
                                                     : this.game.getStatus(p);
             rows.add(new String[]{p.getId(), p.getName(), status.getText() + this.offline(p, now),
                 status.getColour(), String.valueOf(this.isOffline(p, now, offlineMs)),
-                colorOf(p), p.getInitials(), inkOf(p)});
+                colorOf(p), p.getInitials(), inkOf(p), this.partyJson(p), "false"});
         }
         for (Player p : this.waiting) {
             rows.add(new String[]{p.getId(), p.getName(), "Wait list" + this.offline(p, now),
                 PlayerStatus.GRAY, String.valueOf(this.isOffline(p, now, offlineMs)),
-                colorOf(p), p.getInitials(), inkOf(p)});
+                colorOf(p), p.getInitials(), inkOf(p), this.partyJson(p), "false"});
+        }
+        for (Player p : this.gone) {
+            // at the bottom, with no icon (their colour is free for others)
+            rows.add(new String[]{p.getId(), p.getName(), "Left the game", PlayerStatus.GRAY, "false",
+                "", p.getInitials(), "", this.partyJson(p), "true"});
         }
         return rows;
+    }
+
+    /**
+     * Someone's session scores, for the phones and the host page: their place in each game type
+     * they've played this session (by session points in it, the same points sharing a place),
+     * and their party points from those places (3 for 1st, 2 for 2nd, 1 for 3rd), so every game
+     * type counts the same however it keeps score. A game type only counts once two or more
+     * people have played it and they're not all tied.
+     * @param p the player (playing, waiting, or left this session).
+     * @return e.g. {"points":5,"results":[["HEADBANDS",1,14],["MAP QUIZ",2,22]]}.
+     */
+    private String partyJson(Player p) {
+        List<Player> all = this.known();
+        int points = 0;
+        StringBuilder results = new StringBuilder();
+        for (Map.Entry<String, Integer> e : p.getSession().entrySet()) {
+            int played = 0;
+            int ahead = 0;
+            boolean allSame = true;
+            for (Player other : all) {
+                Integer theirs = other.getSession().get(e.getKey());
+                if (theirs == null) {
+                    continue;
+                }
+                played++;
+                if (theirs > e.getValue()) {
+                    ahead++;
+                }
+                if (!theirs.equals(e.getValue())) {
+                    allSame = false;
+                }
+            }
+            if (played < 2 || allSame) {
+                continue; // nobody to beat yet
+            }
+            int place = ahead + 1;
+            points += Math.max(0, PARTY_FIRST + 1 - place);
+            results.append(results.length() > 0 ? "," : "").append('[').append(Json.text(e.getKey()))
+                   .append(',').append(place).append(',').append(e.getValue()).append(']');
+        }
+        return "{\"points\":" + points + ",\"results\":[" + results + "]}";
     }
 
     /**
@@ -736,7 +886,7 @@ public class Room {
 
     /**
      * Reads something from the game while holding the lock.
-     * @param reader what to read, e.g. () -> game.getHostStatus().
+     * @param reader what to read, e.g. () -> game.isInLobby().
      * @param <T> what it returns.
      * @return the value.
      */
@@ -764,20 +914,6 @@ public class Room {
 
     /// ICONS ===================================================================
     /**
-     * Finds someone who is here by name (capitals ignored).
-     * @param name the name.
-     * @return the player (playing or waiting), or null if nobody here has that name.
-     */
-    public Player byName(String name) {
-        for (Player p : this.everyone()) {
-            if (p.getName().equalsIgnoreCase(name)) {
-                return p;
-            }
-        }
-        return null;
-    }
-
-    /**
      * Adds a player's icon to the JSON: its colour, the initials, and their colour.
      * @param sb the JSON being built.
      * @param p the player.
@@ -788,7 +924,7 @@ public class Room {
         sb.append(",\"initials\":").append(Json.text(p.getInitials()));
     }
 
-    /** @return the player's icon colour, e.g. "#e5484d" (grey if they somehow have none). */
+    /** @return the player's icon colour, e.g. "#e94b4d" (grey if they somehow have none). */
     public static String colorOf(Player p) {
         return p.getColor() >= 0 && p.getColor() < PlayerColors.count() ? PlayerColors.hex(p.getColor()) : "#8b93a1";
     }
@@ -819,6 +955,13 @@ public class Room {
     private ArrayList<Player> everyone() {
         ArrayList<Player> all = new ArrayList<>(this.players);
         all.addAll(this.waiting);
+        return all;
+    }
+
+    /** @return everyone this session: playing, waiting, and those who left. */
+    private ArrayList<Player> known() {
+        ArrayList<Player> all = this.everyone();
+        all.addAll(this.gone);
         return all;
     }
 
@@ -863,7 +1006,6 @@ public class Room {
 
     /// SETTERS & GETTERS ===================================================================
     public synchronized Game getGame() {return this.game;}
-    public synchronized int playerCount() {return this.players.size();}
     public String getSiteTitle() {return this.siteTitle;}
     public String getCode() {return this.code;}
     public String getHostKey() {return this.hostKey;}

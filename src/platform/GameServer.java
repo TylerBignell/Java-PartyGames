@@ -42,8 +42,12 @@ public class GameServer {
     /// CLASS ATTRIBUTES ===================================================================
     private static final int MAX_TEXT_BYTES = 1000; // a typed name
     private static final String PAGE = "platform/web/index.html";
+    private static final String SITE_LOGO = "platform/web/logo.svg"; // the PARTY GAMES logo (see SiteLogo)
     // the only files phones can ask for from a game's folder (see Game.getFolder)
     private static final Set<String> GAME_FILES = Set.of("phone.js", "phone.css", "logo.svg");
+    // a game's own data and pictures: e.g. map-world.json or flags/fr.svg (letters, digits and
+    // dashes only, so nothing outside the game's folder can be asked for)
+    private static final Pattern GAME_DATA = Pattern.compile("^(flags/)?[a-z0-9-]+\\.(json|svg)$");
     // a room code at the start of the address, e.g. /KQXT/state (codes have no vowels, so
     // they never clash with other addresses like /ping)
     private static final Pattern ROOM_PATH = Pattern.compile(
@@ -179,6 +183,7 @@ public class GameServer {
                 }
             }
             case "/qr.svg" -> this.sendQr(ex, query.getOrDefault("t", ""));
+            case "/logo.svg" -> this.sendSiteLogo(ex);
             default -> {
                 // a game's logo for the host page's game picker, e.g. /logo/0.svg
                 if (path.startsWith("/logo/") && path.endsWith(".svg")) {
@@ -194,7 +199,7 @@ public class GameServer {
      * Addresses in a room, e.g. /KQXT/state. rest is the part after the code.
      */
     private void handleRoom(HttpExchange ex, Room room, String rest, Map<String, String> query) throws IOException {
-        if (rest.equals("/") || rest.equals("/host")) {
+        if (rest.equals("/") || rest.equals("/host") || rest.equals("/screen")) {
             this.sendPage(ex); // the page shows "no game with that code" if the room is gone
             return;
         }
@@ -211,6 +216,13 @@ public class GameServer {
         switch (rest) {
             case "/state" -> {
                 String json = room.awaitState(id, toInt(query.get("since")), NEWS_WAIT_MS);
+                if (json != null && "1".equals(query.get("screen"))) {
+                    // the TV screen shows a QR code to join, so it needs the join link too, and
+                    // the games (shown while the host picks one)
+                    json = json.substring(0, json.length() - 1) + ",\"online\":" + this.rooms.isOnline()
+                            + ",\"games\":" + this.rooms.gamesJson()
+                            + (this.link == null ? "" : this.link.json()) + "}";
+                }
                 this.send(ex, Response.json(json == null ? "{\"noroom\":true}" : json));
             }
             case "/join" -> this.join(ex, room, query);
@@ -338,11 +350,29 @@ public class GameServer {
      */
     private void sendGameFile(HttpExchange ex, Room room, String name) throws IOException {
         Game game = room.getGame();
-        if (game == null || !GAME_FILES.contains(name)) {
+        if (game == null || !(GAME_FILES.contains(name) || GAME_DATA.matcher(name).matches())) {
             this.send(ex, Response.notFound());
             return;
         }
-        this.sendFolderFile(ex, game.getFolder(), name);
+        this.sendFolderFile(ex, game, game.getFolder(), name);
+    }
+
+    /**
+     * The PARTY GAMES logo: six phones, each showing one of the games at random (each game's
+     * screen.svg), filled in fresh every time it loads (see SiteLogo).
+     */
+    private void sendSiteLogo(HttpExchange ex) throws IOException {
+        java.util.ArrayList<String> screens = new java.util.ArrayList<>();
+        for (String folder : this.rooms.gameFolders()) {
+            try {
+                screens.add(new String(Resources.read(folder + "/screen.svg"), StandardCharsets.UTF_8));
+            } catch (IOException e) {
+                // a game without a phone screen picture just doesn't show up in the logo
+            }
+        }
+        String svg = new String(Resources.read(SITE_LOGO), StandardCharsets.UTF_8);
+        String logo = SiteLogo.draw(svg, screens, this.random);
+        this.send(ex, new Response(200, logo.getBytes(StandardCharsets.UTF_8), "image/svg+xml", null));
     }
 
     /** A game's logo for the host page's game picker (by its place in the list). */
@@ -352,10 +382,10 @@ public class GameServer {
             this.send(ex, Response.notFound());
             return;
         }
-        this.sendFolderFile(ex, folders.get(index), "logo.svg");
+        this.sendFolderFile(ex, this.rooms.sampleGame(index), folders.get(index), "logo.svg");
     }
 
-    private void sendFolderFile(HttpExchange ex, String folder, String name) throws IOException {
+    private void sendFolderFile(HttpExchange ex, Game game, String folder, String name) throws IOException {
         byte[] data;
         try {
             data = Resources.read(folder + "/" + name);
@@ -364,10 +394,12 @@ public class GameServer {
             return;
         }
         String type = name.endsWith(".js") ? "text/javascript; charset=utf-8"
-                    : name.endsWith(".css") ? "text/css; charset=utf-8" : "image/svg+xml";
-        if (name.endsWith(".svg")) {
-            // a fresh colour shuffle every time the logo loads (see LogoColors), so it isn't kept
-            String logo = LogoColors.shuffle(new String(data, StandardCharsets.UTF_8), this.random);
+                    : name.endsWith(".css") ? "text/css; charset=utf-8"
+                    : name.endsWith(".json") ? "application/json; charset=utf-8" : "image/svg+xml";
+        if (name.equals("logo.svg")) {
+            // a fresh shuffle every time the logo loads (see LogoColors), so it isn't kept
+            String svg = new String(data, StandardCharsets.UTF_8);
+            String logo = game != null ? game.drawLogo(svg, this.random) : LogoColors.shuffle(svg, this.random);
             this.send(ex, new Response(200, logo.getBytes(StandardCharsets.UTF_8), type, null));
             return;
         }

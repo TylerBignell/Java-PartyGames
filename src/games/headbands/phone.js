@@ -5,7 +5,7 @@
 // The shared page (platform/web/index.html) loads this file. It handles joining, the Leave
 // button, the instructions popup and transition screens, and gives us helpers like
 // post, action, card, esc, ranked and who, plus the building blocks every game shares
-// (scoresCard, playersCard, orderList, tile, countdownBar, wheelTransition, finalScreen...).
+// (playersCard, orderList, tile, countdownBar, wheelTransition, finalScreen...).
 
 GAME = {
   view: headbandsView,
@@ -15,6 +15,8 @@ GAME = {
     ? { seconds: s.turnSeconds, left: s.timerLeft, zero: s.timerZero,
         done: "Time's up! Next player's turn." } : null,
   transition: headbandsTransition,
+  screen: headbandsScreen, // the TV screen (see TV SCREEN below)
+  tvPlayers: headbandsTvPlayers,
   // the Notes button only shows while guessing; a new round starts with empty notes
   notes: s => s.state === 'GUESS' ? 'round ' + s.round : null,
   help: headbandsHelp,
@@ -316,15 +318,15 @@ function headbandsView(s, me) {
                    oninput="fixRounds(false)" onchange="fixRounds(true)"></label>
         </div>
         <p class="notice turn-note" id="turn-note"${turnNote ? '' : ' hidden'}>${esc(turnNote)}</p>
-        <button onclick="startGame(true)" class="alt" ${enough ? '' : 'disabled'}>Start Themed Game</button>
-        <button onclick="startGame(false)" ${enough ? '' : 'disabled'}>Start No Theme Game</button>`)
-        + card(`<p class="h1">Players (${s.players.length}):</p>
+        <button onclick="startGame(false)" ${enough ? '' : 'disabled'}>Start No Theme Game</button>
+        <button onclick="startGame(true)" class="alt" ${enough ? '' : 'disabled'}>Start Themed Game</button>`)
+        + card(`${playersHeading(s)}
         <ul class="players">${ranked(s).map(({ i }) => `<li>${who(s, i)}</li>`).join('')}</ul>`);
     }
 
     case 'THEME':
       if (me.done) {
-        return card('<p class="big">Theme sent!</p><p class="muted">Waiting for everyone else…</p>')
+        return card('<p class="big">Theme sent!</p>')
              + playersCard(s, p => p.done);
       }
       return card(`<p class="h1">Suggest a theme:</p>
@@ -371,7 +373,7 @@ function headbandsView(s, me) {
       // Everyone has a button selected: a big yellow countdown replaces everything above
       // the buttons, so nobody misses that they only have a moment to change their mind
       if (s.endsIn !== undefined) {
-        return countdownBar(s.endsIn, "Everyone's in!<br>Round ends in", 'Tap a button below to change your mind.')
+        return countdownBar(s.endsIn, "Everyone's in!<br>Round ends in")
              + card(bottom) + finishOrder(s); // scores are on the tiles and in the finish order
       }
       // stays up after you tap a button; it only goes when the countdown above replaces it
@@ -413,6 +415,51 @@ function headbandsView(s, me) {
       return finalScreen(s, '<button onclick="backToLobby()">Back to lobby</button>');
   }
   return card('Unknown state');
+}
+
+/// TV SCREEN ========================================================================
+// The left two-thirds of the TV (the QR code, timer and players are on the right).
+// Everyone can see the TV, including whoever is guessing, so it never shows an image while
+// guessing: just the finish order. At the reveal it shows everyone's image (the server only
+// gives the TV images then).
+function headbandsScreen(s) {
+  const theme = s.themed && s.theme && s.state !== 'THEME'
+    ? `<div class="strip purple"><span class="h1">Theme:</span> ${esc(s.theme)}</div>` : '';
+  switch (s.state) {
+    case 'LOBBY':
+      return card('<p class="big">Getting ready…</p>');
+    case 'THEME':
+      return card('<p class="big">Everyone\'s suggesting a theme…</p>');
+    case 'UPLOAD':
+      return theme + card('<p class="big">Everyone\'s finding an image…</p>');
+    case 'GUESS': {
+      const first = s.firstGuesser >= 0
+        ? `<div class="spotlight small">${icon(s.players[s.firstGuesser])}${esc(s.players[s.firstGuesser].name)}
+           guesses first, then go clockwise (to the left).</div>` : '';
+      const ending = s.endsIn !== undefined ? countdownBar(s.endsIn, "Everyone's in!<br>Round ends in") : '';
+      return (ending || first) + theme + finishOrder(s);
+    }
+    case 'REVEAL': {
+      const tiles = s.players.map((p, i) => tile(s, p, i,
+          p.hasImage ? image(s, i) : '<div class="hidden" style="font-size:1rem">No picture</div>',
+          (p.place > 0 ? ordinal(p.place) + ' · +' + p.points : 'No points')
+          + (p.foundBy ? '<br>Image from ' + esc(p.foundBy) : ''))).join('');
+      return theme + '<p class="h1 section">Here\'s what everyone had:</p>' + `<div class="grid">${tiles}</div>`
+           + (s.gameOver ? '<p class="tv-line">That was the last round!</p>' : '');
+    }
+    case 'FINAL': {
+      // the winner (the final scores are on the right)
+      const top = ranked(s);
+      if (top.length < 2) return card('<p class="big">Game over!</p>');
+      return `<div class="spotlight">${winnerTitle(top.map(x => x.p), p => p.total)}</div>`;
+    }
+  }
+  return '';
+}
+
+// The TV's players block: who's done while suggesting themes and finding images
+function headbandsTvPlayers(s) {
+  return s.state === 'THEME' || s.state === 'UPLOAD' ? playersCard(s, p => p.done) : null;
 }
 
 /// TRANSITION SCREENS ===============================================================

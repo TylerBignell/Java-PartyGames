@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 /**
  * One of a game's own buttons on the host page, e.g. Headbands' "End round".
  * The game says what it's called, its colour, when it shows, and what it does.
- * (End game, Change game and the Sound switch come from the platform.)
+ * (End game, Pick different game and the timer chime switch come from the platform.)
  */
 public class HostButton {
     /// CLASS ATTRIBUTES ===================================================================

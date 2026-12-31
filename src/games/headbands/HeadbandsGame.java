@@ -24,7 +24,6 @@ import platform.Text;
  */
 public class HeadbandsGame implements Game {
     /// CLASS ATTRIBUTES ===================================================================
-    // reassign these to fit your specifications
     static final String TITLE = "HEADBANDS"; // big title on the phones and host page
     // phones shrink images first (about 100-200 KB), so this is plenty, and keeps one
     // online server's memory safe
@@ -52,8 +51,6 @@ public class HeadbandsGame implements Game {
     static final int MAX_TIMER_SECONDS = 599;   // 9:59, so the timer never needs more than 4 characters
     static final long TIMER_ZERO_MS = 2000;     // how long the red "0" shows when time runs out
     static final int MAX_ROUNDS = 99;           // the most rounds a game can be set to
-
-    // host button colours, from the Party Games theme
 
     private final Random random;
     private Room room;              // everyone who has joined (set by attach)
@@ -551,6 +548,8 @@ public class HeadbandsGame implements Game {
             if (p.getRoundPoints() > 0) {
                 this.scoreCount++;
                 p.addPoints(p.getRoundPoints(), this.scoreCount);
+            } else {
+                p.joinSession(); // no points this round, but they played (session scores)
             }
         }
         this.gameOver = this.maxRounds > 0 && this.round >= this.maxRounds; // the last round
@@ -868,7 +867,7 @@ public class HeadbandsGame implements Game {
      * Decides whether a player is allowed to see someone's image.
      * While uploading you can see the image you found for your target.
      * During guessing you can see everyone's image except your own.
-     * At the reveal you can see all of them.
+     * At the reveal you can see all of them (and so can the TV screen, which isn't a player).
      * @param viewerId the player asking.
      * @param ofIndex index of the player whose image they want.
      * @return the player who owns the image, or null if not allowed.
@@ -876,8 +875,13 @@ public class HeadbandsGame implements Game {
     HeadbandsPlayer imageOwner(String viewerId, int ofIndex) {
         List<HeadbandsPlayer> players = this.players();
         HeadbandsPlayer viewer = this.find(viewerId);
-        if (viewer == null || ofIndex < 0 || ofIndex >= players.size()) {
+        if (ofIndex < 0 || ofIndex >= players.size()) {
             return null;
+        }
+        if (viewer == null) {
+            // the TV screen (or anyone who hasn't joined): everyone watches it, so it only
+            // gets images at the reveal, when everyone sees them all anyway
+            return this.state == stateReveal ? players.get(ofIndex) : null;
         }
         if (this.state == stateUpload) {
             // while uploading you can only see the image you found (for your target)
@@ -948,6 +952,16 @@ public class HeadbandsGame implements Game {
             return "Close the final scores and send everyone back to the lobby?";
         }
         return "End the game? Everyone sees the final scores, then goes back to the lobby.";
+    }
+
+    @Override
+    public String getEndGameLabel() {
+        if (this.state == stateLobby) {
+            return "Reset lobby";
+        } else if (this.state == stateFinal) {
+            return "Back to lobby";
+        }
+        return "End game";
     }
 
     /// HELPERS ===================================================================

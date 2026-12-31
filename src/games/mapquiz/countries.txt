@@ -1,0 +1,201 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+# code	name	other names (;)	maps (;)	area km2	neighbours (;)	territories (;)
+AD	Andorra	Principality of Andorra	world;europe	442	ES;FR	
+AE	United Arab Emirates	UAE;Emirates;The Emirates	world;asia	71279	OM;SA	
+AF	Afghanistan	Islamic Republic of Afghanistan;Islamic Emirate of Afghanistan	world;asia	642045	CN;IR;PK;TJ;TM;UZ	
+AG	Antigua and Barbuda	Antigua	world;americas	433		
+AL	Albania	Republic of Albania	world;europe	28335	GR;ME;MK;XK	
+AM	Armenia	Republic of Armenia	world;asia;europe	29558	AZ;GE;IR;TR	
+AO	Angola	Republic of Angola	world;africa	1249458	CD;CG;NA;ZM	
+AR	Argentina	Argentine Republic	world;americas	2782696	BO;BR;CL;PY;UY	
+AT	Austria	Republic of Austria	world;europe	83911	CH;CZ;DE;HU;IT;LI;SI;SK	
+AU	Australia	Commonwealth of Australia;Oz	world;asia	7706037		Indian Ocean Territories;Heard Island and McDonald Islands;Norfolk Island;Ashmore and Cartier Islands
+AZ	Azerbaijan	Republic of Azerbaijan	world;asia;europe	86403	AM;GE;IR;RU;TR	
+BA	Bosnia and Herzegovina	Bosnia;Bosnia Herzegovina;BiH;Bosnia-Herzegovina	world;europe	51684	HR;ME;RS	
+BB	Barbados		world;americas	389		
+BD	Bangladesh	People's Republic of Bangladesh	world;asia	135650	IN;MM	
+BE	Belgium	Kingdom of Belgium	world;europe	30632	DE;FR;LU;NL	
+BF	Burkina Faso	Burkina	world;africa	273685	BJ;CI;GH;ML;NE;TG	
+BG	Bulgaria	Republic of Bulgaria	world;europe	112421	GR;MK;RO;RS;TR	
+BH	Bahrain	Kingdom of Bahrain	world;asia	541		
+BI	Burundi	Republic of Burundi	world;africa	27207	CD;RW;TZ	
+BJ	Benin	Republic of Benin	world;africa	116582	BF;NE;NG;TG	
+BN	Brunei	Brunei Darussalam	world;asia	5672	MY	
+BO	Bolivia	Plurinational State of Bolivia	world;americas	1090274	AR;BR;CL;PE;PY	
+BR	Brazil	Federative Republic of Brazil;Brasil	world;americas	8499392	AR;BO;CO;FR;GY;PE;PY;SR;UY;VE	
+BS	Bahamas	The Bahamas;Commonwealth of The Bahamas	world;americas	12667		
+BT	Bhutan	Kingdom of Bhutan	world;asia	39877	CN;IN	
+BW	Botswana	Republic of Botswana	world;africa	580623	NA;ZA;ZW	
+BY	Belarus	Republic of Belarus;Belorussia;Byelorussia	world;europe	206693	LT;LV;PL;RU;UA	
+BZ	Belize		world;americas	22780	GT;MX	
+CA	Canada		world;americas	9872058	US	
+CD	Democratic Republic of the Congo	DR Congo;DRC;DROC;Congo-Kinshasa;Congo Kinshasa;Democratic Republic of Congo	world;africa	2334629	AO;BI;CF;CG;RW;SS;TZ;UG;ZM	
+CF	Central African Republic	CAR	world;africa	620985	CD;CG;CM;SD;SS;TD	
+CG	Republic of the Congo	Republic of Congo;Congo-Brazzaville;Congo Brazzaville;Congo Republic	world;africa	346876	AO;CD;CF;CM;GA	
+CH	Switzerland	Swiss Confederation	world;europe	41207	AT;DE;FR;IT;LI	
+CI	Ivory Coast	Côte d'Ivoire;Cote d Ivoire;Republic of Côte d'Ivoire	world;africa	322296	BF;GH;GN;LR;ML	
+CL	Chile	Republic of Chile	world;americas	737449	AR;BO;PE	
+CM	Cameroon	Republic of Cameroon	world;africa	465883	CF;CG;GA;GQ;NG;TD	
+CN	China	PRC;People's Republic of China;Mainland China	world;asia	9371233	AF;BT;IN;KG;KP;KZ;LA;MM;MN;NP;PK;RU;TJ;VN	Macao S.A.R;Hong Kong S.A.R.
+CO	Colombia	Republic of Colombia	world;americas	1139435	BR;EC;PA;PE;VE	
+CR	Costa Rica	Republic of Costa Rica	world;americas	51513	NI;PA	
+CU	Cuba	Republic of Cuba	world;americas	109298		
+CV	Cabo Verde	Cape Verde;Republic of Cabo Verde;Republic of Cape Verde	world;africa	3585		
+CY	Cyprus	Republic of Cyprus	world;asia;europe	9178		
+CZ	Czechia	Czech Republic;Czech;Czechia Republic	world;europe	78482	AT;DE;PL;SK	
+DE	Germany	Federal Republic of Germany	world;europe	356167	AT;BE;CH;CZ;DK;FR;LU;NL;PL	
+DJ	Djibouti	Republic of Djibouti	world;africa	21704	ER;ET;SO	
+DK	Denmark	Kingdom of Denmark	world;europe	42417	DE	Greenland;Faroe Islands
+DM	Dominica	Commonwealth of Dominica	world;americas	698		
+DO	Dominican Republic	DR;Dominican Rep	world;americas	48590	HT	
+DZ	Algeria	People's Democratic Republic of Algeria	world;africa	2322749	EH;LY;MA;ML;MR;NE;TN	
+EC	Ecuador	Republic of Ecuador	world;americas	255668	CO;PE	
+EE	Estonia	Republic of Estonia	world;europe	45456	LV;RU	
+EG	Egypt	Arab Republic of Egypt	world;africa;asia	1003591	IL;LY;PS;SD	
+EH	Western Sahara	Sahrawi Republic;SADR;Sahrawi Arab Democratic Republic;W Sahara;W. Sahara	world;africa	90794	DZ;MA;MR	
+ER	Eritrea	State of Eritrea	world;africa	123684	DJ;ET;SD	
+ES	Spain	Kingdom of Spain	world;europe	506165	AD;FR;PT	
+ET	Ethiopia	Federal Democratic Republic of Ethiopia	world;africa	1131786	DJ;ER;KE;SD;SO;SS	
+FI	Finland	Republic of Finland	world;europe	330493	NO;RU;SE	Aland
+FJ	Fiji	Republic of Fiji	world;asia	18407		
+FM	Micronesia	Federated States of Micronesia;FSM	world;asia	524		
+FR	France	French Republic	world;europe	635047	AD;BE;BR;CH;DE;ES;IT;LU;MC;NL;SR	Saint Pierre and Miquelon;Wallis and Futuna;Saint Martin;Saint Barthelemy;French Polynesia;New Caledonia;French Southern and Antarctic Lands
+GA	Gabon	Gabonese Republic	world;africa	260663	CG;CM;GQ	
+GB	United Kingdom	UK;U.K.;Britain;Great Britain;GB;United Kingdom of Great Britain and Northern Ireland	world;europe	239614	IE	South Georgia and the Islands;British Indian Ocean Territory;Saint Helena;Pitcairn Islands;Anguilla;Falkland Islands;Cayman Islands;Bermuda;British Virgin Islands;Turks and Caicos Islands;Montserrat;Jersey;Guernsey;Isle of Man
+GD	Grenada		world;americas	286		
+GE	Georgia		world;asia;europe	69305	AM;AZ;RU;TR	
+GH	Ghana	Republic of Ghana	world;africa	239566	BF;CI;TG	
+GM	Gambia	The Gambia;Republic of The Gambia	world;africa	10314	SN	
+GN	Guinea	Guinea-Conakry;Guinea Conakry;Republic of Guinea	world;africa	244926	CI;GW;LR;ML;SL;SN	
+GQ	Equatorial Guinea	Republic of Equatorial Guinea	world;africa	26644	CM;GA	
+GR	Greece	Hellenic Republic	world;europe	130165	AL;BG;MK;TR	
+GT	Guatemala	Republic of Guatemala	world;americas	108481	BZ;HN;MX;SV	
+GW	Guinea-Bissau	Guinea Bissau;Republic of Guinea-Bissau	world;africa	32056	GN;SN	
+GY	Guyana	Co-operative Republic of Guyana	world;americas	211948	BR;SR;VE	
+HN	Honduras	Republic of Honduras	world;americas	113516	GT;NI;SV	
+HR	Croatia	Republic of Croatia	world;europe	54419	BA;HU;ME;RS;SI	
+HT	Haiti	Republic of Haiti	world;americas	26806	DO	
+HU	Hungary	Republic of Hungary	world;europe	92960	AT;HR;RO;RS;SI;SK;UA	
+ID	Indonesia	Republic of Indonesia	world;asia	1872165	MY;PG;TL	
+IE	Ireland	Eire;Republic of Ireland;Éire	world;europe	68698	GB	
+IL	Israel	State of Israel	world;asia	22051	EG;JO;LB;PS;SY	
+IN	India	Republic of India	world;asia	3157935	BD;BT;CN;MM;NP;PK	
+IQ	Iraq	Republic of Iraq	world;asia	437451	IR;JO;KW;SA;SY;TR	
+IR	Iran	Islamic Republic of Iran	world;asia	1622833	AF;AM;AZ;IQ;PK;TM;TR	
+IS	Iceland	Republic of Iceland	world;europe	101155		
+IT	Italy	Italian Republic	world;europe	300287	AT;CH;FR;SI;SM;VA	
+JM	Jamaica		world;americas	10933		
+JO	Jordan	Hashemite Kingdom of Jordan	world;asia	88860	IL;IQ;PS;SA;SY	
+JP	Japan	State of Japan	world;asia	370098		
+KE	Kenya	Republic of Kenya	world;africa	594836	ET;SO;SS;TZ;UG	
+KG	Kyrgyzstan	Kyrgyz Republic;Kirgizstan;Kyrgyz	world;asia	198651	CN;KZ;TJ;UZ	
+KH	Cambodia	Kingdom of Cambodia	world;asia	181363	LA;TH;VN	
+KI	Kiribati	Republic of Kiribati	world;asia	938		
+KM	Comoros	Union of the Comoros	world;africa	1586		
+KN	Saint Kitts and Nevis	St Kitts and Nevis;Saint Kitts;St Kitts;Saint Christopher and Nevis	world;americas	233		
+KP	North Korea	DPRK;Democratic People's Republic of Korea;N Korea;N. Korea	world;asia	122494	CN;KR;RU	
+KR	South Korea	Korea Republic;Republic of Korea;ROK;S Korea;S. Korea	world;asia	97154	KP	
+KW	Kuwait	State of Kuwait	world;asia	17330	IQ;SA	
+KZ	Kazakhstan	Republic of Kazakhstan;Kazakstan	world;asia;europe	2712784	CN;KG;RU;TM;UZ	
+LA	Laos	Lao;Lao People's Democratic Republic;Lao PDR	world;asia	228947	CN;KH;MM;TH;VN	
+LB	Lebanon	Lebanese Republic	world;asia	10012	IL;SY	
+LC	Saint Lucia	St Lucia	world;americas	551		
+LI	Liechtenstein	Principality of Liechtenstein	world;europe	138	AT;CH	
+LK	Sri Lanka	Democratic Socialist Republic of Sri Lanka	world;asia	66043		
+LR	Liberia	Republic of Liberia	world;africa	95663	CI;GN;SL	
+LS	Lesotho	Kingdom of Lesotho	world;africa	30028	ZA	
+LT	Lithuania	Republic of Lithuania	world;europe	64520	BY;LV;PL;RU	
+LU	Luxembourg	Grand Duchy of Luxembourg	world;europe	2612	BE;DE;FR	
+LV	Latvia	Republic of Latvia	world;europe	64261	BY;EE;LT;RU	
+LY	Libya	State of Libya	world;africa	1626501	DZ;EG;NE;SD;TD;TN	
+MA	Morocco	Kingdom of Morocco	world;africa	582423	DZ;EH	
+MC	Monaco	Principality of Monaco	world;europe	12	FR	
+MD	Moldova	Republic of Moldova;Moldavia	world;europe	33117	RO;UA	
+ME	Montenegro		world;europe	13666	AL;BA;HR;RS;XK	
+MG	Madagascar	Republic of Madagascar	world;africa	594600		
+MH	Marshall Islands	Marshalls;Republic of the Marshall Islands	world;asia	237		
+MK	North Macedonia	Macedonia;Republic of North Macedonia;N Macedonia	world;europe	25364	AL;BG;GR;RS;XK	
+ML	Mali	Republic of Mali	world;africa	1258214	BF;CI;DZ;GN;MR;NE;SN	
+MM	Myanmar	Burma;Republic of the Union of Myanmar	world;asia	662765	BD;CN;IN;LA;TH	
+MN	Mongolia		world;asia	1560400	CN;RU	
+MR	Mauritania	Islamic Republic of Mauritania	world;africa	1038346	DZ;EH;ML;SN	
+MT	Malta	Republic of Malta	world;europe	274		
+MU	Mauritius	Republic of Mauritius	world;africa	1879		
+MV	Maldives	Republic of Maldives	world;asia	66		
+MW	Malawi	Republic of Malawi	world;africa	119795	MZ;TZ;ZM	
+MX	Mexico	United Mexican States	world;americas	1962276	BZ;GT;US	
+MY	Malaysia		world;asia	327645	BN;ID;TH	
+MZ	Mozambique	Republic of Mozambique	world;africa	790678	MW;SZ;TZ;ZA;ZM;ZW	
+NA	Namibia	Republic of Namibia	world;africa	824657	AO;BW;ZA;ZM	
+NE	Niger	Republic of the Niger	world;africa	1185059	BF;BJ;DZ;LY;ML;NG;TD	
+NG	Nigeria	Federal Republic of Nigeria	world;africa	911556	BJ;CM;NE;TD	
+NI	Nicaragua	Republic of Nicaragua	world;americas	129242	CR;HN	
+NL	Netherlands	Holland;The Netherlands;Kingdom of the Netherlands	world;europe	37134	BE;DE;FR	Aruba;Curaçao;Sint Maarten
+NO	Norway	Kingdom of Norway	world;europe	384248	FI;RU;SE	
+NP	Nepal	Federal Democratic Republic of Nepal	world;asia	147195	CN;IN	
+NR	Nauru	Republic of Nauru	world;asia	28		
+NZ	New Zealand	Aotearoa;Aotearoa New Zealand;NZ	world;asia	266862		Niue;Cook Islands
+OM	Oman	Sultanate of Oman	world;asia	312071	AE;SA;YE	
+PA	Panama	Republic of Panama	world;americas	74245	CO;CR	
+PE	Peru	Republic of Peru	world;americas	1296291	BO;BR;CL;CO;EC	
+PG	Papua New Guinea	PNG;Independent State of Papua New Guinea	world;asia	464290	ID	
+PH	Philippines	The Philippines;Republic of the Philippines	world;asia	290305		
+PK	Pakistan	Islamic Republic of Pakistan	world;asia	873780	AF;CN;IN;IR	
+PL	Poland	Republic of Poland	world;europe	312552	BY;CZ;DE;LT;RU;SK;UA	
+PS	Palestine	State of Palestine;Palestinian Territories	world;asia	6333	EG;IL;JO	
+PT	Portugal	Portuguese Republic	world;europe	90759	ES	
+PW	Palau	Republic of Palau	world;asia	341		
+PY	Paraguay	Republic of Paraguay	world;americas	400906	AR;BO;BR	
+QA	Qatar	State of Qatar	world;asia	11074	SA	
+RO	Romania		world;europe	235769	BG;HU;MD;RS;UA	
+RS	Serbia	Republic of Serbia	world;europe	77490	BA;BG;HR;HU;ME;MK;RO;XK	
+RU	Russia	Russian Federation;Russian Fed	world;europe;asia	16879710	AZ;BY;CN;EE;FI;GE;KP;KZ;LT;LV;MN;NO;PL;UA	
+RW	Rwanda	Republic of Rwanda	world;africa	25386	BI;CD;TZ;UG	
+SA	Saudi Arabia	KSA;Saudi;Kingdom of Saudi Arabia	world;asia	1925845	AE;IQ;JO;KW;OM;QA;YE	
+SB	Solomon Islands	Solomons	world;asia	25740		
+SC	Seychelles	The Seychelles;Republic of Seychelles	world;africa	174		
+SD	Sudan	Republic of the Sudan;Republic of Sudan	world;africa	1863052	CF;EG;ER;ET;LY;SS;TD	
+SE	Sweden	Kingdom of Sweden	world;europe	442974	FI;NO	
+SG	Singapore	Republic of Singapore	world;asia	485		
+SI	Slovenia	Republic of Slovenia	world;europe	20194	AT;HR;HU;IT	
+SK	Slovakia	Slovak Republic	world;europe	48338	AT;CZ;HU;PL;UA	
+SL	Sierra Leone	Republic of Sierra Leone	world;africa	71876	GN;LR	
+SM	San Marino	Republic of San Marino	world;europe	68	IT	
+SN	Senegal	Republic of Senegal	world;africa	197328	GM;GN;GW;ML;MR	
+SO	Somalia	Federal Republic of Somalia	world;africa	642096	DJ;ET;KE	
+SR	Suriname	Surinam;Republic of Suriname	world;americas	145575	BR;FR;GY	
+SS	South Sudan	Republic of South Sudan;S Sudan	world;africa	623974	CD;CF;ET;KE;SD;UG	
+ST	São Tomé and Príncipe	Sao Tome and Principe;Sao Tome;São Tomé;Democratic Republic of São Tomé and Príncipe	world;africa	986		
+SV	El Salvador	Salvador;Republic of El Salvador	world;americas	20391	GT;HN	
+SY	Syria	Syrian Arab Republic	world;asia	185971	IL;IQ;JO;LB;TR	
+SZ	Eswatini	Swaziland;Kingdom of Eswatini;eSwatini	world;africa	16992	MZ;ZA	
+TD	Chad	Republic of Chad	world;africa	1271010	CF;CM;LY;NE;NG;SD	
+TG	Togo	Togolese Republic	world;africa	57140	BF;BJ;GH	
+TH	Thailand	Kingdom of Thailand	world;asia	515730	KH;LA;MM;MY	
+TJ	Tajikistan	Republic of Tajikistan;Tadjikistan;Tadzhikistan	world;asia	142293	AF;CN;KG;UZ	
+TL	Timor-Leste	East Timor;Timor Leste;Timor;Democratic Republic of Timor-Leste	world;asia	15021	ID	
+TM	Turkmenistan		world;asia	470629	AF;IR;KZ;UZ	
+TN	Tunisia	Republic of Tunisia	world;africa	156658	DZ;LY	
+TO	Tonga	Kingdom of Tonga	world;asia	432		
+TR	Turkey	Türkiye;Turkiye;Republic of Türkiye;Republic of Turkey	world;asia;europe	779822	AM;AZ;BG;GE;GR;IQ;IR;SY	
+TT	Trinidad and Tobago	Trinidad;Republic of Trinidad and Tobago	world;americas	5102		
+TV	Tuvalu		world;asia	10		
+TW	Taiwan	Republic of China;ROC;Chinese Taipei	world;asia	35998		
+TZ	Tanzania	United Republic of Tanzania	world;africa	945787	BI;CD;KE;MW;MZ;RW;UG;ZM	
+UA	Ukraine	the Ukraine	world;europe	570154	BY;HU;MD;PL;RO;RU;SK	
+UG	Uganda	Republic of Uganda	world;africa	242555	CD;KE;RW;SS;TZ	
+US	United States	USA;U.S.A.;US;U.S.;America;United States of America;The States	world;americas	9439416	CA;MX	Northern Mariana Islands;United States Virgin Islands;Guam;American Samoa;Puerto Rico
+UY	Uruguay	Oriental Republic of Uruguay	world;americas	177565	AR;BR	
+UZ	Uzbekistan	Republic of Uzbekistan	world;asia	447367	AF;KG;KZ;TJ;TM	
+VA	Vatican City	Vatican;Holy See;The Vatican;Vatican City State;State of the Vatican City	world;europe	1	IT	
+VC	Saint Vincent and the Grenadines	St Vincent and the Grenadines;Saint Vincent;St Vincent;SVG	world;americas	311		
+VE	Venezuela	Bolivarian Republic of Venezuela	world;americas	914324	BR;CO;GY	
+VN	Vietnam	Viet Nam;Socialist Republic of Vietnam	world;asia	328939	CN;KH;LA	
+VU	Vanuatu	Republic of Vanuatu	world;asia	11292		
+WS	Samoa	Independent State of Samoa	world;asia	2702		
+XK	Kosovo	Republic of Kosovo	world;europe	10912	AL;ME;MK;RS	
+YE	Yemen	Republic of Yemen	world;asia	454136	OM;SA	
+ZA	South Africa	RSA;Republic of South Africa;S Africa;S. Africa	world;africa	1221683	BW;LS;MZ;NA;SZ;ZW	
+ZM	Zambia	Republic of Zambia	world;africa	755596	AO;CD;MW;MZ;NA;TZ;ZW	
+ZW	Zimbabwe	Republic of Zimbabwe	world;africa	390184	BW;MZ;ZA;ZM	

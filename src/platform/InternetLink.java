@@ -3,6 +3,9 @@
 
 package platform;
 
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
 /**
  * The laptop version's internet link: a free Cloudflare Quick Tunnel, so phones anywhere can
  * join. Keeps track of how it's going, so the host page can show it:
@@ -10,13 +13,16 @@ package platform;
  *   <li>"starting": cloudflared is starting up</li>
  *   <li>"checking": it has an address, and the laptop is making sure it really works</li>
  *   <li>"online": players can scan the QR code</li>
- *   <li>"unsure": it has an address but couldn't confirm it works yet (it usually does soon)</li>
+ *   <li>"unsure": it has an address but couldn't confirm it works yet; it keeps checking, and
+ *       becomes "online" as soon as it does</li>
  *   <li>"failed": it didn't start (reason says why); the host page offers Try again</li>
  * </ul>
  */
 public class InternetLink {
     /// CLASS ATTRIBUTES ===================================================================
-    private final String exe; // the cloudflared program ("" = search the usual places)
+    private static final long CONNECT_WAIT_MS = 30_000;     // the longest to wait for cloudflared to connect
+    private static final long FIRST_CHECK_MS = 45_000;      // then "checking" this long...
+    private static final long KEEP_CHECKING_MS = 10 * 60_000; // ...then "couldn't confirm", checking this long more
     private final int port;   // the game server's port on this laptop
     private CloudflareTunnel tunnel;
     private String status = "starting";
@@ -26,11 +32,9 @@ public class InternetLink {
 
     ///CONSTRUCTORS ===================================================================
     /**
-     * @param exe the cloudflared program set by the user ("" to search the usual places).
      * @param port the port the game server is running on.
      */
-    public InternetLink(String exe, int port) {
-        this.exe = exe;
+    public InternetLink(int port) {
         this.port = port;
     }
 
@@ -46,15 +50,22 @@ public class InternetLink {
         this.reason = null;
         System.out.println("Starting the internet link (Cloudflare)...");
         this.tunnel = new CloudflareTunnel();
-        this.tunnel.start(this.exe, this.port,
-                publicUrl -> new Thread(() -> this.check(mine, publicUrl), "tunnel-check").start(),
+        CountDownLatch ready = new CountDownLatch(1); // opens once cloudflared says it's connected
+        this.tunnel.start(this.port,
+                publicUrl -> new Thread(() -> this.check(mine, publicUrl, ready), "tunnel-check").start(),
+                ready::countDown,
                 why -> this.failed(mine, why));
     }
 
     /**
      * Only puts the address in the QR code once it really works from the internet.
+     * The check waits until cloudflared says the tunnel is connected: asking any earlier,
+     * before the address exists, can make the laptop remember "no such address" for several
+     * minutes (Windows does this), and every check after that fails even once it works.
+     * If it can't confirm the link at first, it keeps checking in the background, and the
+     * host page's "couldn't confirm" note goes away as soon as it works.
      */
-    private void check(int mine, String publicUrl) {
+    private void check(int mine, String publicUrl, CountDownLatch ready) {
         synchronized (this) {
             if (mine != this.attempt) {
                 return;
@@ -63,15 +74,29 @@ public class InternetLink {
             this.url = publicUrl;
         }
         System.out.println("Checking the internet link works: " + publicUrl);
-        boolean works = CloudflareTunnel.waitUntilReachable(publicUrl, 45_000);
+        try {
+            ready.await(CONNECT_WAIT_MS, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            return;
+        }
+        boolean works = CloudflareTunnel.waitUntilReachable(publicUrl, FIRST_CHECK_MS);
+        if (!works) {
+            synchronized (this) {
+                if (mine != this.attempt) {
+                    return;
+                }
+                this.status = "unsure";
+            }
+            System.out.println("Couldn't confirm the link yet; it may take a minute: " + publicUrl);
+            works = CloudflareTunnel.waitUntilReachable(publicUrl, KEEP_CHECKING_MS);
+        }
         synchronized (this) {
-            if (mine != this.attempt) {
+            if (mine != this.attempt || !works) {
                 return;
             }
-            this.status = works ? "online" : "unsure";
+            this.status = "online";
         }
-        System.out.println(works ? "Players anywhere can join at: " + publicUrl
-                : "Couldn't confirm the link yet; it may take a minute: " + publicUrl);
+        System.out.println("Players anywhere can join at: " + publicUrl);
     }
 
     private synchronized void failed(int mine, String why) {
@@ -99,11 +124,6 @@ public class InternetLink {
         return ",\"link\":{\"status\":" + Json.text(this.status)
                 + ",\"url\":" + Json.text(this.url)
                 + ",\"reason\":" + Json.text(this.reason) + "}";
-    }
-
-    /** @return the public address once it's working (or probably working), else null. */
-    public synchronized String getUrl() {
-        return "online".equals(this.status) || "unsure".equals(this.status) ? this.url : null;
     }
 
     /**

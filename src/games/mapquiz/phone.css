@@ -1,0 +1,86 @@
+/* Copyright (c) 2026 Tyler Bignell */
+/* Licensed under the MIT License - see LICENSE file for details */
+
+/* MAP QUIZ: styles only MAP QUIZ uses. The shared building blocks (toggle buttons, the
+   countdown bar, spotlight banners, scores lists...) are in the shared page,
+   platform/web/index.html, so it looks like part of the same set as Headbands. */
+
+/* the map */
+.map-card { position: relative; padding: 8px; }
+#mq-map svg.mq-map { display: block; width: 100%; height: auto; max-height: 40vh; touch-action: none;
+  background: #0f1116; border-radius: 8px; user-select: none; -webkit-user-select: none; }
+.mq-map path, .mq-map circle.dot { stroke: #14161c; stroke-width: .5; vector-effect: non-scaling-stroke;
+  transition: fill .25s; }
+.mq-map circle.dot { stroke: #ffffff; stroke-width: 1; }
+.mq-map path.bg { pointer-events: none; }
+/* a place just found: a quick bright flash, and a ripple in the finder's colour */
+.mq-map .flash { animation: mq-flash .9s ease-out; }
+@keyframes mq-flash { 0% { filter: brightness(1.9); } 100% { filter: brightness(1); } }
+.mq-map .ripple { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; pointer-events: none;
+  animation: mq-ripple 1.2s ease-out forwards; }
+@keyframes mq-ripple { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+.zoom-reset { position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; margin: 0; padding: 0;
+  border-radius: 8px; background: #1f232cdd; color: var(--text); font-size: 1.1rem; }
+.tap-info { margin: 6px 4px 0; min-height: 24px; font-size: .9rem; color: var(--muted); }
+.tap-info .pi { width: 22px; height: 22px; font-size: .62rem; margin-right: 6px; } /* the finder's icon */
+.tap-info .pi.teamed { margin-left: 3px; margin-right: 9px; }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px;
+  vertical-align: -1px; border: 1px solid #ffffff55; }
+
+/* typing a place: the box, then the line saying what happened */
+.type-row { display: flex; gap: 8px; }
+.type-row input { flex: 1; min-width: 0; font-size: 1.1rem; }
+.type-row button { width: 56px; margin: 0; flex: none; font-size: 1.2rem; }
+.feedback { margin: 8px 2px 0; min-height: 1.4em; font-weight: 700; opacity: 0; transition: opacity .2s; }
+.feedback.show { opacity: 1; }
+.feedback.new { color: var(--green); }
+.feedback.taken, .feedback.info { color: var(--orange); }
+.feedback.mine, .feedback.wait { color: var(--muted); }
+.feedback.wrong { color: var(--red); }
+input.shake { animation: mq-shake .35s; border-color: var(--red) !important; }
+@keyframes mq-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.toggles { display: flex; gap: 8px; margin-top: 10px; }
+.toggles button { flex: 1; margin: 0; }
+
+/* the clues (Clue Game): up to three, with a bar that empties over the 10 seconds to the next */
+.clue-card { border: 2px solid var(--purple); background: var(--purple-tint); }
+.clue-card .h1 { color: var(--text); }
+.clue-line { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 8px; opacity: .6; }
+.clue-line.newest { opacity: 1; }
+.clue-num { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--purple); color: var(--ink-dark);
+            font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; margin-top: 2px; }
+.clue-text { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.clue-flag { display: block; height: 110px; max-width: 100%; margin: 0; border-radius: 4px;
+  box-shadow: 0 2px 10px #0008; background: #fff; }
+.clue-bar { height: 8px; border-radius: 4px; background: #00000055; overflow: hidden; }
+.clue-bar div { height: 100%; background: var(--purple); animation-name: mq-empty; animation-timing-function: linear;
+  animation-fill-mode: forwards; }
+@keyframes mq-empty { to { width: 0; } }
+.clue-card.reveal.got { border-color: var(--green); background: var(--green-tint); }
+.clue-card.reveal.missed { border-color: #555b68; background: #00000033; }
+.clue-answer { font-size: 1.2rem; font-weight: 800; margin: 0; }
+
+/* the team screen: tap a team to join it */
+.team-slots { display: flex; flex-direction: column; gap: 10px; }
+.team-slot { display: block; width: 100%; text-align: left; margin: 0; padding: 12px; border-radius: 10px;
+  background: #171a21; border: 2px solid var(--line); color: var(--text); font-weight: 400; }
+.team-slot .h1 { margin: 0 0 4px; }
+.team-slot.mine { box-shadow: 0 0 0 2px #ffffff inset; }
+.team-slot:disabled { opacity: .55; }
+
+/* team scores: each team in a block with its colour */
+.team-score { border-left: 5px solid; border-radius: 0; padding: 6px 0 6px 10px; margin: 6px 0; }
+.team-name { display: flex; align-items: center; gap: 4px; margin: 0; font-weight: 700; }
+.team-name b { margin-left: auto; }
+.team-name .check { margin-left: 6px; }
+.team-members { margin: 4px 0 0; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap;
+  align-items: center; gap: 2px 8px; }
+.team-members .pi { width: 22px; height: 22px; font-size: .62rem; margin-right: 4px; }
+.km { font-size: .85rem; margin: 8px 0 0; }
+
+/* the TV screen (the left two-thirds; the timer and scores are on the right): the map, with
+   the clue above it */
+.screen #mq-map svg.mq-map { display: block; width: 100%; height: auto; max-height: 66vh; background: #0f1116;
+  border-radius: 12px; }
+.screen .clue-text { font-size: 1.5rem; }
+.screen .clue-flag { height: 140px; }

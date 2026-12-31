@@ -113,7 +113,10 @@ public interface Game {
 
     /// HOST PAGE ===================================================================
     // (a game can also call room.chime() to chime on every phone, e.g. when a timer runs out)
-    /** @return the line under the QR code, e.g. "Game in progress - Round 2 of 5" ("" for none). */
+    /**
+     * @return the line under the QR code on the host page, e.g. "Game in progress - Round 2 of 5"
+     *         ("" for none, e.g. in the lobby, where the player list already says it).
+     */
     String getHostStatus();
 
     /**
@@ -124,8 +127,8 @@ public interface Game {
     PlayerStatus getStatus(Player player);
 
     /**
-     * The game's own buttons on the host page, e.g. "End round". (End game, Change game
-     * and the Sound switch are always there and come from the platform.)
+     * The game's own buttons on the host page, e.g. "End round". (End game, Pick
+     * different game and the timer chime switch are always there and come from the platform.)
      * @return the buttons, left to right.
      */
     List<HostButton> getHostButtons();
@@ -134,7 +137,24 @@ public interface Game {
     String getEndGameQuestion();
 
     /**
+     * @return the End game button's words for what it does now: "End game" (to the final
+     *         scores), "Back to lobby" (from the final scores) or "Reset lobby" (in the lobby).
+     */
+    String getEndGameLabel();
+
+    /**
      * The host's End game button. Must always work, from any point in the game.
      */
     void hostEndGame();
+
+    /**
+     * Draws the game's logo for one showing. Most logos just shuffle their colours (see
+     * LogoColors); a game can draw its own instead.
+     * @param svg the logo file (logo.svg in the game's folder).
+     * @param random for shuffling.
+     * @return the logo to send.
+     */
+    default String drawLogo(String svg, java.util.Random random) {
+        return LogoColors.shuffle(svg, random);
+    }
 }

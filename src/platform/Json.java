@@ -39,4 +39,17 @@ public final class Json {
         }
         return sb.append('"').toString();
     }
+
+    /**
+     * A list of texts as JSON.
+     * @param items e.g. ["FR", "DE"].
+     * @return e.g. ["FR","DE"]
+     */
+    public static String list(java.util.List<String> items) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < items.size(); i++) {
+            sb.append(i > 0 ? "," : "").append(text(items.get(i)));
+        }
+        return sb.append(']').toString();
+    }
 }

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+# typed name	reply
+Washington DC	Washington D.C. isn't a state
+DC	Washington D.C. isn't a state
+District of Columbia	Washington D.C. isn't a state
+Washington D.C.	Washington D.C. isn't a state
+Puerto Rico	Puerto Rico is a US territory, not a state
+Guam	Guam is a US territory, not a state
+American Samoa	American Samoa is a US territory, not a state
+US Virgin Islands	The US Virgin Islands are a territory, not a state
+Northern Mariana Islands	The Northern Mariana Islands are a US territory, not a state
+New England	New England is a region, not a state
+Dakota	Which Dakota? Try North Dakota or South Dakota
+Carolina	Which Carolina? Try North Carolina or South Carolina

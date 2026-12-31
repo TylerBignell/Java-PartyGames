@@ -1,0 +1,3994 @@
+# Copyright (c) 2026 Tyler Bignell
+# Licensed under the MIT License - see LICENSE file for details
+# code	clue (FLAG = the flag)
+AD	FLAG
+AD	It borders both Spain and France.
+AD	A tiny country high in the Pyrenees between France and Spain.
+AD	It borders 2 countries, and it's in Southern Europe.
+AD	Its capital starts with A, and it's in Southern Europe.
+AD	Catalan is an official language, and it's in Southern Europe.
+AD	Catalan is an official language, and it borders France.
+AD	Catalan is an official language, and it borders Spain.
+AD	Its name starts with A, and it's in Southern Europe.
+AD	It shares a border with Spain.
+AD	Its currency is the euro, and it borders Spain.
+AD	Its name has 7 letters, and it's in Southern Europe.
+AE	FLAG
+AE	Its currency is the dirham, and it borders Saudi Arabia.
+AE	Its name ends with S, and it's in Western Asia.
+AE	Its currency is the dirham, and it borders Oman.
+AE	Its name starts with U, and it's in Western Asia.
+AE	Its name has 18 letters, and it's in Western Asia.
+AE	The Burj Khalifa, the world's tallest building, is in Dubai, here.
+AE	Its currency is the dirham, and it's in Western Asia.
+AE	It borders both Oman and Saudi Arabia.
+AE	Its capital is Abu Dhabi.
+AE	It shares a border with Oman.
+AE	Arabic is an official language, and it borders Oman.
+AE	Its capital starts with A, and it's in Western Asia.
+AE	It borders 2 countries, and it's in Western Asia.
+AF	FLAG
+AF	Dari is an official language, and it borders Pakistan.
+AF	The Hindu Kush mountains cover much of it.
+AF	Dari is an official language, and it borders China.
+AF	It borders both Tajikistan and Turkmenistan.
+AF	It borders both Iran and Pakistan.
+AF	Its capital starts with K, and it's in South Asia.
+AF	It borders both Pakistan and Uzbekistan.
+AF	Pashto is an official language, and it borders Tajikistan.
+AF	Pashto is an official language, and it borders Turkmenistan.
+AF	It borders 6 countries, and it's in South Asia.
+AF	It borders both Pakistan and Turkmenistan.
+AF	Dari is an official language, and it's in South Asia.
+AF	Its name starts with A, and it's in South Asia.
+AF	Its name has 11 letters, and it's in South Asia.
+AF	Pashto is an official language, and it's in South Asia.
+AF	Its capital is Kabul.
+AF	It's a landlocked country in South Asia.
+AF	It shares a border with Pakistan.
+AF	It shares a border with Tajikistan.
+AF	It shares a border with Turkmenistan.
+AF	Its name ends with N, and it's in South Asia.
+AG	FLAG
+AG	Its name starts with A, and it's in the Caribbean.
+AG	Its capital is St. John's.
+AG	Its capital starts with S, and it's in the Caribbean.
+AG	Its name has 17 letters, and it's in the Caribbean.
+AG	Its currency is the East Caribbean dollar, and it's in the Caribbean.
+AL	FLAG
+AL	Its flag shows a black double-headed eagle on red.
+AL	Its name starts with A, and it's in Southern Europe.
+AL	It borders both Montenegro and Kosovo.
+AL	Its currency is the lek, and it borders Greece.
+AL	Its capital starts with T, and it's in Southern Europe.
+AL	Its currency is the lek, and it borders Kosovo.
+AL	It borders both Greece and Kosovo.
+AL	Its currency is the lek, and it's in Southern Europe.
+AL	Its currency is the lek, and it borders North Macedonia.
+AL	It borders both North Macedonia and Kosovo.
+AL	It borders both Greece and Montenegro.
+AL	Its capital is Tirana.
+AL	Its name has 7 letters, and it's in Southern Europe.
+AL	It borders 4 countries, and it's in Southern Europe.
+AL	It shares a border with Greece.
+AL	It shares a border with Kosovo.
+AM	FLAG
+AM	It borders both Azerbaijan and Iran.
+AM	It's a landlocked country in Western Asia.
+AM	It borders both Georgia and Turkey.
+AM	Mount Ararat can be seen from its capital.
+AM	Its capital starts with Y, and it's in Western Asia.
+AM	Its currency is the dram, and it borders Turkey.
+AM	Its currency is the dram, and it borders Iran.
+AM	Its currency is the dram, and it's in Western Asia.
+AM	Its name starts with A, and it's in Western Asia.
+AM	Its currency is the dram, and it borders Azerbaijan.
+AM	Its capital is Yerevan.
+AM	It borders 4 countries, and it's in Western Asia.
+AM	It borders both Azerbaijan and Georgia.
+AM	It borders both Azerbaijan and Turkey.
+AM	It shares a border with Georgia.
+AM	Its name ends with A, and it's in Western Asia.
+AM	Its name has 7 letters, and it's in Western Asia.
+AO	FLAG
+AO	It borders 4 countries, and it's in Central Africa.
+AO	Portuguese is an official language, and it borders Namibia.
+AO	Portuguese is an official language, and it borders Democratic Republic of the Congo.
+AO	It borders both Democratic Republic of the Congo and Namibia.
+AO	Its currency is the kwanza, and it's in Central Africa.
+AO	It borders both Republic of the Congo and Namibia.
+AO	Portuguese is an official language, and it borders Zambia.
+AO	Portuguese is an official language, and it borders Republic of the Congo.
+AO	Its currency is the kwanza, and it borders Democratic Republic of the Congo.
+AO	It borders both Democratic Republic of the Congo and Republic of the Congo.
+AO	Its currency is the kwanza, and it borders Zambia.
+AO	It borders both Republic of the Congo and Zambia.
+AO	Its name ends with A, and it's in Central Africa.
+AO	Its name has 6 letters, and it's in Central Africa.
+AO	Its name starts with A, and it's in Central Africa.
+AO	Its currency is the kwanza, and it borders Namibia.
+AO	Its capital starts with L, and it's in Central Africa.
+AO	Its capital is Luanda.
+AO	Portuguese is an official language, and it's in Central Africa.
+AO	It shares a border with Namibia.
+AR	FLAG
+AR	Its currency is the peso, and it borders Chile.
+AR	Home of the tango.
+AR	It borders both Bolivia and Chile.
+AR	Its highest peak, Aconcagua, is the tallest mountain outside Asia.
+AR	Its currency is the peso, and it borders Uruguay.
+AR	It borders both Chile and Uruguay.
+AR	It borders both Chile and Paraguay.
+AR	It borders both Bolivia and Paraguay.
+AR	Its currency is the peso, and it borders Bolivia.
+AR	Spanish is an official language, and it borders Uruguay.
+AR	Spanish is an official language, and it borders Paraguay.
+AR	Its name starts with A, and it's in South America.
+AR	It shares a border with Uruguay.
+AR	It's the second-largest country in South America by area.
+AR	Its capital is Buenos Aires.
+AR	Its name has 9 letters, and it's in South America.
+AR	It shares a border with Chile.
+AR	It shares a border with Paraguay.
+AR	Spanish is an official language, and it borders Chile.
+AR	Its capital starts with B, and it's in South America.
+AR	Its currency is the peso, and it's in South America.
+AR	It borders 5 countries, and it's in South America.
+AR	Spanish is an official language, and it borders Bolivia.
+AT	FLAG
+AT	Its name starts with A, and it's in Western Europe.
+AT	It borders both Germany and Slovenia.
+AT	It borders both Liechtenstein and Slovakia.
+AT	It borders both Switzerland and Slovenia.
+AT	It borders both Switzerland and Hungary.
+AT	German is an official language, and it borders Slovenia.
+AT	Its name ends with A, and it's in Western Europe.
+AT	German is an official language, and it borders Liechtenstein.
+AT	Mozart was born here, in Salzburg.
+AT	German is an official language, and it borders Hungary.
+AT	German is an official language, and it borders Czechia.
+AT	Its currency is the euro, and it borders Liechtenstein.
+AT	It borders 8 countries, and it's in Western Europe.
+AT	Its currency is the euro, and it borders Slovakia.
+AT	It shares a border with Liechtenstein.
+AT	Its capital is Vienna.
+AT	Its capital starts with V, and it's in Western Europe.
+AT	Its currency is the euro, and it borders Czechia.
+AT	Its name has 7 letters, and it's in Western Europe.
+AT	It's a landlocked country in Western Europe.
+AT	It shares a border with Czechia.
+AT	It shares a border with Slovenia.
+AU	FLAG
+AU	Its name starts with A, and it's in Oceania.
+AU	Its capital is Canberra.
+AU	It's both a country and a continent.
+AU	Its name has 9 letters, and it's in Oceania.
+AU	Its currency is the dollar, and it's in Oceania.
+AU	English is an official language, and it's in Oceania.
+AU	Its capital starts with C, and it's in Oceania.
+AU	Home of kangaroos and the Great Barrier Reef.
+AU	It's an island country in Oceania, with no land borders.
+AU	Its name ends with A, and it's in Oceania.
+AZ	FLAG
+AZ	It borders both Iran and Russia.
+AZ	It borders both Armenia and Georgia.
+AZ	It borders both Armenia and Iran.
+AZ	Its name has 10 letters, and it's in Western Asia.
+AZ	It borders both Georgia and Turkey.
+AZ	Known as the Land of Fire.
+AZ	Its currency is the manat, and it borders Georgia.
+AZ	Its capital is Baku.
+AZ	Its name starts with A, and it's in Western Asia.
+AZ	Its currency is the manat, and it borders Russia.
+AZ	Its currency is the manat, and it borders Turkey.
+AZ	It's a landlocked country in Western Asia.
+AZ	Its currency is the manat, and it's in Western Asia.
+AZ	Its capital starts with B, and it's in Western Asia.
+AZ	It borders 5 countries, and it's in Western Asia.
+AZ	It shares a border with Armenia.
+AZ	It shares a border with Georgia.
+BA	FLAG
+BA	Its currency is the convertible mark, and it borders Montenegro.
+BA	Its name has 20 letters, and it's in Southern Europe.
+BA	It borders 3 countries, and it's in Southern Europe.
+BA	Its name starts with B, and it's in Southern Europe.
+BA	Its currency is the convertible mark, and it borders Croatia.
+BA	Croatian is an official language, and it borders Croatia.
+BA	Croatian is an official language, and it borders Montenegro.
+BA	Croatian is an official language, and it's in Southern Europe.
+BA	It borders both Croatia and Montenegro.
+BA	Croatian is an official language, and it borders Serbia.
+BA	Its currency is the convertible mark, and it's in Southern Europe.
+BA	Its capital is Sarajevo.
+BA	Its currency is the convertible mark, and it borders Serbia.
+BA	It borders both Croatia and Serbia.
+BA	It borders both Montenegro and Serbia.
+BA	Its capital starts with S, and it's in Southern Europe.
+BB	FLAG
+BB	Its name starts with B, and it's in the Caribbean.
+BB	Rihanna grew up here.
+BB	Its name has 8 letters, and it's in the Caribbean.
+BB	Its capital starts with B, and it's in the Caribbean.
+BB	Its capital is Bridgetown.
+BB	Its currency is the dollar, and it's in the Caribbean.
+BB	Its name ends with S, and it's in the Caribbean.
+BD	FLAG
+BD	Its currency is the taka, and it borders Myanmar.
+BD	It borders both India and Myanmar.
+BD	Bengali is an official language, and it borders India.
+BD	Its name starts with B, and it's in South Asia.
+BD	Its name ends with H, and it's in South Asia.
+BD	Bengali is an official language, and it borders Myanmar.
+BD	Home of the Sundarbans mangrove forest and Bengal tigers.
+BD	Its currency is the taka, and it's in South Asia.
+BD	Its capital starts with D, and it's in South Asia.
+BD	Bengali is an official language, and it's in South Asia.
+BD	Its capital is Dhaka.
+BD	Its name has 10 letters, and it's in South Asia.
+BD	Its currency is the taka, and it borders India.
+BD	It borders 2 countries, and it's in South Asia.
+BE	FLAG
+BE	French is an official language, and it borders Netherlands.
+BE	Its capital is Brussels.
+BE	It borders both France and Luxembourg.
+BE	French is an official language, and it borders Luxembourg.
+BE	It borders both Germany and Luxembourg.
+BE	It borders both France and Netherlands.
+BE	Its name starts with B, and it's in Western Europe.
+BE	Famous for waffles, chocolate and the EU's headquarters.
+BE	It borders 4 countries, and it's in Western Europe.
+BE	Dutch is an official language, and it borders Germany.
+BE	It borders both Germany and Netherlands.
+BE	Dutch is an official language, and it borders Luxembourg.
+BE	Its name ends with M, and it's in Western Europe.
+BE	Dutch is an official language, and it's in Western Europe.
+BE	It shares a border with Luxembourg.
+BE	It shares a border with Netherlands.
+BE	Its currency is the euro, and it borders Luxembourg.
+BE	Its currency is the euro, and it borders Netherlands.
+BE	Its capital starts with B, and it's in Western Europe.
+BE	Its name has 7 letters, and it's in Western Europe.
+BF	FLAG
+BF	It borders both Benin and Mali.
+BF	Dyula is an official language, and it borders Ivory Coast.
+BF	Dyula is an official language, and it borders Mali.
+BF	Mooré is an official language, and it borders Ghana.
+BF	It borders both Ivory Coast and Togo.
+BF	Dyula is an official language, and it borders Ghana.
+BF	Its name has 11 letters, and it's in West Africa.
+BF	Its name starts with B, and it's in West Africa.
+BF	It borders both Mali and Togo.
+BF	It borders both Benin and Ivory Coast.
+BF	Dyula is an official language, and it's in West Africa.
+BF	Its currency is the CFA franc, and it borders Ivory Coast.
+BF	Mooré is an official language, and it's in West Africa.
+BF	It borders 6 countries, and it's in West Africa.
+BF	Its capital starts with O, and it's in West Africa.
+BF	Its name ends with O, and it's in West Africa.
+BF	Its capital is Ouagadougou.
+BF	Its currency is the CFA franc, and it borders Togo.
+BF	It's a landlocked country in West Africa.
+BF	It shares a border with Ghana.
+BF	It shares a border with Togo.
+BF	Its currency is the CFA franc, and it borders Benin.
+BF	It shares a border with Benin.
+BG	FLAG
+BG	It borders both Greece and Turkey.
+BG	Its currency is the euro, and it borders Romania.
+BG	It borders both Romania and Turkey.
+BG	It borders both Greece and North Macedonia.
+BG	It borders both Romania and Serbia.
+BG	Its name starts with B, and it's in Eastern Europe.
+BG	Its currency is the euro, and it borders Greece.
+BG	Its capital is Sofia.
+BG	Its name has 8 letters, and it's in Eastern Europe.
+BG	Its currency is the euro, and it borders Turkey.
+BG	Its capital starts with S, and it's in Eastern Europe.
+BG	Its currency is the euro, and it's in Eastern Europe.
+BG	It borders 5 countries, and it's in Eastern Europe.
+BG	It shares a border with Greece.
+BH	FLAG
+BH	Its capital is Manama.
+BH	Its capital starts with M, and it's in Western Asia.
+BH	It's an island country in Western Asia, with no land borders.
+BH	Its name starts with B, and it's in Western Asia.
+BH	An island country connected to Saudi Arabia by a causeway.
+BH	It's the smallest country in Western Asia by area.
+BH	Its currency is the dinar, and it's in Western Asia.
+BH	Its name has 7 letters, and it's in Western Asia.
+BI	FLAG
+BI	Its capital is Gitega.
+BI	Its capital starts with G, and it's in East Africa.
+BI	French is an official language, and it borders Rwanda.
+BI	Kirundi is an official language, and it's in East Africa.
+BI	Kirundi is an official language, and it borders Rwanda.
+BI	Its currency is the franc, and it borders Democratic Republic of the Congo.
+BI	Kirundi is an official language, and it borders Democratic Republic of the Congo.
+BI	Kirundi is an official language, and it borders Tanzania.
+BI	Its currency is the franc, and it borders Rwanda.
+BI	Its name starts with B, and it's in East Africa.
+BI	It borders both Democratic Republic of the Congo and Rwanda.
+BI	It borders both Rwanda and Tanzania.
+BI	Its currency is the franc, and it borders Tanzania.
+BI	Its name ends with I, and it's in East Africa.
+BI	Its currency is the franc, and it's in East Africa.
+BI	It shares a border with Rwanda.
+BI	It borders both Democratic Republic of the Congo and Tanzania.
+BI	Its name has 7 letters, and it's in East Africa.
+BJ	FLAG
+BJ	Its name ends with N, and it's in West Africa.
+BJ	French is an official language, and it borders Niger.
+BJ	It borders both Burkina Faso and Togo.
+BJ	It borders both Burkina Faso and Nigeria.
+BJ	French is an official language, and it borders Togo.
+BJ	It borders both Niger and Togo.
+BJ	It borders both Niger and Nigeria.
+BJ	Its currency is the CFA franc, and it borders Togo.
+BJ	Its name starts with B, and it's in West Africa.
+BJ	Its capital is Porto-Novo.
+BJ	Its capital starts with P, and it's in West Africa.
+BJ	It borders 4 countries, and it's in West Africa.
+BJ	It shares a border with Togo.
+BJ	Its name has 5 letters, and it's in West Africa.
+BJ	It shares a border with Nigeria.
+BJ	French is an official language, and it borders Burkina Faso.
+BJ	French is an official language, and it borders Nigeria.
+BJ	Its currency is the CFA franc, and it borders Niger.
+BJ	Its currency is the CFA franc, and it borders Nigeria.
+BN	FLAG
+BN	Its name starts with B, and it's in Southeast Asia.
+BN	It borders 1 country, and it's in Southeast Asia.
+BN	Its name has 6 letters, and it's in Southeast Asia.
+BN	Malay is an official language, and it borders Malaysia.
+BN	Its currency is the dollar, and it borders Malaysia.
+BN	Its name ends with I, and it's in Southeast Asia.
+BN	Its currency is the dollar, and it's in Southeast Asia.
+BN	Its capital starts with B, and it's in Southeast Asia.
+BN	Its capital is Bandar Seri Begawan.
+BN	Malay is an official language, and it's in Southeast Asia.
+BN	It shares a border with Malaysia.
+BO	FLAG
+BO	It borders both Chile and Paraguay.
+BO	It borders both Argentina and Chile.
+BO	Its capital starts with S, and it's in South America.
+BO	Quechua is an official language, and it's in South America.
+BO	Home of the Salar de Uyuni, the world's largest salt flat.
+BO	Quechua is an official language, and it borders Peru.
+BO	Quechua is an official language, and it borders Brazil.
+BO	It borders both Brazil and Paraguay.
+BO	It borders both Brazil and Peru.
+BO	Spanish is an official language, and it borders Paraguay.
+BO	Quechua is an official language, and it borders Chile.
+BO	It's a landlocked country in South America.
+BO	Its capital is Sucre (its government sits in La Paz).
+BO	Its name starts with B, and it's in South America.
+BO	It shares a border with Chile.
+BO	It shares a border with Paraguay.
+BO	Its name has 7 letters, and it's in South America.
+BO	It borders 5 countries, and it's in South America.
+BR	FLAG
+BR	Most of the Amazon rainforest is here.
+BR	Its currency is the real, and it borders Colombia.
+BR	It has won the men's football World Cup five times.
+BR	It borders both France and Peru.
+BR	It borders both Guyana and Suriname.
+BR	Its currency is the real, and it borders Venezuela.
+BR	It borders both Bolivia and France.
+BR	It borders both Bolivia and Suriname.
+BR	Portuguese is an official language, and it borders France.
+BR	Portuguese is an official language, and it borders Suriname.
+BR	Portuguese is an official language, and it borders Paraguay.
+BR	Its currency is the real, and it's in South America.
+BR	Its currency is the real, and it borders Argentina.
+BR	It's the largest country in South America by area.
+BR	Portuguese is an official language, and it borders Peru.
+BR	It borders 10 countries, and it's in South America.
+BR	Portuguese is an official language, and it's in South America.
+BR	Its name has 6 letters, and it's in South America.
+BR	Its name starts with B, and it's in South America.
+BR	Its name ends with L, and it's in South America.
+BR	It shares a border with Uruguay.
+BR	It shares a border with Guyana.
+BR	It shares a border with Paraguay.
+BR	It shares a border with Suriname.
+BR	It shares a border with Venezuela.
+BR	Its capital starts with B, and it's in South America.
+BS	FLAG
+BS	Its capital starts with N, and it's in the Caribbean.
+BS	Its name starts with B, and it's in the Caribbean.
+BS	Its capital is Nassau.
+BS	Its name has 7 letters, and it's in the Caribbean.
+BS	Its currency is the dollar, and it's in the Caribbean.
+BS	Its name ends with S, and it's in the Caribbean.
+BT	FLAG
+BT	Its currency is the ngultrum, and it borders China.
+BT	Its currency is the ngultrum, and it's in South Asia.
+BT	Its name has 6 letters, and it's in South Asia.
+BT	Its currency is the ngultrum, and it borders India.
+BT	Dzongkha is an official language, and it borders India.
+BT	Dzongkha is an official language, and it borders China.
+BT	Its name starts with B, and it's in South Asia.
+BT	Dzongkha is an official language, and it's in South Asia.
+BT	Its capital is Thimphu.
+BT	It measures Gross National Happiness.
+BT	Its capital starts with T, and it's in South Asia.
+BT	It's a landlocked country in South Asia.
+BT	It borders 2 countries, and it's in South Asia.
+BT	It borders both China and India.
+BT	Its name ends with N, and it's in South Asia.
+BW	FLAG
+BW	It's a landlocked country in Southern Africa.
+BW	Its currency is the pula, and it borders Zimbabwe.
+BW	Its name has 8 letters, and it's in Southern Africa.
+BW	Its currency is the pula, and it's in Southern Africa.
+BW	Setswana is an official language, and it's in Southern Africa.
+BW	Its capital starts with G, and it's in Southern Africa.
+BW	Setswana is an official language, and it borders Zimbabwe.
+BW	It borders 3 countries, and it's in Southern Africa.
+BW	It borders both Namibia and South Africa.
+BW	Setswana is an official language, and it borders South Africa.
+BW	Its capital is Gaborone.
+BW	Its currency is the pula, and it borders Namibia.
+BW	Its name starts with B, and it's in Southern Africa.
+BW	It borders both South Africa and Zimbabwe.
+BW	Home of the Okavango Delta.
+BW	Its currency is the pula, and it borders South Africa.
+BW	Setswana is an official language, and it borders Namibia.
+BW	It borders both Namibia and Zimbabwe.
+BW	English is an official language, and it borders Namibia.
+BW	Its name ends with A, and it's in Southern Africa.
+BW	It shares a border with Namibia.
+BW	It shares a border with Zimbabwe.
+BY	FLAG
+BY	It borders both Lithuania and Poland.
+BY	Its currency is the ruble, and it's in Eastern Europe.
+BY	Its currency is the ruble, and it borders Russia.
+BY	Its name ends with S, and it's in Eastern Europe.
+BY	Russian is an official language, and it borders Lithuania.
+BY	Its currency is the ruble, and it borders Lithuania.
+BY	Its currency is the ruble, and it borders Ukraine.
+BY	Its capital is Minsk.
+BY	It borders both Latvia and Ukraine.
+BY	Russian is an official language, and it borders Poland.
+BY	Russian is an official language, and it borders Ukraine.
+BY	It borders both Russia and Ukraine.
+BY	Its capital starts with M, and it's in Eastern Europe.
+BY	It borders both Lithuania and Latvia.
+BY	Russian is an official language, and it's in Eastern Europe.
+BY	Russian is an official language, and it borders Russia.
+BY	Its name starts with B, and it's in Eastern Europe.
+BY	It borders 5 countries, and it's in Eastern Europe.
+BY	It shares a border with Lithuania.
+BY	It shares a border with Latvia.
+BZ	FLAG
+BZ	Its currency is the dollar, and it borders Guatemala.
+BZ	Its currency is the dollar, and it's in Central America.
+BZ	Its name ends with E, and it's in Central America.
+BZ	Its capital is Belmopan.
+BZ	English is an official language, and it borders Guatemala.
+BZ	Its capital starts with B, and it's in Central America.
+BZ	English is an official language, and it borders Mexico.
+BZ	It borders both Guatemala and Mexico.
+BZ	The only Central American country with English as its official language.
+BZ	English is an official language, and it's in Central America.
+BZ	Its currency is the dollar, and it borders Mexico.
+BZ	Its name starts with B, and it's in Central America.
+BZ	It shares a border with Mexico.
+BZ	Its name has 6 letters, and it's in Central America.
+BZ	It shares a border with Guatemala.
+CA	FLAG
+CA	Its currency is the dollar, and it's in North America.
+CA	French is an official language, and it borders United States.
+CA	Its name starts with C, and it's in North America.
+CA	It has the longest coastline in the world.
+CA	It shares a border with United States.
+CA	Its name ends with A, and it's in North America.
+CA	Its name has 6 letters, and it's in North America.
+CA	It borders 1 country, and it's in North America.
+CA	Its currency is the dollar, and it borders United States.
+CA	Its capital is Ottawa.
+CA	Its capital starts with O, and it's in North America.
+CA	English is an official language, and it borders United States.
+CA	Its flag has a red maple leaf.
+CA	English is an official language, and it's in North America.
+CA	French is an official language, and it's in North America.
+CD	FLAG
+CD	French is an official language, and it borders Zambia.
+CD	Its capital starts with K, and it's in Central Africa.
+CD	It borders both South Sudan and Zambia.
+CD	It borders both Angola and Tanzania.
+CD	It borders 9 countries, and it's in Central Africa.
+CD	French is an official language, and it borders Rwanda.
+CD	Its name ends with O, and it's in Central Africa.
+CD	Its currency is the franc, and it borders Rwanda.
+CD	Its currency is the franc, and it borders Uganda.
+CD	It borders both Angola and South Sudan.
+CD	It borders both Rwanda and Zambia.
+CD	French is an official language, and it borders Uganda.
+CD	Its name starts with D, and it's in Central Africa.
+CD	The second-largest country in Africa.
+CD	Its currency is the franc, and it borders South Sudan.
+CD	Its currency is the franc, and it's in Central Africa.
+CD	French is an official language, and it borders Burundi.
+CD	Its name has 28 letters, and it's in Central Africa.
+CD	It's the largest country in Central Africa by area.
+CD	It shares a border with Burundi.
+CD	It shares a border with Angola.
+CD	It shares a border with Rwanda.
+CF	FLAG
+CF	Sango is an official language, and it borders South Sudan.
+CF	It borders both Democratic Republic of the Congo and Republic of the Congo.
+CF	Sango is an official language, and it borders Democratic Republic of the Congo.
+CF	It borders both Republic of the Congo and South Sudan.
+CF	It's a landlocked country in Central Africa.
+CF	Its name has 22 letters, and it's in Central Africa.
+CF	Its capital is Bangui.
+CF	It borders both Republic of the Congo and Chad.
+CF	Sango is an official language, and it borders Chad.
+CF	French is an official language, and it borders South Sudan.
+CF	Its currency is the CFA franc, and it borders Sudan.
+CF	Its name ends with C, and it's in Central Africa.
+CF	It borders both Democratic Republic of the Congo and Sudan.
+CF	Its capital starts with B, and it's in Central Africa.
+CF	Sango is an official language, and it's in Central Africa.
+CF	Its currency is the CFA franc, and it borders South Sudan.
+CF	Its currency is the CFA franc, and it borders Democratic Republic of the Congo.
+CF	It borders 6 countries, and it's in Central Africa.
+CF	Its name starts with C, and it's in Central Africa.
+CG	FLAG
+CG	Its name ends with O, and it's in Central Africa.
+CG	It borders both Central African Republic and Cameroon.
+CG	Its name has 18 letters, and it's in Central Africa.
+CG	French is an official language, and it borders Angola.
+CG	It borders both Central African Republic and Gabon.
+CG	It borders 5 countries, and it's in Central Africa.
+CG	It borders both Angola and Central African Republic.
+CG	It borders both Angola and Gabon.
+CG	Its capital starts with B, and it's in Central Africa.
+CG	Its currency is the CFA franc, and it borders Angola.
+CG	Its name starts with R, and it's in Central Africa.
+CG	It shares a border with Gabon.
+CG	French is an official language, and it borders Gabon.
+CG	Its currency is the CFA franc, and it borders Central African Republic.
+CG	Its currency is the CFA franc, and it borders Gabon.
+CG	It shares a border with Angola.
+CG	French is an official language, and it borders Central African Republic.
+CH	FLAG
+CH	Its capital is Bern.
+CH	It borders both Germany and Liechtenstein.
+CH	Its currency is the franc, and it borders Italy.
+CH	Its currency is the franc, and it's in Western Europe.
+CH	German is an official language, and it borders Liechtenstein.
+CH	It borders both Austria and Germany.
+CH	Its currency is the franc, and it borders Austria.
+CH	Famous for watches, chocolate and the Alps.
+CH	It borders both France and Italy.
+CH	It borders both Austria and Liechtenstein.
+CH	Its currency is the franc, and it borders Liechtenstein.
+CH	It borders 5 countries, and it's in Western Europe.
+CH	German is an official language, and it borders Italy.
+CH	Its name starts with S, and it's in Western Europe.
+CH	French is an official language, and it borders Liechtenstein.
+CH	It shares a border with Liechtenstein.
+CH	Its name has 11 letters, and it's in Western Europe.
+CH	Its name ends with D, and it's in Western Europe.
+CH	French is an official language, and it borders Italy.
+CH	Its capital starts with B, and it's in Western Europe.
+CH	It's a landlocked country in Western Europe.
+CI	FLAG
+CI	French is an official language, and it borders Ghana.
+CI	Its capital starts with Y, and it's in West Africa.
+CI	Its name ends with T, and it's in West Africa.
+CI	It borders both Guinea and Liberia.
+CI	It borders both Ghana and Guinea.
+CI	It borders both Burkina Faso and Mali.
+CI	It borders both Ghana and Mali.
+CI	Its name has 10 letters, and it's in West Africa.
+CI	French is an official language, and it borders Liberia.
+CI	French is an official language, and it borders Guinea.
+CI	Its currency is the CFA franc, and it borders Liberia.
+CI	The world's largest producer of cocoa.
+CI	Its capital is Yamoussoukro.
+CI	It borders 5 countries, and it's in West Africa.
+CI	Its name starts with I, and it's in West Africa.
+CI	It shares a border with Ghana.
+CI	It shares a border with Liberia.
+CI	Its currency is the CFA franc, and it borders Ghana.
+CI	French is an official language, and it borders Burkina Faso.
+CI	Its currency is the CFA franc, and it borders Guinea.
+CL	FLAG
+CL	A very long, thin country.
+CL	Its name starts with C, and it's in South America.
+CL	Its currency is the peso, and it borders Peru.
+CL	Its capital is Santiago.
+CL	Its currency is the peso, and it borders Bolivia.
+CL	The Atacama Desert, one of the driest places on Earth, is here.
+CL	Its name ends with E, and it's in South America.
+CL	Its currency is the peso, and it borders Argentina.
+CL	Its capital starts with S, and it's in South America.
+CL	It borders both Bolivia and Peru.
+CL	Its name has 5 letters, and it's in South America.
+CL	It borders both Argentina and Bolivia.
+CL	It borders both Argentina and Peru.
+CL	Its currency is the peso, and it's in South America.
+CL	Spanish is an official language, and it borders Argentina.
+CL	Spanish is an official language, and it borders Bolivia.
+CL	Spanish is an official language, and it borders Peru.
+CM	FLAG
+CM	It borders both Central African Republic and Equatorial Guinea.
+CM	It borders both Republic of the Congo and Equatorial Guinea.
+CM	Its currency is the CFA franc, and it borders Equatorial Guinea.
+CM	Its name ends with N, and it's in Central Africa.
+CM	It borders both Gabon and Chad.
+CM	English is an official language, and it borders Republic of the Congo.
+CM	Its capital is Yaoundé.
+CM	It borders both Gabon and Equatorial Guinea.
+CM	Its capital starts with Y, and it's in Central Africa.
+CM	English is an official language, and it's in Central Africa.
+CM	Its name has 8 letters, and it's in Central Africa.
+CM	French is an official language, and it borders Equatorial Guinea.
+CM	English is an official language, and it borders Gabon.
+CM	It shares a border with Equatorial Guinea.
+CM	English is an official language, and it borders Equatorial Guinea.
+CM	It borders 6 countries, and it's in Central Africa.
+CM	It shares a border with Gabon.
+CM	Its currency is the CFA franc, and it borders Central African Republic.
+CM	Its currency is the CFA franc, and it borders Republic of the Congo.
+CM	Its name starts with C, and it's in Central Africa.
+CM	It shares a border with Nigeria.
+CN	FLAG
+CN	It borders both North Korea and Tajikistan.
+CN	It borders both Laos and Nepal.
+CN	It borders both India and Pakistan.
+CN	Its currency is the yuan, and it borders Myanmar.
+CN	It borders both Kazakhstan and Mongolia.
+CN	Its currency is the yuan, and it borders Tajikistan.
+CN	Home of the Great Wall.
+CN	Mandarin Chinese is an official language, and it borders Vietnam.
+CN	Its currency is the yuan, and it borders Russia.
+CN	Mandarin Chinese is an official language, and it borders Tajikistan.
+CN	Mandarin Chinese is an official language, and it borders North Korea.
+CN	Its name has 5 letters, and it's in East Asia.
+CN	Its currency is the yuan, and it's in East Asia.
+CN	Mandarin Chinese is an official language, and it borders India.
+CN	Giant pandas live in the wild only here.
+CN	Mandarin Chinese is an official language, and it's in East Asia.
+CN	Its name starts with C, and it's in East Asia.
+CN	It borders 14 countries, and it's in East Asia.
+CN	It shares a border with Nepal.
+CN	Its capital is Beijing.
+CN	It shares a border with Mongolia.
+CN	Its capital starts with B, and it's in East Asia.
+CN	It shares a border with Bhutan.
+CN	It's the largest country in East Asia by area.
+CN	It shares a border with North Korea.
+CN	It shares a border with Vietnam.
+CN	Its name ends with A, and it's in East Asia.
+CO	FLAG
+CO	It shares a border with Panama.
+CO	It shares a border with Ecuador.
+CO	It borders both Ecuador and Peru.
+CO	It borders both Brazil and Peru.
+CO	It borders both Peru and Venezuela.
+CO	It borders both Ecuador and Venezuela.
+CO	Its currency is the peso, and it borders Ecuador.
+CO	Its capital is Bogotá.
+CO	Its currency is the peso, and it borders Panama.
+CO	Spanish is an official language, and it borders Ecuador.
+CO	Its currency is the peso, and it borders Venezuela.
+CO	Shakira grew up here.
+CO	Its name starts with C, and it's in South America.
+CO	Spanish is an official language, and it borders Venezuela.
+CO	Spanish is an official language, and it borders Panama.
+CO	It shares a border with Venezuela.
+CO	Its capital starts with B, and it's in South America.
+CO	Its name has 8 letters, and it's in South America.
+CO	Its currency is the peso, and it's in South America.
+CO	It borders 5 countries, and it's in South America.
+CO	Spanish is an official language, and it borders Peru.
+CR	FLAG
+CR	Its name starts with C, and it's in Central America.
+CR	Its currency is the colón, and it borders Nicaragua.
+CR	Spanish is an official language, and it borders Nicaragua.
+CR	It shares a border with Panama.
+CR	It borders both Nicaragua and Panama.
+CR	Its currency is the colón, and it's in Central America.
+CR	Spanish is an official language, and it borders Panama.
+CR	It shares a border with Nicaragua.
+CR	Its capital starts with S, and it's in Central America.
+CR	Its currency is the colón, and it borders Panama.
+CR	Its capital is San José.
+CR	It abolished its army in 1948.
+CR	Its name has 9 letters, and it's in Central America.
+CR	Its name ends with A, and it's in Central America.
+CU	FLAG
+CU	Its name starts with C, and it's in the Caribbean.
+CU	Spanish is an official language, and it's in the Caribbean.
+CU	Its capital is Havana.
+CU	Its capital starts with H, and it's in the Caribbean.
+CU	The largest island in the Caribbean.
+CU	Its name has 4 letters, and it's in the Caribbean.
+CU	It's the largest country in the Caribbean by area.
+CU	Its currency is the peso, and it's in the Caribbean.
+CV	FLAG
+CV	It's the smallest country in West Africa by area.
+CV	Its currency is the escudo, and it's in West Africa.
+CV	It's an island country in West Africa, with no land borders.
+CV	Its name starts with C, and it's in West Africa.
+CV	Its name has 9 letters, and it's in West Africa.
+CV	Portuguese is an official language, and it's in West Africa.
+CV	Its capital is Praia.
+CV	Its capital starts with P, and it's in West Africa.
+CV	Its name ends with E, and it's in West Africa.
+CV	An island country in the Atlantic, west of Senegal.
+CY	FLAG
+CY	Its capital is Nicosia.
+CY	Turkish is an official language, and it's in Western Asia.
+CY	Its name ends with S, and it's in Western Asia.
+CY	Greek is an official language, and it's in Western Asia.
+CY	An island in the eastern Mediterranean.
+CY	Its currency is the euro, and it's in Western Asia.
+CY	Its name starts with C, and it's in Western Asia.
+CY	It's an island country in Western Asia, with no land borders.
+CY	Its capital starts with N, and it's in Western Asia.
+CZ	FLAG
+CZ	Its name starts with C, and it's in Eastern Europe.
+CZ	It borders both Poland and Slovakia.
+CZ	Its capital starts with P, and it's in Eastern Europe.
+CZ	It borders both Austria and Germany.
+CZ	Its currency is the koruna, and it borders Poland.
+CZ	Its currency is the koruna, and it's in Eastern Europe.
+CZ	Its currency is the koruna, and it borders Slovakia.
+CZ	It borders both Austria and Slovakia.
+CZ	It borders 4 countries, and it's in Eastern Europe.
+CZ	Its capital is Prague.
+CZ	It borders both Germany and Poland.
+CZ	Its currency is the koruna, and it borders Germany.
+DE	FLAG
+DE	It borders both France and Netherlands.
+DE	It borders both France and Luxembourg.
+DE	It borders both Austria and Luxembourg.
+DE	It borders both Denmark and Poland.
+DE	Oktoberfest is held here.
+DE	The Berlin Wall stood here until 1989.
+DE	It borders 9 countries, and it's in Western Europe.
+DE	Its currency is the euro, and it borders Denmark.
+DE	It's the second-largest country in Western Europe by area.
+DE	Its capital is Berlin.
+DE	It shares a border with Denmark.
+DE	Its name starts with G, and it's in Western Europe.
+DE	Its name ends with Y, and it's in Western Europe.
+DE	It shares a border with Luxembourg.
+DE	It shares a border with Netherlands.
+DE	Its currency is the euro, and it borders Czechia.
+DE	Its currency is the euro, and it borders Luxembourg.
+DE	Its capital starts with B, and it's in Western Europe.
+DE	Its name has 7 letters, and it's in Western Europe.
+DE	It shares a border with Belgium.
+DE	It shares a border with Czechia.
+DJ	FLAG
+DJ	French is an official language, and it borders Somalia.
+DJ	It borders both Eritrea and Ethiopia.
+DJ	French is an official language, and it borders Ethiopia.
+DJ	Its currency is the franc, and it borders Eritrea.
+DJ	Its name starts with D, and it's in East Africa.
+DJ	It borders both Eritrea and Somalia.
+DJ	It borders both Ethiopia and Somalia.
+DJ	Its currency is the franc, and it borders Somalia.
+DJ	French is an official language, and it borders Eritrea.
+DJ	Its capital starts with D, and it's in East Africa.
+DJ	Its currency is the franc, and it borders Ethiopia.
+DJ	Arabic is an official language, and it borders Eritrea.
+DJ	It shares a border with Eritrea.
+DJ	It shares a border with Somalia.
+DJ	Its name ends with I, and it's in East Africa.
+DJ	Its currency is the franc, and it's in East Africa.
+DJ	Arabic is an official language, and it's in East Africa.
+DJ	Its name has 8 letters, and it's in East Africa.
+DK	FLAG
+DK	Danish is an official language, and it borders Germany.
+DK	Its capital is Copenhagen.
+DK	It's the smallest country in Northern Europe by area.
+DK	LEGO was invented here.
+DK	Its capital starts with C, and it's in Northern Europe.
+DK	Greenland is part of its kingdom.
+DK	Its currency is the krone, and it borders Germany.
+DK	Danish is an official language, and it's in Northern Europe.
+DK	Its name starts with D, and it's in Northern Europe.
+DK	Its name ends with K, and it's in Northern Europe.
+DK	Its currency is the krone, and it's in Northern Europe.
+DK	It borders 1 country, and it's in Northern Europe.
+DM	FLAG
+DM	Its capital starts with R, and it's in the Caribbean.
+DM	Its name starts with D, and it's in the Caribbean.
+DM	Its capital is Roseau.
+DM	Its name has 8 letters, and it's in the Caribbean.
+DM	Its currency is the East Caribbean dollar, and it's in the Caribbean.
+DO	FLAG
+DO	It shares a border with Haiti.
+DO	Spanish is an official language, and it borders Haiti.
+DO	Its currency is the peso, and it's in the Caribbean.
+DO	It's the second-largest country in the Caribbean by area.
+DO	Its currency is the peso, and it borders Haiti.
+DO	It shares an island with Haiti.
+DO	Its name ends with C, and it's in the Caribbean.
+DO	Spanish is an official language, and it's in the Caribbean.
+DO	Its name starts with D, and it's in the Caribbean.
+DO	It borders 1 country, and it's in the Caribbean.
+DO	Its capital starts with S, and it's in the Caribbean.
+DO	Its name has 17 letters, and it's in the Caribbean.
+DZ	FLAG
+DZ	It borders both Western Sahara and Mauritania.
+DZ	Its currency is the dinar, and it borders Niger.
+DZ	Its currency is the dinar, and it borders Morocco.
+DZ	Tamazight is an official language, and it borders Morocco.
+DZ	It borders both Libya and Mauritania.
+DZ	Arabic is an official language, and it borders Mali.
+DZ	It borders both Morocco and Mauritania.
+DZ	It borders both Mali and Tunisia.
+DZ	Arabic is an official language, and it borders Mauritania.
+DZ	Tamazight is an official language, and it borders Tunisia.
+DZ	Its name starts with A, and it's in North Africa.
+DZ	Its currency is the dinar, and it borders Libya.
+DZ	Its capital is Algiers.
+DZ	It borders 7 countries, and it's in North Africa.
+DZ	It's the largest country in Africa by area.
+DZ	Tamazight is an official language, and it's in North Africa.
+DZ	It shares a border with Tunisia.
+DZ	It's the largest country in North Africa by area.
+DZ	It shares a border with Morocco.
+DZ	Its capital starts with A, and it's in North Africa.
+DZ	Its currency is the dinar, and it's in North Africa.
+DZ	It shares a border with Western Sahara.
+DZ	Its name has 7 letters, and it's in North Africa.
+DZ	It shares a border with Mauritania.
+DZ	Its name ends with A, and it's in North Africa.
+EC	FLAG
+EC	Its currency is the US dollar, and it borders Colombia.
+EC	It's named after the equator.
+EC	Its name ends with R, and it's in South America.
+EC	It borders 2 countries, and it's in South America.
+EC	Its name starts with E, and it's in South America.
+EC	It borders both Colombia and Peru.
+EC	The Galápagos Islands belong to it.
+EC	Its capital starts with Q, and it's in South America.
+EC	Its currency is the US dollar, and it's in South America.
+EC	Its currency is the US dollar, and it borders Peru.
+EC	Its capital is Quito.
+EC	Its name has 7 letters, and it's in South America.
+EC	Spanish is an official language, and it borders Colombia.
+EC	Spanish is an official language, and it borders Peru.
+EE	FLAG
+EE	It borders 2 countries, and it's in Northern Europe.
+EE	Its capital is Tallinn.
+EE	Its currency is the euro, and it borders Latvia.
+EE	Its name starts with E, and it's in Northern Europe.
+EE	Skype was created here.
+EE	Its capital starts with T, and it's in Northern Europe.
+EE	It borders both Latvia and Russia.
+EE	Its name ends with A, and it's in Northern Europe.
+EE	It shares a border with Latvia.
+EE	Its currency is the euro, and it borders Russia.
+EG	FLAG
+EG	Its name ends with T, and it's in North Africa.
+EG	It borders both Libya and Palestine.
+EG	Arabic is an official language, and it borders Palestine.
+EG	Its capital is Cairo.
+EG	Its name starts with E, and it's in North Africa.
+EG	It borders both Libya and Sudan.
+EG	It borders both Palestine and Sudan.
+EG	The Suez Canal runs through it.
+EG	It borders both Israel and Palestine.
+EG	Home of the pyramids of Giza.
+EG	Its currency is the pound, and it's in North Africa.
+EG	Its currency is the pound, and it borders Libya.
+EG	Its currency is the pound, and it borders Palestine.
+EG	It borders 4 countries, and it's in North Africa.
+EG	Its capital starts with C, and it's in North Africa.
+EG	Its currency is the pound, and it borders Sudan.
+EG	It shares a border with Palestine.
+EG	Its name has 5 letters, and it's in North Africa.
+EG	Arabic is an official language, and it borders Sudan.
+EH	FLAG
+EH	It borders both Morocco and Mauritania.
+EH	Arabic is an official language, and it borders Mauritania.
+EH	It shares a border with Morocco.
+EH	It borders 3 countries, and it's in North Africa.
+EH	A disputed territory on Africa's Atlantic coast.
+EH	It's the smallest country in North Africa by area.
+EH	Its name starts with W, and it's in North Africa.
+EH	It borders both Algeria and Morocco.
+EH	It borders both Algeria and Mauritania.
+EH	Arabic is an official language, and it borders Morocco.
+EH	Its name has 13 letters, and it's in North Africa.
+EH	It shares a border with Mauritania.
+EH	Its name ends with A, and it's in North Africa.
+ER	FLAG
+ER	It borders both Djibouti and Sudan.
+ER	It borders both Djibouti and Ethiopia.
+ER	It borders both Ethiopia and Sudan.
+ER	Its capital is Asmara.
+ER	Tigrinya is an official language, and it's in East Africa.
+ER	Its currency is the nakfa, and it's in East Africa.
+ER	Tigrinya is an official language, and it borders Sudan.
+ER	Arabic is an official language, and it borders Djibouti.
+ER	Tigrinya is an official language, and it borders Ethiopia.
+ER	Tigrinya is an official language, and it borders Djibouti.
+ER	Its currency is the nakfa, and it borders Djibouti.
+ER	Its currency is the nakfa, and it borders Sudan.
+ER	Its currency is the nakfa, and it borders Ethiopia.
+ER	Its name starts with E, and it's in East Africa.
+ER	It shares a border with Djibouti.
+ER	Its capital starts with A, and it's in East Africa.
+ER	Arabic is an official language, and it's in East Africa.
+ER	Its name has 7 letters, and it's in East Africa.
+ES	FLAG
+ES	It shares a border with Portugal.
+ES	Spanish is an official language, and it borders Portugal.
+ES	Spanish is an official language, and it borders Andorra.
+ES	It borders 3 countries, and it's in Southern Europe.
+ES	Spanish is an official language, and it's in Southern Europe.
+ES	Home of flamenco and paella.
+ES	Its name ends with N, and it's in Southern Europe.
+ES	Its currency is the euro, and it borders Andorra.
+ES	It borders both France and Portugal.
+ES	The Sagrada Família is in Barcelona, here.
+ES	Its capital starts with M, and it's in Southern Europe.
+ES	It borders both Andorra and France.
+ES	Its currency is the euro, and it borders Portugal.
+ES	Spanish is an official language, and it borders France.
+ES	Its capital is Madrid.
+ES	It borders both Andorra and Portugal.
+ES	It's the largest country in Southern Europe by area.
+ES	It shares a border with Andorra.
+ES	Its name has 5 letters, and it's in Southern Europe.
+ES	Its name starts with S, and it's in Southern Europe.
+ET	FLAG
+ET	Amharic is an official language, and it borders Djibouti.
+ET	It borders both Djibouti and Sudan.
+ET	It borders both Kenya and Somalia.
+ET	Amharic is an official language, and it borders Sudan.
+ET	Amharic is an official language, and it borders South Sudan.
+ET	Amharic is an official language, and it borders Kenya.
+ET	It borders both Eritrea and South Sudan.
+ET	It borders both Djibouti and South Sudan.
+ET	Its currency is the birr, and it borders Djibouti.
+ET	Coffee is said to have been discovered here.
+ET	Its currency is the birr, and it borders Eritrea.
+ET	Its capital is Addis Ababa.
+ET	Amharic is an official language, and it's in East Africa.
+ET	Its currency is the birr, and it borders Sudan.
+ET	Its currency is the birr, and it's in East Africa.
+ET	It was never colonised.
+ET	It's the largest country in East Africa by area.
+ET	Its name starts with E, and it's in East Africa.
+ET	It borders 6 countries, and it's in East Africa.
+ET	It shares a border with Djibouti.
+ET	It shares a border with Eritrea.
+ET	It shares a border with Somalia.
+ET	Its capital starts with A, and it's in East Africa.
+ET	Its name has 8 letters, and it's in East Africa.
+FI	FLAG
+FI	It borders 3 countries, and it's in Northern Europe.
+FI	Swedish is an official language, and it borders Norway.
+FI	Finnish is an official language, and it borders Russia.
+FI	Its name starts with F, and it's in Northern Europe.
+FI	It shares a border with Sweden.
+FI	Its capital starts with H, and it's in Northern Europe.
+FI	Swedish is an official language, and it's in Northern Europe.
+FI	It borders both Norway and Sweden.
+FI	Finnish is an official language, and it borders Norway.
+FI	Its capital is Helsinki.
+FI	It borders both Norway and Russia.
+FI	Its currency is the euro, and it borders Sweden.
+FI	Its currency is the euro, and it borders Norway.
+FI	It borders both Russia and Sweden.
+FI	Known as the land of a thousand lakes.
+FI	Santa Claus Village is in its Lapland region.
+FI	Swedish is an official language, and it borders Sweden.
+FI	Finnish is an official language, and it's in Northern Europe.
+FI	It shares a border with Norway.
+FI	Its name ends with D, and it's in Northern Europe.
+FI	Its currency is the euro, and it borders Russia.
+FJ	FLAG
+FJ	Its capital starts with S, and it's in Melanesia, in the South Pacific.
+FJ	Its currency is the dollar, and it's in Melanesia, in the South Pacific.
+FJ	Its name has 4 letters, and it's in Melanesia, in the South Pacific.
+FJ	Its capital is Suva.
+FJ	Its name starts with F, and it's in Melanesia, in the South Pacific.
+FJ	Its name ends with I, and it's in Melanesia, in the South Pacific.
+FJ	It's an island country in Melanesia, in the South Pacific, with no land borders.
+FJ	English is an official language, and it's in Melanesia, in the South Pacific.
+FM	FLAG
+FM	Its name ends with A, and it's in the western Pacific.
+FM	It's the second-largest country in the western Pacific by area.
+FM	Its name has 10 letters, and it's in the western Pacific.
+FM	Its name starts with M, and it's in the western Pacific.
+FM	Its capital starts with P, and it's in the western Pacific.
+FM	Its capital is Palikir.
+FM	Its currency is the US dollar, and it's in the western Pacific.
+FR	FLAG
+FR	It borders both Spain and Suriname.
+FR	Its name starts with F, and it's in Western Europe.
+FR	It borders both Switzerland and Italy.
+FR	It borders both Italy and Suriname.
+FR	It borders both Germany and Spain.
+FR	Its name ends with E, and it's in Western Europe.
+FR	Its currency is the euro, and it borders Brazil.
+FR	Its currency is the euro, and it borders Andorra.
+FR	It shares a border with Andorra.
+FR	Its capital is Paris.
+FR	It borders 11 countries, and it's in Western Europe.
+FR	Its name has 6 letters, and it's in Western Europe.
+FR	Its currency is the euro, and it borders Monaco.
+FR	Its capital starts with P, and it's in Western Europe.
+FR	Home of the Eiffel Tower.
+FR	It shares a border with Monaco.
+FR	It's the largest country in Western Europe by area.
+FR	It shares a border with Spain.
+FR	It shares a border with Luxembourg.
+FR	It shares a border with Netherlands.
+GA	FLAG
+GA	Its capital starts with L, and it's in Central Africa.
+GA	It borders both Cameroon and Equatorial Guinea.
+GA	Its currency is the CFA franc, and it borders Equatorial Guinea.
+GA	Its name starts with G, and it's in Central Africa.
+GA	It borders both Republic of the Congo and Cameroon.
+GA	It borders 3 countries, and it's in Central Africa.
+GA	Its name has 5 letters, and it's in Central Africa.
+GA	It borders both Republic of the Congo and Equatorial Guinea.
+GA	Its capital is Libreville.
+GA	French is an official language, and it borders Equatorial Guinea.
+GA	It shares a border with Equatorial Guinea.
+GA	Its name ends with N, and it's in Central Africa.
+GA	Its currency is the CFA franc, and it borders Republic of the Congo.
+GA	French is an official language, and it borders Republic of the Congo.
+GB	FLAG
+GB	Made up of England, Scotland, Wales and Northern Ireland.
+GB	Big Ben is here.
+GB	Its name has 13 letters, and it's in Northern Europe.
+GB	Its currency is the pound sterling, and it's in Northern Europe.
+GB	Its name starts with U, and it's in Northern Europe.
+GB	Its name ends with M, and it's in Northern Europe.
+GB	English is an official language, and it borders Ireland.
+GB	Its capital is London.
+GB	It shares a border with Ireland.
+GB	English is an official language, and it's in Northern Europe.
+GB	Its capital starts with L, and it's in Northern Europe.
+GB	Its currency is the pound sterling, and it borders Ireland.
+GB	It borders 1 country, and it's in Northern Europe.
+GD	FLAG
+GD	Known as the Spice Isle, for its nutmeg.
+GD	Its capital is St. George's.
+GD	Its name starts with G, and it's in the Caribbean.
+GD	Its capital starts with S, and it's in the Caribbean.
+GD	Its name has 7 letters, and it's in the Caribbean.
+GE	FLAG
+GE	Its currency is the lari, and it borders Armenia.
+GE	It borders both Russia and Turkey.
+GE	Its name starts with G, and it's in Western Asia.
+GE	Its currency is the lari, and it borders Russia.
+GE	Its currency is the lari, and it borders Turkey.
+GE	It borders both Azerbaijan and Russia.
+GE	Its capital starts with T, and it's in Western Asia.
+GE	It borders 4 countries, and it's in Western Asia.
+GE	It borders both Armenia and Russia.
+GE	Its currency is the lari, and it's in Western Asia.
+GE	Its capital is Tbilisi.
+GE	It borders both Armenia and Azerbaijan.
+GE	It shares a border with Armenia.
+GE	Its name ends with A, and it's in Western Asia.
+GE	Its name has 7 letters, and it's in Western Asia.
+GH	FLAG
+GH	It borders both Burkina Faso and Togo.
+GH	It borders both Ivory Coast and Togo.
+GH	Its currency is the cedi, and it's in West Africa.
+GH	Its currency is the cedi, and it borders Togo.
+GH	Its capital is Accra.
+GH	English is an official language, and it borders Togo.
+GH	Its currency is the cedi, and it borders Burkina Faso.
+GH	English is an official language, and it borders Ivory Coast.
+GH	Its capital starts with A, and it's in West Africa.
+GH	It borders both Burkina Faso and Ivory Coast.
+GH	English is an official language, and it borders Burkina Faso.
+GH	Its currency is the cedi, and it borders Ivory Coast.
+GH	It borders 3 countries, and it's in West Africa.
+GH	It shares a border with Togo.
+GH	Its name has 5 letters, and it's in West Africa.
+GH	Its name starts with G, and it's in West Africa.
+GM	FLAG
+GM	Its name has 6 letters, and it's in West Africa.
+GM	Its currency is the dalasi, and it's in West Africa.
+GM	Its currency is the dalasi, and it borders Senegal.
+GM	The smallest country on mainland Africa, almost surrounded by Senegal.
+GM	English is an official language, and it borders Senegal.
+GM	Its capital is Banjul.
+GM	It borders 1 country, and it's in West Africa.
+GM	Its capital starts with B, and it's in West Africa.
+GM	Its name starts with G, and it's in West Africa.
+GN	FLAG
+GN	French is an official language, and it borders Liberia.
+GN	It borders both Mali and Sierra Leone.
+GN	Its capital starts with C, and it's in West Africa.
+GN	It borders 6 countries, and it's in West Africa.
+GN	It borders both Ivory Coast and Senegal.
+GN	It borders both Mali and Senegal.
+GN	French is an official language, and it borders Sierra Leone.
+GN	It borders both Liberia and Mali.
+GN	French is an official language, and it borders Senegal.
+GN	Its currency is the franc, and it's in West Africa.
+GN	Its currency is the franc, and it borders Senegal.
+GN	Its currency is the franc, and it borders Sierra Leone.
+GN	Its currency is the franc, and it borders Liberia.
+GN	It shares a border with Sierra Leone.
+GN	French is an official language, and it borders Ivory Coast.
+GN	Its name has 6 letters, and it's in West Africa.
+GN	It shares a border with Liberia.
+GN	Its name starts with G, and it's in West Africa.
+GQ	FLAG
+GQ	Spanish is an official language, and it's in Central Africa.
+GQ	Its capital starts with M, and it's in Central Africa.
+GQ	The only African country with Spanish as an official language.
+GQ	It borders 2 countries, and it's in Central Africa.
+GQ	Its name starts with E, and it's in Central Africa.
+GQ	It borders both Cameroon and Gabon.
+GQ	Spanish is an official language, and it borders Cameroon.
+GQ	Spanish is an official language, and it borders Gabon.
+GQ	Its name ends with A, and it's in Central Africa.
+GQ	Its name has 16 letters, and it's in Central Africa.
+GQ	Its capital is Malabo.
+GQ	It shares a border with Gabon.
+GQ	French is an official language, and it borders Gabon.
+GQ	Its currency is the CFA franc, and it borders Gabon.
+GR	FLAG
+GR	It borders both Albania and North Macedonia.
+GR	Its name ends with E, and it's in Southern Europe.
+GR	It borders both North Macedonia and Turkey.
+GR	Greek is an official language, and it borders Bulgaria.
+GR	The first Olympic Games were held here.
+GR	Its capital is Athens.
+GR	Greek is an official language, and it's in Southern Europe.
+GR	It borders both Bulgaria and North Macedonia.
+GR	Greek is an official language, and it borders Turkey.
+GR	Greek is an official language, and it borders Albania.
+GR	Its currency is the euro, and it borders Bulgaria.
+GR	Its currency is the euro, and it borders Turkey.
+GR	It borders both Albania and Turkey.
+GR	Greek is an official language, and it borders North Macedonia.
+GR	Its name starts with G, and it's in Southern Europe.
+GR	Home of the Parthenon.
+GR	Its capital starts with A, and it's in Southern Europe.
+GR	Its currency is the euro, and it borders Albania.
+GR	Its name has 6 letters, and it's in Southern Europe.
+GR	It borders 4 countries, and it's in Southern Europe.
+GR	It shares a border with Albania.
+GT	FLAG
+GT	Its capital starts with G, and it's in Central America.
+GT	The ancient Maya city of Tikal is here.
+GT	Its name starts with G, and it's in Central America.
+GT	Its currency is the quetzal, and it borders El Salvador.
+GT	It borders both Belize and Honduras.
+GT	It borders both Honduras and El Salvador.
+GT	Its currency is the quetzal, and it's in Central America.
+GT	Spanish is an official language, and it borders Mexico.
+GT	Spanish is an official language, and it borders Belize.
+GT	It borders 4 countries, and it's in Central America.
+GT	Its currency is the quetzal, and it borders Belize.
+GT	Its currency is the quetzal, and it borders Honduras.
+GT	It shares a border with El Salvador.
+GT	It borders both Honduras and Mexico.
+GT	It shares a border with Belize.
+GT	Spanish is an official language, and it borders El Salvador.
+GT	It borders both Belize and Mexico.
+GT	It shares a border with Honduras.
+GT	It shares a border with Mexico.
+GT	Spanish is an official language, and it borders Honduras.
+GT	Its name has 9 letters, and it's in Central America.
+GT	Its name ends with A, and it's in Central America.
+GW	FLAG
+GW	Its currency is the CFA franc, and it borders Senegal.
+GW	It borders both Guinea and Senegal.
+GW	Its name has 12 letters, and it's in West Africa.
+GW	Portuguese is an official language, and it borders Senegal.
+GW	Portuguese is an official language, and it's in West Africa.
+GW	It borders 2 countries, and it's in West Africa.
+GW	Its name ends with U, and it's in West Africa.
+GW	Portuguese is an official language, and it borders Guinea.
+GW	Its capital starts with B, and it's in West Africa.
+GW	Its currency is the CFA franc, and it borders Guinea.
+GW	Its name starts with G, and it's in West Africa.
+GY	FLAG
+GY	Its capital starts with G, and it's in South America.
+GY	Its currency is the dollar, and it borders Venezuela.
+GY	English is an official language, and it's in South America.
+GY	Its name has 6 letters, and it's in South America.
+GY	Its currency is the dollar, and it's in South America.
+GY	It borders both Brazil and Venezuela.
+GY	English is an official language, and it borders Brazil.
+GY	It borders both Brazil and Suriname.
+GY	English is an official language, and it borders Suriname.
+GY	It borders both Suriname and Venezuela.
+GY	English is an official language, and it borders Venezuela.
+GY	Its capital is Georgetown.
+GY	The only South American country with English as its official language.
+GY	Its currency is the dollar, and it borders Brazil.
+GY	Its name starts with G, and it's in South America.
+GY	Its currency is the dollar, and it borders Suriname.
+GY	It shares a border with Suriname.
+GY	It shares a border with Venezuela.
+HN	FLAG
+HN	Spanish is an official language, and it borders Nicaragua.
+HN	It borders 3 countries, and it's in Central America.
+HN	It borders both Nicaragua and El Salvador.
+HN	It shares a border with Nicaragua.
+HN	Spanish is an official language, and it borders El Salvador.
+HN	Its name has 8 letters, and it's in Central America.
+HN	Its currency is the lempira, and it borders Guatemala.
+HN	Its name starts with H, and it's in Central America.
+HN	Its name ends with S, and it's in Central America.
+HN	It borders both Guatemala and Nicaragua.
+HN	Its currency is the lempira, and it's in Central America.
+HN	It borders both Guatemala and El Salvador.
+HN	Its currency is the lempira, and it borders El Salvador.
+HN	Its currency is the lempira, and it borders Nicaragua.
+HN	It shares a border with El Salvador.
+HN	Its capital is Tegucigalpa.
+HN	Its capital starts with T, and it's in Central America.
+HN	Spanish is an official language, and it borders Guatemala.
+HN	It shares a border with Guatemala.
+HR	FLAG
+HR	It borders both Hungary and Slovenia.
+HR	It borders both Serbia and Slovenia.
+HR	It borders both Bosnia and Herzegovina and Slovenia.
+HR	It borders both Bosnia and Herzegovina and Hungary.
+HR	Its capital is Zagreb.
+HR	Its capital starts with Z, and it's in Southern Europe.
+HR	Its currency is the euro, and it borders Bosnia and Herzegovina.
+HR	Its currency is the euro, and it borders Montenegro.
+HR	Dubrovnik is here.
+HR	Its name starts with C, and it's in Southern Europe.
+HR	Its coast has over a thousand islands.
+HR	It borders 5 countries, and it's in Southern Europe.
+HR	It shares a border with Bosnia and Herzegovina.
+HR	Its currency is the euro, and it borders Slovenia.
+HR	Its name has 7 letters, and it's in Southern Europe.
+HR	It shares a border with Slovenia.
+HT	FLAG
+HT	It borders 1 country, and it's in the Caribbean.
+HT	Its name ends with I, and it's in the Caribbean.
+HT	Its capital is Port-au-Prince.
+HT	Its name has 5 letters, and it's in the Caribbean.
+HT	French is an official language, and it borders Dominican Republic.
+HT	Its name starts with H, and it's in the Caribbean.
+HT	Its currency is the gourde, and it borders Dominican Republic.
+HT	Its capital starts with P, and it's in the Caribbean.
+HT	It shares a border with Dominican Republic.
+HT	French is an official language, and it's in the Caribbean.
+HT	Its currency is the gourde, and it's in the Caribbean.
+HT	It shares an island with the Dominican Republic.
+HU	FLAG
+HU	It borders both Romania and Slovenia.
+HU	Its currency is the forint, and it borders Serbia.
+HU	It borders both Serbia and Slovenia.
+HU	It borders both Croatia and Slovakia.
+HU	It borders both Croatia and Ukraine.
+HU	Its currency is the forint, and it borders Croatia.
+HU	Its currency is the forint, and it borders Austria.
+HU	The Rubik's Cube was invented here.
+HU	Its capital is Budapest.
+HU	Its name starts with H, and it's in Eastern Europe.
+HU	Its currency is the forint, and it's in Eastern Europe.
+HU	Its name ends with Y, and it's in Eastern Europe.
+HU	It borders 7 countries, and it's in Eastern Europe.
+HU	Its capital starts with B, and it's in Eastern Europe.
+HU	It shares a border with Slovenia.
+ID	FLAG
+ID	Its name starts with I, and it's in Southeast Asia.
+ID	It shares a border with Papua New Guinea.
+ID	The largest island country in the world, with over 17,000 islands.
+ID	It borders both Malaysia and Timor-Leste.
+ID	Its currency is the rupiah, and it borders Papua New Guinea.
+ID	Its currency is the rupiah, and it borders Malaysia.
+ID	It's the largest country in Southeast Asia by area.
+ID	Its currency is the rupiah, and it's in Southeast Asia.
+ID	It shares a border with Timor-Leste.
+ID	Bali is part of it.
+ID	Its name has 9 letters, and it's in Southeast Asia.
+ID	It borders both Papua New Guinea and Timor-Leste.
+ID	Its currency is the rupiah, and it borders Timor-Leste.
+ID	Its capital is Jakarta.
+ID	It borders both Malaysia and Papua New Guinea.
+ID	Its capital starts with J, and it's in Southeast Asia.
+ID	It shares a border with Malaysia.
+ID	Its name ends with A, and it's in Southeast Asia.
+ID	It borders 3 countries, and it's in Southeast Asia.
+IE	FLAG
+IE	Irish is an official language, and it borders United Kingdom.
+IE	Irish is an official language, and it's in Northern Europe.
+IE	Known as the Emerald Isle.
+IE	It shares a border with United Kingdom.
+IE	Its currency is the euro, and it borders United Kingdom.
+IE	Its capital is Dublin.
+IE	Its name starts with I, and it's in Northern Europe.
+IE	English is an official language, and it borders United Kingdom.
+IE	Its capital starts with D, and it's in Northern Europe.
+IE	English is an official language, and it's in Northern Europe.
+IE	It borders 1 country, and it's in Northern Europe.
+IE	Its name ends with D, and it's in Northern Europe.
+IL	FLAG
+IL	Hebrew is an official language, and it's in Western Asia.
+IL	It shares a border with Lebanon.
+IL	It borders both Jordan and Lebanon.
+IL	It borders both Egypt and Jordan.
+IL	Its currency is the shekel, and it borders Lebanon.
+IL	It borders both Jordan and Syria.
+IL	It borders both Jordan and Palestine.
+IL	Its currency is the shekel, and it borders Syria.
+IL	Hebrew is an official language, and it borders Lebanon.
+IL	Hebrew is an official language, and it borders Palestine.
+IL	Its name starts with I, and it's in Western Asia.
+IL	Its currency is the shekel, and it borders Egypt.
+IL	Hebrew is an official language, and it borders Syria.
+IL	Hebrew is an official language, and it borders Egypt.
+IL	Its currency is the shekel, and it's in Western Asia.
+IL	The Dead Sea, the lowest place on land, is on its border.
+IL	Its name ends with L, and it's in Western Asia.
+IL	It shares a border with Palestine.
+IL	It borders 5 countries, and it's in Western Asia.
+IL	It shares a border with Egypt.
+IN	FLAG
+IN	Hindi is an official language, and it's in South Asia.
+IN	Hindi is an official language, and it borders China.
+IN	It borders both Bhutan and Pakistan.
+IN	Its capital is New Delhi.
+IN	Its name has 5 letters, and it's in South Asia.
+IN	Home of the Taj Mahal.
+IN	It borders both Bangladesh and Nepal.
+IN	English is an official language, and it borders Myanmar.
+IN	Its name ends with A, and it's in South Asia.
+IN	It borders both Nepal and Pakistan.
+IN	It shares a border with Bangladesh.
+IN	Its currency is the rupee, and it borders Nepal.
+IN	Hindi is an official language, and it borders Bhutan.
+IN	English is an official language, and it borders China.
+IN	It shares a border with Bhutan.
+IN	It borders both Myanmar and Pakistan.
+IN	Its currency is the rupee, and it borders Bhutan.
+IN	Its currency is the rupee, and it borders Myanmar.
+IN	English is an official language, and it's in South Asia.
+IN	It's the largest country in South Asia by area.
+IN	Its capital starts with N, and it's in South Asia.
+IN	Its name starts with I, and it's in South Asia.
+IN	It borders 6 countries, and it's in South Asia.
+IN	The most populous country in the world.
+IN	It shares a border with Nepal.
+IN	Its currency is the rupee, and it's in South Asia.
+IN	It shares a border with Pakistan.
+IQ	FLAG
+IQ	Arabic is an official language, and it borders Kuwait.
+IQ	It borders both Iran and Saudi Arabia.
+IQ	It borders both Iran and Jordan.
+IQ	Its currency is the dinar, and it borders Syria.
+IQ	It borders both Jordan and Syria.
+IQ	It borders both Kuwait and Saudi Arabia.
+IQ	Its name ends with Q, and it's in Western Asia.
+IQ	Kurdish is an official language, and it borders Saudi Arabia.
+IQ	Its capital is Baghdad.
+IQ	Its currency is the dinar, and it borders Kuwait.
+IQ	Kurdish is an official language, and it borders Jordan.
+IQ	Arabic is an official language, and it borders Iran.
+IQ	The Tigris and Euphrates rivers flow through it.
+IQ	Its name starts with I, and it's in Western Asia.
+IQ	Its name has 4 letters, and it's in Western Asia.
+IQ	Its currency is the dinar, and it borders Iran.
+IQ	It shares a border with Kuwait.
+IQ	Kurdish is an official language, and it's in Western Asia.
+IQ	It borders 6 countries, and it's in Western Asia.
+IQ	Its capital starts with B, and it's in Western Asia.
+IQ	Its currency is the dinar, and it's in Western Asia.
+IR	FLAG
+IR	Persian is an official language, and it borders Pakistan.
+IR	It borders both Azerbaijan and Pakistan.
+IR	Its capital is Tehran.
+IR	Its name has 4 letters, and it's in South Asia.
+IR	Persian is an official language, and it borders Turkmenistan.
+IR	It borders both Armenia and Iraq.
+IR	Persian is an official language, and it's in South Asia.
+IR	It borders both Pakistan and Turkey.
+IR	It borders both Armenia and Pakistan.
+IR	Its currency is the rial, and it borders Afghanistan.
+IR	Its currency is the rial, and it borders Turkey.
+IR	Its currency is the rial, and it borders Iraq.
+IR	Its name starts with I, and it's in South Asia.
+IR	Persian is an official language, and it borders Armenia.
+IR	It borders 7 countries, and it's in South Asia.
+IR	Its currency is the rial, and it's in South Asia.
+IR	Persian is an official language, and it borders Afghanistan.
+IR	It's the second-largest country in South Asia by area.
+IR	Its capital starts with T, and it's in South Asia.
+IR	It shares a border with Armenia.
+IR	It shares a border with Pakistan.
+IR	It shares a border with Turkmenistan.
+IR	Its name ends with N, and it's in South Asia.
+IS	FLAG
+IS	Known for volcanoes, geysers and glaciers.
+IS	Its currency is the króna, and it's in Northern Europe.
+IS	It's an island country in Northern Europe, with no land borders.
+IS	Its name starts with I, and it's in Northern Europe.
+IS	Its capital is Reykjavík.
+IS	Its capital starts with R, and it's in Northern Europe.
+IS	Its name ends with D, and it's in Northern Europe.
+IT	FLAG
+IT	It borders both Austria and Slovenia.
+IT	It borders 6 countries, and it's in Southern Europe.
+IT	Its currency is the euro, and it borders San Marino.
+IT	It borders both Switzerland and Slovenia.
+IT	It borders both France and Vatican City.
+IT	It borders both Slovenia and San Marino.
+IT	It shares a border with San Marino.
+IT	Its name ends with Y, and it's in Southern Europe.
+IT	Its name starts with I, and it's in Southern Europe.
+IT	Home of the Colosseum and the Leaning Tower of Pisa.
+IT	It's the second-largest country in Southern Europe by area.
+IT	Shaped like a boot.
+IT	Its capital starts with R, and it's in Southern Europe.
+IT	It shares a border with Vatican City.
+IT	Its currency is the euro, and it borders Vatican City.
+IT	Its currency is the euro, and it borders Slovenia.
+IT	Its name has 5 letters, and it's in Southern Europe.
+IT	It shares a border with Slovenia.
+JM	FLAG
+JM	Its capital starts with K, and it's in the Caribbean.
+JM	Its capital is Kingston.
+JM	Its name starts with J, and it's in the Caribbean.
+JM	Usain Bolt and Bob Marley are from here.
+JM	Its name has 7 letters, and it's in the Caribbean.
+JM	Its currency is the dollar, and it's in the Caribbean.
+JO	FLAG
+JO	It borders both Israel and Iraq.
+JO	It borders both Israel and Palestine.
+JO	Its currency is the dinar, and it borders Syria.
+JO	It borders both Palestine and Syria.
+JO	Arabic is an official language, and it borders Palestine.
+JO	Its currency is the dinar, and it borders Palestine.
+JO	It borders both Saudi Arabia and Syria.
+JO	Its currency is the dinar, and it borders Iraq.
+JO	Home of the ancient city of Petra.
+JO	Its name starts with J, and it's in Western Asia.
+JO	Its capital is Amman.
+JO	It shares a border with Palestine.
+JO	Arabic is an official language, and it borders Syria.
+JO	Its capital starts with A, and it's in Western Asia.
+JO	Its currency is the dinar, and it's in Western Asia.
+JO	It borders 5 countries, and it's in Western Asia.
+JO	Arabic is an official language, and it borders Iraq.
+JP	FLAG
+JP	Its name starts with J, and it's in East Asia.
+JP	Its name has 5 letters, and it's in East Asia.
+JP	It's an island country in East Asia, with no land borders.
+JP	Its capital starts with T, and it's in East Asia.
+JP	Its capital is Tokyo.
+JP	Its currency is the yen, and it's in East Asia.
+JP	Its name ends with N, and it's in East Asia.
+JP	Mount Fuji is its highest peak.
+JP	Sushi and anime come from here.
+KE	FLAG
+KE	Swahili is an official language, and it borders Ethiopia.
+KE	It borders both Ethiopia and Uganda.
+KE	Its currency is the shilling, and it borders Tanzania.
+KE	Swahili is an official language, and it borders Somalia.
+KE	English is an official language, and it borders Somalia.
+KE	Swahili is an official language, and it borders Tanzania.
+KE	It borders both Somalia and Uganda.
+KE	Its currency is the shilling, and it borders Somalia.
+KE	Its name starts with K, and it's in East Africa.
+KE	It borders both South Sudan and Uganda.
+KE	It borders both Somalia and Tanzania.
+KE	Its currency is the shilling, and it borders Uganda.
+KE	Its name has 5 letters, and it's in East Africa.
+KE	Its capital starts with N, and it's in East Africa.
+KE	Its capital is Nairobi.
+KE	Famous for its long-distance runners and safaris.
+KE	It borders 5 countries, and it's in East Africa.
+KE	Swahili is an official language, and it's in East Africa.
+KE	It shares a border with Somalia.
+KE	Its currency is the shilling, and it's in East Africa.
+KG	FLAG
+KG	Its currency is the som, and it borders China.
+KG	Its currency is the som, and it borders Tajikistan.
+KG	Russian is an official language, and it borders Uzbekistan.
+KG	Russian is an official language, and it's in Central Asia.
+KG	Its capital is Bishkek.
+KG	It borders both China and Kazakhstan.
+KG	Its name starts with K, and it's in Central Asia.
+KG	Its currency is the som, and it borders Kazakhstan.
+KG	Russian is an official language, and it borders Kazakhstan.
+KG	Its capital starts with B, and it's in Central Asia.
+KG	It borders both Tajikistan and Uzbekistan.
+KG	It borders both China and Tajikistan.
+KG	Its currency is the som, and it's in Central Asia.
+KG	Russian is an official language, and it borders Tajikistan.
+KG	It borders both Kazakhstan and Uzbekistan.
+KG	It borders 4 countries, and it's in Central Asia.
+KG	Russian is an official language, and it borders China.
+KG	It shares a border with Tajikistan.
+KG	Its name has 10 letters, and it's in Central Asia.
+KH	FLAG
+KH	Home of Angkor Wat.
+KH	Its currency is the riel, and it borders Thailand.
+KH	Its name starts with C, and it's in Southeast Asia.
+KH	Khmer is an official language, and it's in Southeast Asia.
+KH	Its currency is the riel, and it borders Laos.
+KH	It borders both Laos and Vietnam.
+KH	Its capital starts with P, and it's in Southeast Asia.
+KH	Khmer is an official language, and it borders Laos.
+KH	It borders both Thailand and Vietnam.
+KH	Its capital is Phnom Penh.
+KH	Khmer is an official language, and it borders Thailand.
+KH	Its currency is the riel, and it borders Vietnam.
+KH	Khmer is an official language, and it borders Vietnam.
+KH	Its currency is the riel, and it's in Southeast Asia.
+KH	It borders both Laos and Thailand.
+KH	It shares a border with Vietnam.
+KH	Its name ends with A, and it's in Southeast Asia.
+KH	Its name has 8 letters, and it's in Southeast Asia.
+KH	It borders 3 countries, and it's in Southeast Asia.
+KH	It shares a border with Thailand.
+KI	FLAG
+KI	It's the largest country in the western Pacific by area.
+KI	The only country in all four hemispheres.
+KI	Gilbertese is an official language, and it's in the western Pacific.
+KI	Its currency is the Australian dollar, and it's in the western Pacific.
+KI	Its name has 8 letters, and it's in the western Pacific.
+KI	Its capital starts with T, and it's in the western Pacific.
+KI	Its capital is Tarawa.
+KI	Its name starts with K, and it's in the western Pacific.
+KI	Its name ends with I, and it's in the western Pacific.
+KM	FLAG
+KM	Its capital is Moroni.
+KM	Its name starts with C, and it's in East Africa.
+KM	Its capital starts with M, and it's in East Africa.
+KM	Its name ends with S, and it's in East Africa.
+KM	Its currency is the franc, and it's in East Africa.
+KM	Arabic is an official language, and it's in East Africa.
+KM	It's an island country in East Africa, with no land borders.
+KM	Its name has 7 letters, and it's in East Africa.
+KN	FLAG
+KN	The smallest country in the Americas.
+KN	Its name has 18 letters, and it's in the Caribbean.
+KN	Its capital is Basseterre.
+KN	Its capital starts with B, and it's in the Caribbean.
+KN	It's the smallest country in the Caribbean by area.
+KN	Its name starts with S, and it's in the Caribbean.
+KN	Its name ends with S, and it's in the Caribbean.
+KP	FLAG
+KP	Its currency is the won, and it's in East Asia.
+KP	Its capital starts with P, and it's in East Asia.
+KP	Its currency is the won, and it borders Russia.
+KP	Its capital is Pyongyang.
+KP	Its currency is the won, and it borders China.
+KP	Its name starts with N, and it's in East Asia.
+KP	It borders 3 countries, and it's in East Asia.
+KP	Its name has 10 letters, and it's in East Asia.
+KP	It borders both China and Russia.
+KP	Its name ends with A, and it's in East Asia.
+KR	FLAG
+KR	Its name has 10 letters, and it's in East Asia.
+KR	Its currency is the won, and it's in East Asia.
+KR	K-pop and Samsung come from here.
+KR	Its capital is Seoul.
+KR	Its capital starts with S, and it's in East Asia.
+KR	Its name starts with S, and it's in East Asia.
+KR	It borders 1 country, and it's in East Asia.
+KR	Its name ends with A, and it's in East Asia.
+KW	FLAG
+KW	It borders both Iraq and Saudi Arabia.
+KW	Its capital starts with K, and it's in Western Asia.
+KW	Its name starts with K, and it's in Western Asia.
+KW	Its name ends with T, and it's in Western Asia.
+KW	Its currency is the dinar, and it borders Iraq.
+KW	Its currency is the dinar, and it borders Saudi Arabia.
+KW	Its currency is the dinar, and it's in Western Asia.
+KW	It borders 2 countries, and it's in Western Asia.
+KW	Arabic is an official language, and it borders Iraq.
+KZ	FLAG
+KZ	Its currency is the tenge, and it borders Russia.
+KZ	Its currency is the tenge, and it borders Kyrgyzstan.
+KZ	Its capital starts with A, and it's in Central Asia.
+KZ	It borders both Russia and Uzbekistan.
+KZ	It borders both Kyrgyzstan and Russia.
+KZ	It borders both China and Kyrgyzstan.
+KZ	It's the largest country in Central Asia by area.
+KZ	It borders 5 countries, and it's in Central Asia.
+KZ	Its currency is the tenge, and it's in Central Asia.
+KZ	Russian is an official language, and it borders Turkmenistan.
+KZ	Its currency is the tenge, and it borders Uzbekistan.
+KZ	It borders both Turkmenistan and Uzbekistan.
+KZ	The largest landlocked country in the world.
+KZ	Russian is an official language, and it borders Russia.
+KZ	Russian is an official language, and it borders Uzbekistan.
+KZ	Russian is an official language, and it borders Kyrgyzstan.
+KZ	Its capital is Astana.
+KZ	Russian is an official language, and it's in Central Asia.
+KZ	Its name starts with K, and it's in Central Asia.
+KZ	It shares a border with Kyrgyzstan.
+KZ	It shares a border with Turkmenistan.
+KZ	Its name has 10 letters, and it's in Central Asia.
+LA	FLAG
+LA	Its name ends with S, and it's in Southeast Asia.
+LA	Its capital is Vientiane.
+LA	Lao is an official language, and it's in Southeast Asia.
+LA	Lao is an official language, and it borders China.
+LA	Lao is an official language, and it borders Myanmar.
+LA	It borders both China and Thailand.
+LA	It borders both Myanmar and Thailand.
+LA	Its capital starts with V, and it's in Southeast Asia.
+LA	It borders both Thailand and Vietnam.
+LA	Its currency is the kip, and it borders Cambodia.
+LA	Its currency is the kip, and it borders China.
+LA	Its currency is the kip, and it borders Thailand.
+LA	The only landlocked country in Southeast Asia.
+LA	Lao is an official language, and it borders Vietnam.
+LA	It borders both China and Vietnam.
+LA	Lao is an official language, and it borders Cambodia.
+LA	It borders 5 countries, and it's in Southeast Asia.
+LA	Its name starts with L, and it's in Southeast Asia.
+LA	It's a landlocked country in Southeast Asia.
+LA	Its name has 4 letters, and it's in Southeast Asia.
+LA	Its currency is the kip, and it's in Southeast Asia.
+LA	It shares a border with Cambodia.
+LA	It shares a border with Vietnam.
+LA	It shares a border with Thailand.
+LB	FLAG
+LB	Its currency is the pound, and it's in Western Asia.
+LB	Its capital is Beirut.
+LB	Its name starts with L, and it's in Western Asia.
+LB	Its currency is the pound, and it borders Syria.
+LB	It borders both Israel and Syria.
+LB	Its flag shows a green cedar tree.
+LB	Arabic is an official language, and it borders Syria.
+LB	Its currency is the pound, and it borders Israel.
+LB	Its capital starts with B, and it's in Western Asia.
+LB	It borders 2 countries, and it's in Western Asia.
+LB	Its name has 7 letters, and it's in Western Asia.
+LC	FLAG
+LC	Famous for the Pitons, two volcanic peaks.
+LC	Its capital is Castries.
+LC	Its capital starts with C, and it's in the Caribbean.
+LC	Its name has 10 letters, and it's in the Caribbean.
+LC	Its name starts with S, and it's in the Caribbean.
+LI	FLAG
+LI	A tiny country between Switzerland and Austria.
+LI	It borders 2 countries, and it's in Western Europe.
+LI	Its name has 13 letters, and it's in Western Europe.
+LI	Its name starts with L, and it's in Western Europe.
+LI	Its currency is the Swiss franc, and it's in Western Europe.
+LI	Its currency is the Swiss franc, and it borders Austria.
+LI	Its name ends with N, and it's in Western Europe.
+LI	Its capital is Vaduz.
+LI	Its capital starts with V, and it's in Western Europe.
+LI	Its currency is the Swiss franc, and it borders Switzerland.
+LI	It borders both Austria and Switzerland.
+LI	German is an official language, and it borders Austria.
+LI	German is an official language, and it borders Switzerland.
+LI	It's a landlocked country in Western Europe.
+LK	FLAG
+LK	Famous for its tea.
+LK	Its name ends with A, and it's in South Asia.
+LK	Tamil is an official language, and it's in South Asia.
+LK	It's an island country in South Asia, with no land borders.
+LK	Its capital is Sri Jayawardenepura Kotte.
+LK	Its name starts with S, and it's in South Asia.
+LK	Sinhala is an official language, and it's in South Asia.
+LK	Its capital starts with S, and it's in South Asia.
+LK	Its name has 8 letters, and it's in South Asia.
+LK	Its currency is the rupee, and it's in South Asia.
+LR	FLAG
+LR	Its currency is the dollar, and it borders Ivory Coast.
+LR	English is an official language, and it borders Ivory Coast.
+LR	English is an official language, and it borders Sierra Leone.
+LR	It borders both Guinea and Sierra Leone.
+LR	It borders both Ivory Coast and Sierra Leone.
+LR	Founded with the help of freed American slaves.
+LR	Its currency is the dollar, and it borders Sierra Leone.
+LR	Its currency is the dollar, and it's in West Africa.
+LR	Its name starts with L, and it's in West Africa.
+LR	Its currency is the dollar, and it borders Guinea.
+LR	Its capital starts with M, and it's in West Africa.
+LR	English is an official language, and it borders Guinea.
+LR	It shares a border with Sierra Leone.
+LR	It borders both Ivory Coast and Guinea.
+LR	Its capital is Monrovia.
+LR	It borders 3 countries, and it's in West Africa.
+LR	Its name has 7 letters, and it's in West Africa.
+LS	FLAG
+LS	Its capital is Maseru.
+LS	Sesotho is an official language, and it's in Southern Africa.
+LS	Its name has 7 letters, and it's in Southern Africa.
+LS	Its name starts with L, and it's in Southern Africa.
+LS	Its capital starts with M, and it's in Southern Africa.
+LS	It's a landlocked country in Southern Africa.
+LS	Its name ends with O, and it's in Southern Africa.
+LS	Its currency is the loti, and it's in Southern Africa.
+LS	Sesotho is an official language, and it borders South Africa.
+LS	A country completely surrounded by South Africa.
+LS	It borders 1 country, and it's in Southern Africa.
+LS	Its currency is the loti, and it borders South Africa.
+LT	FLAG
+LT	Its currency is the euro, and it borders Belarus.
+LT	Its capital starts with V, and it's in Northern Europe.
+LT	It borders both Belarus and Latvia.
+LT	Its name starts with L, and it's in Northern Europe.
+LT	It borders 4 countries, and it's in Northern Europe.
+LT	Its currency is the euro, and it borders Latvia.
+LT	Its name has 9 letters, and it's in Northern Europe.
+LT	Its capital is Vilnius.
+LT	It borders both Belarus and Poland.
+LT	It borders both Latvia and Poland.
+LT	It borders both Latvia and Russia.
+LT	Its currency is the euro, and it borders Poland.
+LT	Its name ends with A, and it's in Northern Europe.
+LT	It shares a border with Latvia.
+LU	FLAG
+LU	French is an official language, and it borders Belgium.
+LU	Its capital starts with L, and it's in Western Europe.
+LU	Its name starts with L, and it's in Western Europe.
+LU	Its name has 10 letters, and it's in Western Europe.
+LU	Its name ends with G, and it's in Western Europe.
+LU	It borders 3 countries, and it's in Western Europe.
+LU	It borders both Belgium and Germany.
+LU	It borders both Belgium and France.
+LU	It's a landlocked country in Western Europe.
+LU	It shares a border with Belgium.
+LU	It borders both Germany and France.
+LU	French is an official language, and it borders Germany.
+LU	French is an official language, and it borders France.
+LU	Its currency is the euro, and it borders Belgium.
+LV	FLAG
+LV	It borders both Estonia and Lithuania.
+LV	It shares a border with Estonia.
+LV	Its name starts with L, and it's in Northern Europe.
+LV	Its currency is the euro, and it borders Estonia.
+LV	Its capital starts with R, and it's in Northern Europe.
+LV	It borders both Estonia and Russia.
+LV	It borders both Belarus and Estonia.
+LV	It borders 4 countries, and it's in Northern Europe.
+LV	Its currency is the euro, and it borders Lithuania.
+LV	Its capital is Riga.
+LV	Its currency is the euro, and it borders Belarus.
+LV	It borders both Belarus and Lithuania.
+LV	Its name ends with A, and it's in Northern Europe.
+LV	Its name has 6 letters, and it's in Northern Europe.
+LV	It shares a border with Lithuania.
+LY	FLAG
+LY	It borders 6 countries, and it's in North Africa.
+LY	It borders both Egypt and Tunisia.
+LY	It borders both Niger and Tunisia.
+LY	It borders both Sudan and Chad.
+LY	It borders both Niger and Sudan.
+LY	It shares a border with Tunisia.
+LY	Its currency is the dinar, and it borders Algeria.
+LY	Its currency is the dinar, and it borders Tunisia.
+LY	Its currency is the dinar, and it borders Niger.
+LY	Its name starts with L, and it's in North Africa.
+LY	Arabic is an official language, and it borders Chad.
+LY	Its capital is Tripoli.
+LY	Its capital starts with T, and it's in North Africa.
+LY	Arabic is an official language, and it borders Tunisia.
+LY	Its currency is the dinar, and it's in North Africa.
+LY	Arabic is an official language, and it borders Egypt.
+LY	Arabic is an official language, and it borders Niger.
+LY	Its name has 5 letters, and it's in North Africa.
+LY	It shares a border with Egypt.
+LY	Its name ends with A, and it's in North Africa.
+MA	FLAG
+MA	Marrakesh and Casablanca are here.
+MA	Its name ends with O, and it's in North Africa.
+MA	Tamazight is an official language, and it's in North Africa.
+MA	Its currency is the dirham, and it borders Western Sahara.
+MA	Its currency is the dirham, and it's in North Africa.
+MA	Its currency is the dirham, and it borders Algeria.
+MA	Its capital is Rabat.
+MA	It borders both Algeria and Western Sahara.
+MA	Its capital starts with R, and it's in North Africa.
+MA	Tamazight is an official language, and it borders Western Sahara.
+MA	Its name starts with M, and it's in North Africa.
+MA	It borders 2 countries, and it's in North Africa.
+MA	Tamazight is an official language, and it borders Algeria.
+MA	It shares a border with Western Sahara.
+MA	Arabic is an official language, and it borders Western Sahara.
+MA	Its name has 7 letters, and it's in North Africa.
+MC	FLAG
+MC	Its name starts with M, and it's in Western Europe.
+MC	Its capital starts with M, and it's in Western Europe.
+MC	It borders 1 country, and it's in Western Europe.
+MC	It's the smallest country in Western Europe by area.
+MC	Its name ends with O, and it's in Western Europe.
+MC	Famous for its Formula 1 Grand Prix through the streets.
+MC	Its name has 6 letters, and it's in Western Europe.
+MC	French is an official language, and it borders France.
+MD	FLAG
+MD	Romanian is an official language, and it's in Eastern Europe.
+MD	It borders both Romania and Ukraine.
+MD	It's the smallest country in Eastern Europe by area.
+MD	Its currency is the leu, and it's in Eastern Europe.
+MD	Romanian is an official language, and it borders Romania.
+MD	Its currency is the leu, and it borders Romania.
+MD	Romanian is an official language, and it borders Ukraine.
+MD	It borders 2 countries, and it's in Eastern Europe.
+MD	Its name starts with M, and it's in Eastern Europe.
+MD	Its capital is Chișinău.
+MD	Its currency is the leu, and it borders Ukraine.
+MD	Its capital starts with C, and it's in Eastern Europe.
+ME	FLAG
+ME	It borders both Croatia and Kosovo.
+ME	It borders both Bosnia and Herzegovina and Serbia.
+ME	Its name starts with M, and it's in Southern Europe.
+ME	It borders both Albania and Croatia.
+ME	Its name has 10 letters, and it's in Southern Europe.
+ME	It borders both Albania and Kosovo.
+ME	Its capital starts with P, and it's in Southern Europe.
+ME	Its currency is the euro, and it borders Croatia.
+ME	Its currency is the euro, and it borders Bosnia and Herzegovina.
+ME	Its currency is the euro, and it borders Kosovo.
+ME	Its capital is Podgorica.
+ME	It borders 5 countries, and it's in Southern Europe.
+ME	It shares a border with Bosnia and Herzegovina.
+ME	Its name ends with O, and it's in Southern Europe.
+ME	It shares a border with Albania.
+ME	It shares a border with Kosovo.
+MG	FLAG
+MG	Its name ends with R, and it's in East Africa.
+MG	Its currency is the ariary, and it's in East Africa.
+MG	Lemurs live in the wild only here.
+MG	Malagasy is an official language, and it's in East Africa.
+MG	Its capital is Antananarivo.
+MG	Its capital starts with A, and it's in East Africa.
+MG	It's an island country in East Africa, with no land borders.
+MG	Its name starts with M, and it's in East Africa.
+MG	Its name has 10 letters, and it's in East Africa.
+MH	FLAG
+MH	Its capital starts with M, and it's in the western Pacific.
+MH	Its name has 15 letters, and it's in the western Pacific.
+MH	Its capital is Majuro.
+MH	Its name starts with M, and it's in the western Pacific.
+MH	Its name ends with S, and it's in the western Pacific.
+MH	Its currency is the US dollar, and it's in the western Pacific.
+MK	FLAG
+MK	Its capital is Skopje.
+MK	It borders both Albania and Kosovo.
+MK	Albanian is an official language, and it borders Albania.
+MK	Albanian is an official language, and it borders Bulgaria.
+MK	Its currency is the denar, and it borders Bulgaria.
+MK	It borders both Serbia and Kosovo.
+MK	It borders both Bulgaria and Greece.
+MK	It borders both Albania and Bulgaria.
+MK	Albanian is an official language, and it borders Kosovo.
+MK	Albanian is an official language, and it borders Greece.
+MK	Its currency is the denar, and it borders Serbia.
+MK	Its currency is the denar, and it borders Greece.
+MK	Its name has 14 letters, and it's in Southern Europe.
+MK	Its name starts with N, and it's in Southern Europe.
+MK	Its currency is the denar, and it's in Southern Europe.
+MK	Albanian is an official language, and it's in Southern Europe.
+MK	It borders 5 countries, and it's in Southern Europe.
+MK	Its capital starts with S, and it's in Southern Europe.
+MK	It shares a border with Albania.
+MK	It shares a border with Greece.
+MK	It shares a border with Kosovo.
+ML	FLAG
+ML	It borders both Guinea and Senegal.
+ML	It borders both Guinea and Niger.
+ML	Its capital is Bamako.
+ML	It borders both Guinea and Mauritania.
+ML	Bambara is an official language, and it borders Niger.
+ML	It's the largest country in West Africa by area.
+ML	Bambara is an official language, and it borders Burkina Faso.
+ML	It borders both Mauritania and Niger.
+ML	Bambara is an official language, and it borders Guinea.
+ML	Bambara is an official language, and it borders Algeria.
+ML	Its currency is the CFA franc, and it borders Mauritania.
+ML	It borders 7 countries, and it's in West Africa.
+ML	Its currency is the CFA franc, and it borders Ivory Coast.
+ML	Its name ends with I, and it's in West Africa.
+ML	Its currency is the CFA franc, and it borders Algeria.
+ML	Its name has 4 letters, and it's in West Africa.
+ML	The historic city of Timbuktu is here.
+ML	Its name starts with M, and it's in West Africa.
+ML	Bambara is an official language, and it's in West Africa.
+ML	It's a landlocked country in West Africa.
+ML	Its capital starts with B, and it's in West Africa.
+ML	It shares a border with Mauritania.
+MM	FLAG
+MM	Burmese is an official language, and it borders Laos.
+MM	Burmese is an official language, and it borders Bangladesh.
+MM	Its capital starts with N, and it's in Southeast Asia.
+MM	It borders both Bangladesh and India.
+MM	It borders both India and Laos.
+MM	Its capital is Naypyidaw.
+MM	Burmese is an official language, and it borders China.
+MM	It borders both Bangladesh and Thailand.
+MM	It's the second-largest country in Southeast Asia by area.
+MM	Its currency is the kyat, and it borders Laos.
+MM	Its name starts with M, and it's in Southeast Asia.
+MM	Its currency is the kyat, and it borders Thailand.
+MM	Burmese is an official language, and it borders Thailand.
+MM	Its name has 7 letters, and it's in Southeast Asia.
+MM	It borders both Laos and Thailand.
+MM	It shares a border with Bangladesh.
+MM	It borders 5 countries, and it's in Southeast Asia.
+MM	Its currency is the kyat, and it's in Southeast Asia.
+MM	Its name ends with R, and it's in Southeast Asia.
+MM	Its currency is the kyat, and it borders China.
+MM	Burmese is an official language, and it's in Southeast Asia.
+MM	It shares a border with Thailand.
+MN	FLAG
+MN	Its currency is the tögrög, and it borders Russia.
+MN	It borders 2 countries, and it's in East Asia.
+MN	Its currency is the tögrög, and it borders China.
+MN	Its capital starts with U, and it's in East Asia.
+MN	It's a landlocked country in East Asia.
+MN	Genghis Khan founded an empire here.
+MN	It's the second-largest country in East Asia by area.
+MN	Its currency is the tögrög, and it's in East Asia.
+MN	Its name starts with M, and it's in East Asia.
+MN	Its name has 8 letters, and it's in East Asia.
+MN	Its capital is Ulaanbaatar.
+MN	It borders both China and Russia.
+MN	Its name ends with A, and it's in East Asia.
+MR	FLAG
+MR	Its name has 10 letters, and it's in West Africa.
+MR	Its currency is the ouguiya, and it borders Senegal.
+MR	It borders both Algeria and Western Sahara.
+MR	Arabic is an official language, and it borders Mali.
+MR	It borders both Western Sahara and Mali.
+MR	Its currency is the ouguiya, and it's in West Africa.
+MR	Its capital starts with N, and it's in West Africa.
+MR	It borders both Algeria and Senegal.
+MR	It borders both Algeria and Mali.
+MR	Arabic is an official language, and it borders Senegal.
+MR	Its capital is Nouakchott.
+MR	Its name starts with M, and it's in West Africa.
+MR	Arabic is an official language, and it's in West Africa.
+MR	Its currency is the ouguiya, and it borders Mali.
+MR	Its currency is the ouguiya, and it borders Algeria.
+MR	It borders 4 countries, and it's in West Africa.
+MR	It shares a border with Western Sahara.
+MR	Arabic is an official language, and it borders Western Sahara.
+MT	FLAG
+MT	A small island country south of Sicily.
+MT	It's an island country in Southern Europe, with no land borders.
+MT	Its capital starts with V, and it's in Southern Europe.
+MT	Its name starts with M, and it's in Southern Europe.
+MT	Its capital is Valletta.
+MT	English is an official language, and it's in Southern Europe.
+MT	Maltese is an official language, and it's in Southern Europe.
+MT	Its name has 5 letters, and it's in Southern Europe.
+MU	FLAG
+MU	Its capital is Port Louis.
+MU	Its capital starts with P, and it's in East Africa.
+MU	The dodo lived only here.
+MU	Its currency is the rupee, and it's in East Africa.
+MU	Its name has 9 letters, and it's in East Africa.
+MU	Its name ends with S, and it's in East Africa.
+MU	It's an island country in East Africa, with no land borders.
+MU	Its name starts with M, and it's in East Africa.
+MV	FLAG
+MV	Its capital starts with M, and it's in South Asia.
+MV	Dhivehi is an official language, and it's in South Asia.
+MV	Its currency is the rufiyaa, and it's in South Asia.
+MV	Its name ends with S, and it's in South Asia.
+MV	Its name starts with M, and it's in South Asia.
+MV	Its capital is Malé.
+MV	It's the smallest country in South Asia by area.
+MV	It's an island country in South Asia, with no land borders.
+MV	The lowest-lying country in the world.
+MV	Its name has 8 letters, and it's in South Asia.
+MW	FLAG
+MW	Chichewa is an official language, and it borders Mozambique.
+MW	Its currency is the kwacha, and it borders Tanzania.
+MW	Chichewa is an official language, and it's in East Africa.
+MW	Chichewa is an official language, and it borders Tanzania.
+MW	Its currency is the kwacha, and it borders Zambia.
+MW	It borders both Mozambique and Tanzania.
+MW	Its currency is the kwacha, and it's in East Africa.
+MW	Its capital starts with L, and it's in East Africa.
+MW	Its currency is the kwacha, and it borders Mozambique.
+MW	Its capital is Lilongwe.
+MW	Chichewa is an official language, and it borders Zambia.
+MW	It borders both Mozambique and Zambia.
+MW	It borders both Tanzania and Zambia.
+MW	Its name ends with I, and it's in East Africa.
+MW	English is an official language, and it borders Zambia.
+MW	Its name starts with M, and it's in East Africa.
+MW	Its name has 6 letters, and it's in East Africa.
+MX	FLAG
+MX	It's the largest country in Central America by area.
+MX	The ancient pyramid of Chichén Itzá is here.
+MX	It borders both Belize and United States.
+MX	Its currency is the peso, and it borders United States.
+MX	Its currency is the peso, and it's in Central America.
+MX	Spanish is an official language, and it borders Belize.
+MX	Tacos and the Day of the Dead come from here.
+MX	Spanish is an official language, and it borders United States.
+MX	Its currency is the peso, and it borders Belize.
+MX	It shares a border with Belize.
+MX	Its currency is the peso, and it borders Guatemala.
+MX	It borders 3 countries, and it's in Central America.
+MX	It borders both Belize and Guatemala.
+MX	It borders both Guatemala and United States.
+MX	It shares a border with United States.
+MX	Its name starts with M, and it's in Central America.
+MX	Its capital starts with M, and it's in Central America.
+MX	Its name ends with O, and it's in Central America.
+MX	Spanish is an official language, and it borders Guatemala.
+MX	Its name has 6 letters, and it's in Central America.
+MX	It shares a border with Guatemala.
+MY	FLAG
+MY	It shares a border with Brunei.
+MY	It borders both Brunei and Indonesia.
+MY	Its name starts with M, and it's in Southeast Asia.
+MY	Its currency is the ringgit, and it borders Brunei.
+MY	It borders both Indonesia and Thailand.
+MY	Its currency is the ringgit, and it borders Indonesia.
+MY	It borders both Brunei and Thailand.
+MY	Its capital is Kuala Lumpur.
+MY	The Petronas Towers are here.
+MY	Its currency is the ringgit, and it's in Southeast Asia.
+MY	Its currency is the ringgit, and it borders Thailand.
+MY	Its capital starts with K, and it's in Southeast Asia.
+MY	It shares a border with Indonesia.
+MY	Its name ends with A, and it's in Southeast Asia.
+MY	Its name has 8 letters, and it's in Southeast Asia.
+MY	It borders 3 countries, and it's in Southeast Asia.
+MY	It shares a border with Thailand.
+MZ	FLAG
+MZ	Portuguese is an official language, and it's in East Africa.
+MZ	It borders both South Africa and Zimbabwe.
+MZ	It shares a border with Eswatini.
+MZ	It borders both Malawi and Zambia.
+MZ	It borders both Malawi and Tanzania.
+MZ	Its currency is the metical, and it borders South Africa.
+MZ	Its currency is the metical, and it borders Malawi.
+MZ	It borders both Tanzania and Zimbabwe.
+MZ	Portuguese is an official language, and it borders Zimbabwe.
+MZ	Its currency is the metical, and it borders Tanzania.
+MZ	Its currency is the metical, and it's in East Africa.
+MZ	Portuguese is an official language, and it borders Zambia.
+MZ	Its capital is Maputo.
+MZ	Portuguese is an official language, and it borders Eswatini.
+MZ	Its name ends with E, and it's in East Africa.
+MZ	Portuguese is an official language, and it borders South Africa.
+MZ	Its flag has an AK-47 rifle on it.
+MZ	It borders 6 countries, and it's in East Africa.
+MZ	It shares a border with Malawi.
+MZ	Its capital starts with M, and it's in East Africa.
+MZ	It shares a border with Zimbabwe.
+MZ	Its name starts with M, and it's in East Africa.
+MZ	Its name has 10 letters, and it's in East Africa.
+NA	FLAG
+NA	It's the second-largest country in Southern Africa by area.
+NA	Its capital starts with W, and it's in Southern Africa.
+NA	Its name has 7 letters, and it's in Southern Africa.
+NA	Its currency is the dollar, and it borders Zambia.
+NA	Its capital is Windhoek.
+NA	It borders both Botswana and South Africa.
+NA	It borders 4 countries, and it's in Southern Africa.
+NA	It borders both Angola and Botswana.
+NA	Its currency is the dollar, and it borders Botswana.
+NA	Its currency is the dollar, and it borders Angola.
+NA	It borders both Angola and Zambia.
+NA	Its currency is the dollar, and it's in Southern Africa.
+NA	It borders both Botswana and Zambia.
+NA	Its name starts with N, and it's in Southern Africa.
+NA	English is an official language, and it borders Angola.
+NA	It shares a border with Botswana.
+NA	English is an official language, and it borders Botswana.
+NA	Its name ends with A, and it's in Southern Africa.
+NA	It shares a border with Angola.
+NA	English is an official language, and it borders Zambia.
+NE	FLAG
+NE	It's the second-largest country in West Africa by area.
+NE	It borders 7 countries, and it's in West Africa.
+NE	It borders both Burkina Faso and Chad.
+NE	It borders both Benin and Chad.
+NE	It borders both Burkina Faso and Libya.
+NE	French is an official language, and it borders Libya.
+NE	Its capital starts with N, and it's in West Africa.
+NE	It borders both Burkina Faso and Algeria.
+NE	Its name starts with N, and it's in West Africa.
+NE	French is an official language, and it borders Algeria.
+NE	Its currency is the CFA franc, and it borders Algeria.
+NE	Its capital is Niamey.
+NE	French is an official language, and it borders Benin.
+NE	Its currency is the CFA franc, and it borders Libya.
+NE	Its name ends with R, and it's in West Africa.
+NE	It's a landlocked country in West Africa.
+NE	French is an official language, and it borders Chad.
+NE	Its currency is the CFA franc, and it borders Benin.
+NE	Its name has 5 letters, and it's in West Africa.
+NE	It shares a border with Benin.
+NG	FLAG
+NG	Its currency is the naira, and it borders Cameroon.
+NG	Its name starts with N, and it's in West Africa.
+NG	Its currency is the naira, and it's in West Africa.
+NG	Its currency is the naira, and it borders Benin.
+NG	Its currency is the naira, and it borders Chad.
+NG	It borders both Benin and Chad.
+NG	English is an official language, and it borders Cameroon.
+NG	The most populous country in Africa.
+NG	English is an official language, and it borders Benin.
+NG	It borders both Benin and Cameroon.
+NG	Its capital is Abuja.
+NG	It borders both Cameroon and Chad.
+NG	Its film industry is called Nollywood.
+NG	Its capital starts with A, and it's in West Africa.
+NG	It borders 4 countries, and it's in West Africa.
+NG	English is an official language, and it borders Chad.
+NG	Its name has 7 letters, and it's in West Africa.
+NG	It shares a border with Benin.
+NI	FLAG
+NI	The largest country in Central America.
+NI	It's the second-largest country in Central America by area.
+NI	Its currency is the córdoba, and it borders Costa Rica.
+NI	It borders both Costa Rica and Honduras.
+NI	Its currency is the córdoba, and it borders Honduras.
+NI	Its capital is Managua.
+NI	It shares a border with Costa Rica.
+NI	Its capital starts with M, and it's in Central America.
+NI	Spanish is an official language, and it borders Costa Rica.
+NI	Its name starts with N, and it's in Central America.
+NI	Its currency is the córdoba, and it's in Central America.
+NI	It shares a border with Honduras.
+NI	Spanish is an official language, and it borders Honduras.
+NI	Its name has 9 letters, and it's in Central America.
+NI	Its name ends with A, and it's in Central America.
+NL	FLAG
+NL	Famous for windmills, tulips and canals.
+NL	Its name ends with S, and it's in Western Europe.
+NL	Dutch is an official language, and it borders Germany.
+NL	Dutch is an official language, and it's in Western Europe.
+NL	It borders 3 countries, and it's in Western Europe.
+NL	Its capital is Amsterdam.
+NL	Its capital starts with A, and it's in Western Europe.
+NL	Dutch is an official language, and it borders Belgium.
+NL	Its name has 11 letters, and it's in Western Europe.
+NL	Its name starts with N, and it's in Western Europe.
+NL	It borders both Belgium and Germany.
+NL	It borders both Belgium and France.
+NL	Dutch is an official language, and it borders France.
+NL	It shares a border with Belgium.
+NL	It borders both Germany and France.
+NL	Its currency is the euro, and it borders Belgium.
+NO	FLAG
+NO	It's the second-largest country in Northern Europe by area.
+NO	It borders 3 countries, and it's in Northern Europe.
+NO	Its currency is the krone, and it borders Sweden.
+NO	Famous for its fjords.
+NO	Its name ends with Y, and it's in Northern Europe.
+NO	Its currency is the krone, and it borders Russia.
+NO	Its capital starts with O, and it's in Northern Europe.
+NO	It borders both Finland and Russia.
+NO	Norwegian is an official language, and it's in Northern Europe.
+NO	Its currency is the krone, and it borders Finland.
+NO	Norwegian is an official language, and it borders Finland.
+NO	It shares a border with Sweden.
+NO	Its name starts with N, and it's in Northern Europe.
+NO	Norwegian is an official language, and it borders Russia.
+NO	It borders both Russia and Sweden.
+NO	Norwegian is an official language, and it borders Sweden.
+NO	Its currency is the krone, and it's in Northern Europe.
+NO	Its capital is Oslo.
+NO	It borders both Finland and Sweden.
+NO	It shares a border with Finland.
+NO	Its name has 6 letters, and it's in Northern Europe.
+NP	FLAG
+NP	Its capital is Kathmandu.
+NP	Its name has 5 letters, and it's in South Asia.
+NP	Its flag isn't a rectangle.
+NP	Mount Everest is on its border.
+NP	Its capital starts with K, and it's in South Asia.
+NP	Its name ends with L, and it's in South Asia.
+NP	Its name starts with N, and it's in South Asia.
+NP	Its currency is the rupee, and it borders India.
+NP	It's a landlocked country in South Asia.
+NP	It borders 2 countries, and it's in South Asia.
+NP	Its currency is the rupee, and it borders China.
+NP	Its currency is the rupee, and it's in South Asia.
+NP	It borders both China and India.
+NR	FLAG
+NR	Its name has 5 letters, and it's in the western Pacific.
+NR	Its capital is Yaren (no official capital).
+NR	It's the smallest country in the western Pacific by area.
+NR	Its currency is the Australian dollar, and it's in the western Pacific.
+NR	Its capital starts with Y, and it's in the western Pacific.
+NR	The world's smallest island country.
+NR	Its name starts with N, and it's in the western Pacific.
+NR	Its name ends with U, and it's in the western Pacific.
+NZ	FLAG
+NZ	English is an official language, and it's in Oceania.
+NZ	Its name has 10 letters, and it's in Oceania.
+NZ	Its name starts with N, and it's in Oceania.
+NZ	Its capital is Wellington.
+NZ	The Lord of the Rings films were shot here.
+NZ	It's an island country in Oceania, with no land borders.
+NZ	Māori is an official language, and it's in Oceania.
+NZ	Its capital starts with W, and it's in Oceania.
+NZ	Its national bird is the kiwi.
+NZ	Its currency is the dollar, and it's in Oceania.
+NZ	Its name ends with D, and it's in Oceania.
+OM	FLAG
+OM	Its name starts with O, and it's in Western Asia.
+OM	Its currency is the rial, and it borders Saudi Arabia.
+OM	It borders both Saudi Arabia and Yemen.
+OM	Its name has 4 letters, and it's in Western Asia.
+OM	Its capital is Muscat.
+OM	Its currency is the rial, and it borders United Arab Emirates.
+OM	Arabic is an official language, and it borders Yemen.
+OM	Its currency is the rial, and it borders Yemen.
+OM	It borders both United Arab Emirates and Yemen.
+OM	Its currency is the rial, and it's in Western Asia.
+OM	Its capital starts with M, and it's in Western Asia.
+OM	It borders both United Arab Emirates and Saudi Arabia.
+OM	It borders 3 countries, and it's in Western Asia.
+OM	It shares a border with United Arab Emirates.
+OM	Arabic is an official language, and it borders United Arab Emirates.
+OM	It shares a border with Yemen.
+PA	FLAG
+PA	Its currency is the balboa, and it borders Colombia.
+PA	Its currency is the balboa, and it's in Central America.
+PA	It shares a border with Costa Rica.
+PA	Its name starts with P, and it's in Central America.
+PA	It borders both Colombia and Costa Rica.
+PA	Spanish is an official language, and it borders Costa Rica.
+PA	Its currency is the balboa, and it borders Costa Rica.
+PA	Its capital starts with P, and it's in Central America.
+PA	A famous canal here links the Atlantic and Pacific oceans.
+PA	Its name has 6 letters, and it's in Central America.
+PA	Spanish is an official language, and it borders Colombia.
+PA	Its name ends with A, and it's in Central America.
+PE	FLAG
+PE	It borders both Brazil and Colombia.
+PE	It borders both Bolivia and Ecuador.
+PE	Its currency is the sol, and it's in South America.
+PE	Its name starts with P, and it's in South America.
+PE	Quechua is an official language, and it borders Brazil.
+PE	It borders both Bolivia and Chile.
+PE	Quechua is an official language, and it borders Ecuador.
+PE	Its currency is the sol, and it borders Brazil.
+PE	Quechua is an official language, and it borders Bolivia.
+PE	It borders both Chile and Ecuador.
+PE	Its currency is the sol, and it borders Ecuador.
+PE	It shares a border with Ecuador.
+PE	Its name has 4 letters, and it's in South America.
+PE	Its capital is Lima.
+PE	Home of Machu Picchu.
+PE	Its currency is the sol, and it borders Colombia.
+PE	Quechua is an official language, and it borders Colombia.
+PE	Its capital starts with L, and it's in South America.
+PE	Its name ends with U, and it's in South America.
+PE	Quechua is an official language, and it's in South America.
+PE	It shares a border with Chile.
+PE	It borders 5 countries, and it's in South America.
+PG	FLAG
+PG	Its currency is the kina, and it borders Indonesia.
+PG	English is an official language, and it borders Indonesia.
+PG	It borders 1 country, and it's in Melanesia, in the South Pacific.
+PG	Its currency is the kina, and it's in Melanesia, in the South Pacific.
+PG	Tok Pisin is an official language, and it's in Melanesia, in the South Pacific.
+PG	Its capital is Port Moresby.
+PG	Its name starts with P, and it's in Melanesia, in the South Pacific.
+PG	More languages are spoken here than in any other country.
+PG	Its name ends with A, and it's in Melanesia, in the South Pacific.
+PG	Its capital starts with P, and it's in Melanesia, in the South Pacific.
+PG	Its name has 14 letters, and it's in Melanesia, in the South Pacific.
+PG	It's the largest country in Melanesia, in the South Pacific by area.
+PG	Tok Pisin is an official language, and it borders Indonesia.
+PG	It shares a border with Indonesia.
+PG	English is an official language, and it's in Melanesia, in the South Pacific.
+PH	FLAG
+PH	Its name ends with S, and it's in Southeast Asia.
+PH	It's an island country in Southeast Asia, with no land borders.
+PH	Its currency is the peso, and it's in Southeast Asia.
+PH	Filipino is an official language, and it's in Southeast Asia.
+PH	Its name has 11 letters, and it's in Southeast Asia.
+PH	English is an official language, and it's in Southeast Asia.
+PH	Its capital is Manila.
+PH	Its name starts with P, and it's in Southeast Asia.
+PH	Made up of over 7,000 islands.
+PH	Its capital starts with M, and it's in Southeast Asia.
+PK	FLAG
+PK	It borders both Afghanistan and India.
+PK	Its currency is the rupee, and it borders Iran.
+PK	English is an official language, and it borders Afghanistan.
+PK	Urdu is an official language, and it borders China.
+PK	Its name starts with P, and it's in South Asia.
+PK	Urdu is an official language, and it borders Iran.
+PK	English is an official language, and it's in South Asia.
+PK	Its currency is the rupee, and it borders Afghanistan.
+PK	Its capital starts with I, and it's in South Asia.
+PK	Urdu is an official language, and it's in South Asia.
+PK	Urdu is an official language, and it borders India.
+PK	It borders both China and Iran.
+PK	K2, the world's second-highest mountain, is here.
+PK	It borders both Afghanistan and China.
+PK	It borders 4 countries, and it's in South Asia.
+PK	Its capital is Islamabad.
+PK	It borders both Afghanistan and Iran.
+PK	Its currency is the rupee, and it borders India.
+PK	Its name has 8 letters, and it's in South Asia.
+PK	Its currency is the rupee, and it's in South Asia.
+PK	Its name ends with N, and it's in South Asia.
+PL	FLAG
+PL	Polish is an official language, and it borders Russia.
+PL	Its name starts with P, and it's in Eastern Europe.
+PL	It borders both Germany and Russia.
+PL	Polish is an official language, and it borders Lithuania.
+PL	Its currency is the złoty, and it borders Germany.
+PL	Polish is an official language, and it borders Czechia.
+PL	It borders both Belarus and Slovakia.
+PL	It borders both Czechia and Slovakia.
+PL	Its capital is Warsaw.
+PL	It borders both Belarus and Ukraine.
+PL	Polish is an official language, and it borders Germany.
+PL	Its currency is the złoty, and it borders Russia.
+PL	Its name ends with D, and it's in Eastern Europe.
+PL	Its name has 6 letters, and it's in Eastern Europe.
+PL	Polish is an official language, and it's in Eastern Europe.
+PL	Its currency is the złoty, and it's in Eastern Europe.
+PL	Its capital starts with W, and it's in Eastern Europe.
+PL	Its currency is the złoty, and it borders Czechia.
+PL	It borders 7 countries, and it's in Eastern Europe.
+PL	It shares a border with Czechia.
+PL	It shares a border with Lithuania.
+PS	FLAG
+PS	Its name ends with E, and it's in Western Asia.
+PS	Its name starts with P, and it's in Western Asia.
+PS	It borders both Egypt and Israel.
+PS	It borders 3 countries, and it's in Western Asia.
+PS	It's made up of the West Bank and the Gaza Strip.
+PS	It borders both Egypt and Jordan.
+PS	It borders both Israel and Jordan.
+PS	Its name has 9 letters, and it's in Western Asia.
+PS	Arabic is an official language, and it borders Egypt.
+PS	It shares a border with Egypt.
+PS	Arabic is an official language, and it borders Jordan.
+PT	FLAG
+PT	Its name starts with P, and it's in Southern Europe.
+PT	Its capital is Lisbon.
+PT	Its capital starts with L, and it's in Southern Europe.
+PT	The westernmost country of mainland Europe.
+PT	Its name has 8 letters, and it's in Southern Europe.
+PT	Its name ends with L, and it's in Southern Europe.
+PT	It borders 1 country, and it's in Southern Europe.
+PT	It shares a border with Spain.
+PT	Its currency is the euro, and it borders Spain.
+PW	FLAG
+PW	Its name ends with U, and it's in the western Pacific.
+PW	Its capital starts with N, and it's in the western Pacific.
+PW	Its capital is Ngerulmud.
+PW	Its name starts with P, and it's in the western Pacific.
+PW	Its name has 5 letters, and it's in the western Pacific.
+PW	Its currency is the US dollar, and it's in the western Pacific.
+PY	FLAG
+PY	Its currency is the guaraní, and it borders Argentina.
+PY	Its name starts with P, and it's in South America.
+PY	Its capital starts with A, and it's in South America.
+PY	Its currency is the guaraní, and it borders Brazil.
+PY	It's a landlocked country in South America.
+PY	Guaraní is an official language, and it's in South America.
+PY	Guaraní is an official language, and it borders Brazil.
+PY	Guaraní is an official language, and it borders Argentina.
+PY	Guaraní is an official language, and it borders Bolivia.
+PY	Its capital is Asunción.
+PY	Its currency is the guaraní, and it borders Bolivia.
+PY	Its currency is the guaraní, and it's in South America.
+PY	Its name ends with Y, and it's in South America.
+PY	It borders both Argentina and Bolivia.
+PY	It borders both Argentina and Brazil.
+PY	It borders both Bolivia and Brazil.
+PY	Its name has 8 letters, and it's in South America.
+PY	Spanish is an official language, and it borders Argentina.
+QA	FLAG
+QA	Its capital is Doha.
+QA	It hosted the 2022 men's football World Cup.
+QA	Its capital starts with D, and it's in Western Asia.
+QA	It borders 1 country, and it's in Western Asia.
+QA	Its name starts with Q, and it's in Western Asia.
+QA	Its name ends with R, and it's in Western Asia.
+QA	Its currency is the riyal, and it borders Saudi Arabia.
+QA	Its currency is the riyal, and it's in Western Asia.
+QA	Its name has 5 letters, and it's in Western Asia.
+RO	FLAG
+RO	It borders both Bulgaria and Moldova.
+RO	Its currency is the leu, and it borders Moldova.
+RO	It borders both Bulgaria and Serbia.
+RO	It borders both Bulgaria and Hungary.
+RO	Its currency is the leu, and it borders Hungary.
+RO	Transylvania, home of the Dracula legend, is here.
+RO	Its currency is the leu, and it borders Ukraine.
+RO	It borders both Bulgaria and Ukraine.
+RO	It shares a border with Moldova.
+RO	Its currency is the leu, and it's in Eastern Europe.
+RO	Its capital is Bucharest.
+RO	Its name starts with R, and it's in Eastern Europe.
+RO	Its capital starts with B, and it's in Eastern Europe.
+RO	It borders 5 countries, and it's in Eastern Europe.
+RS	FLAG
+RS	It borders both Hungary and North Macedonia.
+RS	Its currency is the dinar, and it borders Bosnia and Herzegovina.
+RS	Its currency is the dinar, and it's in Southern Europe.
+RS	It borders both Croatia and Hungary.
+RS	It borders both Montenegro and Kosovo.
+RS	Its currency is the dinar, and it borders North Macedonia.
+RS	Its currency is the dinar, and it borders Croatia.
+RS	It borders both Bulgaria and Montenegro.
+RS	It borders 8 countries, and it's in Southern Europe.
+RS	Its capital starts with B, and it's in Southern Europe.
+RS	Novak Djokovic is from here.
+RS	Its capital is Belgrade.
+RS	It shares a border with Bosnia and Herzegovina.
+RS	Its name has 6 letters, and it's in Southern Europe.
+RS	It shares a border with Kosovo.
+RS	Its name starts with S, and it's in Southern Europe.
+RU	FLAG
+RU	Its currency is the ruble, and it borders Belarus.
+RU	It borders both Azerbaijan and Kazakhstan.
+RU	It borders both China and Norway.
+RU	It borders both China and Lithuania.
+RU	Its currency is the ruble, and it borders North Korea.
+RU	It borders both Belarus and Kazakhstan.
+RU	Its currency is the ruble, and it's in Eastern Europe.
+RU	It spans eleven time zones.
+RU	Its currency is the ruble, and it borders China.
+RU	It shares a border with Estonia.
+RU	The largest country in the world.
+RU	Its name has 6 letters, and it's in Eastern Europe.
+RU	Its name starts with R, and it's in Eastern Europe.
+RU	It borders 14 countries, and it's in Eastern Europe.
+RU	Its capital is Moscow.
+RU	Its capital starts with M, and it's in Eastern Europe.
+RU	It shares a border with Mongolia.
+RU	It's the largest country in Eastern Europe by area.
+RU	It shares a border with Finland.
+RU	It shares a border with North Korea.
+RU	It shares a border with Norway.
+RW	FLAG
+RW	Its currency is the franc, and it borders Uganda.
+RW	Its capital starts with K, and it's in East Africa.
+RW	Its capital is Kigali.
+RW	French is an official language, and it borders Burundi.
+RW	Its name starts with R, and it's in East Africa.
+RW	French is an official language, and it borders Uganda.
+RW	It borders 4 countries, and it's in East Africa.
+RW	Its currency is the franc, and it borders Burundi.
+RW	Its currency is the franc, and it borders Democratic Republic of the Congo.
+RW	It borders both Burundi and Tanzania.
+RW	Known as the land of a thousand hills.
+RW	It borders both Burundi and Democratic Republic of the Congo.
+RW	It shares a border with Burundi.
+RW	It borders both Burundi and Uganda.
+RW	It borders both Democratic Republic of the Congo and Uganda.
+RW	French is an official language, and it borders Tanzania.
+RW	Its currency is the franc, and it's in East Africa.
+RW	French is an official language, and it borders Democratic Republic of the Congo.
+RW	Its name has 6 letters, and it's in East Africa.
+SA	FLAG
+SA	It borders both United Arab Emirates and Yemen.
+SA	Its currency is the riyal, and it borders United Arab Emirates.
+SA	Its currency is the riyal, and it borders Iraq.
+SA	It borders both Iraq and Jordan.
+SA	It borders both United Arab Emirates and Kuwait.
+SA	Arabic is an official language, and it borders Yemen.
+SA	It borders both Kuwait and Oman.
+SA	Its currency is the riyal, and it borders Oman.
+SA	It shares a border with Kuwait.
+SA	It's the largest country in Western Asia by area.
+SA	Its capital starts with R, and it's in Western Asia.
+SA	Mecca is here.
+SA	Arabic is an official language, and it borders Kuwait.
+SA	It borders 7 countries, and it's in Western Asia.
+SA	It shares a border with United Arab Emirates.
+SA	It shares a border with Yemen.
+SA	Arabic is an official language, and it borders Qatar.
+SA	Its currency is the riyal, and it's in Western Asia.
+SA	Its capital is Riyadh.
+SA	It shares a border with Qatar.
+SA	Arabic is an official language, and it borders United Arab Emirates.
+SA	Its name starts with S, and it's in Western Asia.
+SA	Its name has 11 letters, and it's in Western Asia.
+SA	It shares a border with Oman.
+SA	Its name ends with A, and it's in Western Asia.
+SB	FLAG
+SB	Its name ends with S, and it's in Melanesia, in the South Pacific.
+SB	Its capital starts with H, and it's in Melanesia, in the South Pacific.
+SB	Its name starts with S, and it's in Melanesia, in the South Pacific.
+SB	It's the second-largest country in Melanesia, in the South Pacific by area.
+SB	Its currency is the dollar, and it's in Melanesia, in the South Pacific.
+SB	Its name has 14 letters, and it's in Melanesia, in the South Pacific.
+SB	Its capital is Honiara.
+SB	It's an island country in Melanesia, in the South Pacific, with no land borders.
+SB	English is an official language, and it's in Melanesia, in the South Pacific.
+SC	FLAG
+SC	Its capital starts with V, and it's in East Africa.
+SC	It's the smallest country in East Africa by area.
+SC	Its currency is the rupee, and it's in East Africa.
+SC	The smallest country in Africa by population.
+SC	Its capital is Victoria.
+SC	Its name starts with S, and it's in East Africa.
+SC	Its name ends with S, and it's in East Africa.
+SC	It's an island country in East Africa, with no land borders.
+SC	Its name has 10 letters, and it's in East Africa.
+SD	FLAG
+SD	It borders both Central African Republic and Libya.
+SD	It borders both Central African Republic and Egypt.
+SD	English is an official language, and it's in North Africa.
+SD	Its name ends with N, and it's in North Africa.
+SD	It borders both Egypt and Chad.
+SD	It has more ancient pyramids than Egypt.
+SD	It borders both Central African Republic and Chad.
+SD	It borders 7 countries, and it's in North Africa.
+SD	Arabic is an official language, and it borders Eritrea.
+SD	Its currency is the pound, and it borders Eritrea.
+SD	Arabic is an official language, and it borders Chad.
+SD	English is an official language, and it borders Egypt.
+SD	Its currency is the pound, and it's in North Africa.
+SD	Its currency is the pound, and it borders Central African Republic.
+SD	English is an official language, and it borders Eritrea.
+SD	It's the second-largest country in North Africa by area.
+SD	Its currency is the pound, and it borders Egypt.
+SD	Its capital is Khartoum.
+SD	Its capital starts with K, and it's in North Africa.
+SD	Its name starts with S, and it's in North Africa.
+SD	It shares a border with Eritrea.
+SD	Its name has 5 letters, and it's in North Africa.
+SD	It shares a border with Egypt.
+SE	FLAG
+SE	Its name ends with N, and it's in Northern Europe.
+SE	Swedish is an official language, and it's in Northern Europe.
+SE	Its capital starts with S, and it's in Northern Europe.
+SE	Its currency is the krona, and it borders Finland.
+SE	Its capital is Stockholm.
+SE	Its currency is the krona, and it borders Norway.
+SE	Swedish is an official language, and it borders Finland.
+SE	Its name starts with S, and it's in Northern Europe.
+SE	It borders both Finland and Norway.
+SE	It borders 2 countries, and it's in Northern Europe.
+SE	It's the largest country in Northern Europe by area.
+SE	Its currency is the krona, and it's in Northern Europe.
+SE	Swedish is an official language, and it borders Norway.
+SE	IKEA and ABBA come from here.
+SE	It shares a border with Finland.
+SE	It shares a border with Norway.
+SE	Its name has 6 letters, and it's in Northern Europe.
+SG	FLAG
+SG	It's the smallest country in Southeast Asia by area.
+SG	Its capital starts with S, and it's in Southeast Asia.
+SG	Its name ends with E, and it's in Southeast Asia.
+SG	A city-state at the tip of the Malay Peninsula.
+SG	Its currency is the dollar, and it's in Southeast Asia.
+SG	It's an island country in Southeast Asia, with no land borders.
+SG	Its name has 9 letters, and it's in Southeast Asia.
+SG	Its name starts with S, and it's in Southeast Asia.
+SG	English is an official language, and it's in Southeast Asia.
+SG	Malay is an official language, and it's in Southeast Asia.
+SI	FLAG
+SI	Lake Bled, with its island church, is here.
+SI	It borders both Hungary and Italy.
+SI	Its capital starts with L, and it's in Southern Europe.
+SI	Its capital is Ljubljana.
+SI	Its currency is the euro, and it borders Croatia.
+SI	It borders both Austria and Croatia.
+SI	It borders both Austria and Italy.
+SI	It borders both Croatia and Hungary.
+SI	Its name has 8 letters, and it's in Southern Europe.
+SI	It borders 4 countries, and it's in Southern Europe.
+SI	Its currency is the euro, and it borders Austria.
+SI	Its currency is the euro, and it borders Hungary.
+SI	Its name starts with S, and it's in Southern Europe.
+SK	FLAG
+SK	Its name starts with S, and it's in Eastern Europe.
+SK	Its name has 8 letters, and it's in Eastern Europe.
+SK	It borders both Austria and Hungary.
+SK	It borders both Austria and Ukraine.
+SK	Its capital is Bratislava.
+SK	It borders both Austria and Czechia.
+SK	It borders both Czechia and Ukraine.
+SK	Its currency is the euro, and it's in Eastern Europe.
+SK	Its currency is the euro, and it borders Ukraine.
+SK	Its currency is the euro, and it borders Czechia.
+SK	Its currency is the euro, and it borders Poland.
+SK	Its capital starts with B, and it's in Eastern Europe.
+SK	It borders 5 countries, and it's in Eastern Europe.
+SK	It shares a border with Czechia.
+SL	FLAG
+SL	Its currency is the leone, and it borders Liberia.
+SL	It borders 2 countries, and it's in West Africa.
+SL	Its currency is the leone, and it's in West Africa.
+SL	It borders both Guinea and Liberia.
+SL	English is an official language, and it borders Guinea.
+SL	English is an official language, and it borders Liberia.
+SL	Its capital starts with F, and it's in West Africa.
+SL	Its name has 11 letters, and it's in West Africa.
+SL	Its currency is the leone, and it borders Guinea.
+SL	Its name ends with E, and it's in West Africa.
+SL	Its name starts with S, and it's in West Africa.
+SL	Its capital is Freetown.
+SL	It shares a border with Liberia.
+SM	FLAG
+SM	Its name has 9 letters, and it's in Southern Europe.
+SM	One of the oldest republics in the world, surrounded by Italy.
+SM	Italian is an official language, and it's in Southern Europe.
+SM	It borders 1 country, and it's in Southern Europe.
+SM	Italian is an official language, and it borders Italy.
+SM	Its capital starts with S, and it's in Southern Europe.
+SM	Its name ends with O, and it's in Southern Europe.
+SM	Its name starts with S, and it's in Southern Europe.
+SN	FLAG
+SN	French is an official language, and it borders Guinea.
+SN	It borders both Guinea and Mali.
+SN	French is an official language, and it borders Gambia.
+SN	It borders both Gambia and Mauritania.
+SN	It borders both Guinea and Guinea-Bissau.
+SN	It shares a border with Guinea-Bissau.
+SN	Its currency is the CFA franc, and it borders Mauritania.
+SN	Its capital starts with D, and it's in West Africa.
+SN	Its name ends with L, and it's in West Africa.
+SN	It borders both Gambia and Guinea-Bissau.
+SN	French is an official language, and it borders Mauritania.
+SN	Its name starts with S, and it's in West Africa.
+SN	It borders 5 countries, and it's in West Africa.
+SN	Its currency is the CFA franc, and it borders Guinea-Bissau.
+SN	Its capital is Dakar.
+SN	French is an official language, and it borders Guinea-Bissau.
+SN	Its capital is the westernmost city on mainland Africa.
+SN	Its currency is the CFA franc, and it borders Gambia.
+SN	It shares a border with Gambia.
+SN	Its name has 7 letters, and it's in West Africa.
+SN	It shares a border with Mauritania.
+SO	FLAG
+SO	It borders both Djibouti and Kenya.
+SO	Its currency is the shilling, and it borders Djibouti.
+SO	Its capital is Mogadishu.
+SO	Its currency is the shilling, and it borders Ethiopia.
+SO	Arabic is an official language, and it borders Kenya.
+SO	It borders both Ethiopia and Kenya.
+SO	It borders both Djibouti and Ethiopia.
+SO	It has the longest coastline in mainland Africa.
+SO	Arabic is an official language, and it borders Djibouti.
+SO	It shares a border with Djibouti.
+SO	Its currency is the shilling, and it borders Kenya.
+SO	Its capital starts with M, and it's in East Africa.
+SO	Its name starts with S, and it's in East Africa.
+SO	Its currency is the shilling, and it's in East Africa.
+SO	Arabic is an official language, and it's in East Africa.
+SO	Arabic is an official language, and it borders Ethiopia.
+SO	Its name has 7 letters, and it's in East Africa.
+SR	FLAG
+SR	Its capital is Paramaribo.
+SR	It borders both France and Guyana.
+SR	Its currency is the dollar, and it borders Guyana.
+SR	Dutch is an official language, and it borders Guyana.
+SR	It borders both Brazil and Guyana.
+SR	Dutch is an official language, and it's in South America.
+SR	The smallest country in South America.
+SR	Dutch is an official language, and it borders Brazil.
+SR	It's the smallest country in South America by area.
+SR	Its currency is the dollar, and it borders Brazil.
+SR	Its currency is the dollar, and it's in South America.
+SR	The only South American country with Dutch as its official language.
+SR	It borders both Brazil and France.
+SR	Its name ends with E, and it's in South America.
+SR	Its currency is the dollar, and it borders France.
+SR	Its capital starts with P, and it's in South America.
+SR	Its name starts with S, and it's in South America.
+SR	It shares a border with Guyana.
+SR	Dutch is an official language, and it borders France.
+SR	Its name has 8 letters, and it's in South America.
+SS	FLAG
+SS	It borders both Kenya and Uganda.
+SS	It borders both Democratic Republic of the Congo and Ethiopia.
+SS	Its capital starts with J, and it's in East Africa.
+SS	Its currency is the pound, and it borders Democratic Republic of the Congo.
+SS	It borders both Ethiopia and Kenya.
+SS	It borders both Central African Republic and Kenya.
+SS	Its currency is the pound, and it borders Ethiopia.
+SS	Its capital is Juba.
+SS	The newest country in the world, independent since 2011.
+SS	Its currency is the pound, and it's in East Africa.
+SS	Its currency is the pound, and it borders Kenya.
+SS	Its name ends with N, and it's in East Africa.
+SS	It borders 6 countries, and it's in East Africa.
+SS	English is an official language, and it borders Central African Republic.
+SS	English is an official language, and it borders Kenya.
+SS	Its name starts with S, and it's in East Africa.
+SS	English is an official language, and it borders Ethiopia.
+SS	English is an official language, and it borders Uganda.
+SS	Its name has 10 letters, and it's in East Africa.
+ST	FLAG
+ST	Its name has 18 letters, and it's in Central Africa.
+ST	Its name ends with E, and it's in Central Africa.
+ST	It's an island country in Central Africa, with no land borders.
+ST	Its capital starts with S, and it's in Central Africa.
+ST	Its name starts with S, and it's in Central Africa.
+ST	It's the smallest country in Central Africa by area.
+ST	Its currency is the dobra, and it's in Central Africa.
+ST	Portuguese is an official language, and it's in Central Africa.
+SV	FLAG
+SV	Its name ends with R, and it's in Central America.
+SV	It borders both Guatemala and Honduras.
+SV	Its currency is the US dollar, and it's in Central America.
+SV	Its capital starts with S, and it's in Central America.
+SV	It's the smallest country in Central America by area.
+SV	Its currency is the US dollar, and it borders Honduras.
+SV	Its name has 10 letters, and it's in Central America.
+SV	Its currency is the US dollar, and it borders Guatemala.
+SV	Its name starts with E, and it's in Central America.
+SV	The smallest country in Central America.
+SV	It shares a border with Honduras.
+SV	Spanish is an official language, and it borders Guatemala.
+SV	Spanish is an official language, and it borders Honduras.
+SV	It shares a border with Guatemala.
+SY	FLAG
+SY	Its capital is Damascus.
+SY	It borders both Israel and Iraq.
+SY	It borders both Iraq and Turkey.
+SY	Arabic is an official language, and it borders Turkey.
+SY	It borders both Israel and Lebanon.
+SY	Its name starts with S, and it's in Western Asia.
+SY	Its currency is the pound, and it borders Lebanon.
+SY	It borders both Iraq and Jordan.
+SY	Its currency is the pound, and it borders Turkey.
+SY	Its currency is the pound, and it borders Jordan.
+SY	Its capital starts with D, and it's in Western Asia.
+SY	It shares a border with Lebanon.
+SY	Arabic is an official language, and it borders Lebanon.
+SY	Its currency is the pound, and it's in Western Asia.
+SY	Its name has 5 letters, and it's in Western Asia.
+SY	It borders 5 countries, and it's in Western Asia.
+SY	Arabic is an official language, and it borders Iraq.
+SY	Arabic is an official language, and it borders Jordan.
+SY	Its name ends with A, and it's in Western Asia.
+SZ	FLAG
+SZ	Its currency is the lilangeni, and it borders South Africa.
+SZ	Its name has 8 letters, and it's in Southern Africa.
+SZ	Its name ends with I, and it's in Southern Africa.
+SZ	Its capital is Mbabane.
+SZ	It borders 2 countries, and it's in Southern Africa.
+SZ	It borders both Mozambique and South Africa.
+SZ	It's the smallest country in Southern Africa by area.
+SZ	Its name starts with E, and it's in Southern Africa.
+SZ	Its capital starts with M, and it's in Southern Africa.
+SZ	Its currency is the lilangeni, and it's in Southern Africa.
+SZ	Its currency is the lilangeni, and it borders Mozambique.
+TD	FLAG
+TD	Its flag is almost identical to Romania's.
+TD	It borders both Libya and Niger.
+TD	Arabic is an official language, and it's in Central Africa.
+TD	Arabic is an official language, and it borders Cameroon.
+TD	It borders both Cameroon and Libya.
+TD	Its capital is N'Djamena.
+TD	It borders both Libya and Sudan.
+TD	It borders both Central African Republic and Libya.
+TD	Its name ends with D, and it's in Central Africa.
+TD	Arabic is an official language, and it borders Nigeria.
+TD	French is an official language, and it borders Niger.
+TD	Arabic is an official language, and it borders Central African Republic.
+TD	Its name has 4 letters, and it's in Central Africa.
+TD	It's a landlocked country in Central Africa.
+TD	Its currency is the CFA franc, and it borders Libya.
+TD	Its currency is the CFA franc, and it borders Sudan.
+TD	It's the second-largest country in Central Africa by area.
+TD	Its capital starts with N, and it's in Central Africa.
+TD	It borders 6 countries, and it's in Central Africa.
+TD	Its currency is the CFA franc, and it borders Central African Republic.
+TD	Its name starts with C, and it's in Central Africa.
+TD	It shares a border with Nigeria.
+TG	FLAG
+TG	It borders both Burkina Faso and Benin.
+TG	Its name has 4 letters, and it's in West Africa.
+TG	Its name starts with T, and it's in West Africa.
+TG	Its capital is Lomé.
+TG	French is an official language, and it borders Benin.
+TG	It borders both Burkina Faso and Ghana.
+TG	Its capital starts with L, and it's in West Africa.
+TG	It borders both Benin and Ghana.
+TG	French is an official language, and it borders Ghana.
+TG	Its name ends with O, and it's in West Africa.
+TG	It borders 3 countries, and it's in West Africa.
+TG	It shares a border with Ghana.
+TG	Its currency is the CFA franc, and it borders Benin.
+TG	Its currency is the CFA franc, and it borders Ghana.
+TG	It shares a border with Benin.
+TG	French is an official language, and it borders Burkina Faso.
+TH	FLAG
+TH	Thai is an official language, and it's in Southeast Asia.
+TH	Its currency is the baht, and it borders Malaysia.
+TH	Thai is an official language, and it borders Cambodia.
+TH	It borders 4 countries, and it's in Southeast Asia.
+TH	Thai is an official language, and it borders Myanmar.
+TH	Its capital starts with B, and it's in Southeast Asia.
+TH	Thai is an official language, and it borders Malaysia.
+TH	It borders both Cambodia and Myanmar.
+TH	It borders both Cambodia and Laos.
+TH	Its capital is Bangkok.
+TH	Thai is an official language, and it borders Laos.
+TH	Its currency is the baht, and it borders Laos.
+TH	Its currency is the baht, and it borders Cambodia.
+TH	It borders both Myanmar and Malaysia.
+TH	It borders both Cambodia and Malaysia.
+TH	Its name starts with T, and it's in Southeast Asia.
+TH	It was never colonised by a European power.
+TH	Its currency is the baht, and it's in Southeast Asia.
+TH	Its name ends with D, and it's in Southeast Asia.
+TH	It shares a border with Cambodia.
+TH	It shares a border with Malaysia.
+TH	Its name has 8 letters, and it's in Southeast Asia.
+TJ	FLAG
+TJ	It borders both Afghanistan and China.
+TJ	Its currency is the somoni, and it borders Kyrgyzstan.
+TJ	Its name starts with T, and it's in Central Asia.
+TJ	Its currency is the somoni, and it borders Uzbekistan.
+TJ	It borders both Kyrgyzstan and Uzbekistan.
+TJ	Its capital starts with D, and it's in Central Asia.
+TJ	Its currency is the somoni, and it borders Afghanistan.
+TJ	Over 90% of it is mountains.
+TJ	Its capital is Dushanbe.
+TJ	It borders both Afghanistan and Uzbekistan.
+TJ	Its currency is the somoni, and it's in Central Asia.
+TJ	It borders both China and Kyrgyzstan.
+TJ	It's the smallest country in Central Asia by area.
+TJ	It borders 4 countries, and it's in Central Asia.
+TJ	It shares a border with Kyrgyzstan.
+TJ	Its name has 10 letters, and it's in Central Asia.
+TL	FLAG
+TL	Tetum is an official language, and it's in Southeast Asia.
+TL	It borders 1 country, and it's in Southeast Asia.
+TL	Its currency is the US dollar, and it borders Indonesia.
+TL	Its name has 10 letters, and it's in Southeast Asia.
+TL	Its capital is Dili.
+TL	Its name starts with T, and it's in Southeast Asia.
+TL	Portuguese is an official language, and it's in Southeast Asia.
+TL	Its capital starts with D, and it's in Southeast Asia.
+TL	Tetum is an official language, and it borders Indonesia.
+TL	Portuguese is an official language, and it borders Indonesia.
+TL	Its name ends with E, and it's in Southeast Asia.
+TL	Its currency is the US dollar, and it's in Southeast Asia.
+TL	It shares a border with Indonesia.
+TM	FLAG
+TM	Its capital is Ashgabat.
+TM	Its currency is the manat, and it borders Afghanistan.
+TM	Its name has 12 letters, and it's in Central Asia.
+TM	It borders both Afghanistan and Iran.
+TM	It borders both Iran and Uzbekistan.
+TM	It's the second-largest country in Central Asia by area.
+TM	Its name starts with T, and it's in Central Asia.
+TM	Its currency is the manat, and it borders Uzbekistan.
+TM	Its capital starts with A, and it's in Central Asia.
+TM	It borders both Iran and Kazakhstan.
+TM	It borders both Afghanistan and Uzbekistan.
+TM	A gas crater called the Door to Hell has been burning here since 1971.
+TM	Its currency is the manat, and it's in Central Asia.
+TM	Its currency is the manat, and it borders Iran.
+TM	It borders 4 countries, and it's in Central Asia.
+TN	FLAG
+TN	Its currency is the dinar, and it borders Algeria.
+TN	Its capital starts with T, and it's in North Africa.
+TN	Its currency is the dinar, and it borders Libya.
+TN	The ruins of ancient Carthage are here.
+TN	It borders both Algeria and Libya.
+TN	It borders 2 countries, and it's in North Africa.
+TN	Its name starts with T, and it's in North Africa.
+TN	Its currency is the dinar, and it's in North Africa.
+TN	Its name has 7 letters, and it's in North Africa.
+TN	Its name ends with A, and it's in North Africa.
+TO	FLAG
+TO	Its name has 5 letters, and it's in Polynesia, in the South Pacific.
+TO	Its currency is the paʻanga, and it's in Polynesia, in the South Pacific.
+TO	Its capital is Nukuʻalofa.
+TO	Its name starts with T, and it's in Polynesia, in the South Pacific.
+TO	Its capital starts with N, and it's in Polynesia, in the South Pacific.
+TO	Its name ends with A, and it's in Polynesia, in the South Pacific.
+TO	It's the second-largest country in Polynesia, in the South Pacific by area.
+TO	The only Pacific kingdom never colonised.
+TO	English is an official language, and it's in Polynesia, in the South Pacific.
+TO	It's an island country in Polynesia, in the South Pacific, with no land borders.
+TR	FLAG
+TR	Its name ends with Y, and it's in Western Asia.
+TR	Its currency is the lira, and it's in Western Asia.
+TR	Its currency is the lira, and it borders Azerbaijan.
+TR	It borders both Greece and Iran.
+TR	It borders both Armenia and Iraq.
+TR	It borders both Iraq and Syria.
+TR	It's the second-largest country in Western Asia by area.
+TR	It borders both Armenia and Greece.
+TR	Its currency is the lira, and it borders Armenia.
+TR	Its currency is the lira, and it borders Iran.
+TR	It borders 8 countries, and it's in Western Asia.
+TR	Istanbul, here, sits on two continents.
+TR	Its capital is Ankara.
+TR	Its name starts with T, and it's in Western Asia.
+TR	Its capital starts with A, and it's in Western Asia.
+TR	It shares a border with Armenia.
+TR	It shares a border with Georgia.
+TR	It shares a border with Greece.
+TT	FLAG
+TT	Its capital starts with P, and it's in the Caribbean.
+TT	Its name ends with O, and it's in the Caribbean.
+TT	Its name starts with T, and it's in the Caribbean.
+TT	The steelpan drum was invented here.
+TT	Its capital is Port of Spain.
+TT	Its name has 17 letters, and it's in the Caribbean.
+TT	Its currency is the dollar, and it's in the Caribbean.
+TV	FLAG
+TV	Its capital starts with F, and it's in Polynesia, in the South Pacific.
+TV	Its name ends with U, and it's in Polynesia, in the South Pacific.
+TV	Its currency is the Australian dollar, and it's in Polynesia, in the South Pacific.
+TV	Its name starts with T, and it's in Polynesia, in the South Pacific.
+TV	Its capital is Funafuti.
+TV	It's the smallest country in Polynesia, in the South Pacific by area.
+TV	Its internet address ending, .tv, earns it money.
+TV	Its name has 6 letters, and it's in Polynesia, in the South Pacific.
+TV	English is an official language, and it's in Polynesia, in the South Pacific.
+TV	It's an island country in Polynesia, in the South Pacific, with no land borders.
+TW	FLAG
+TW	Its name starts with T, and it's in East Asia.
+TW	Its name ends with N, and it's in East Asia.
+TW	It's an island country in East Asia, with no land borders.
+TW	Its currency is the new dollar, and it's in East Asia.
+TW	Its name has 6 letters, and it's in East Asia.
+TW	Its capital starts with T, and it's in East Asia.
+TW	It's the smallest country in East Asia by area.
+TZ	FLAG
+TZ	Swahili is an official language, and it borders Uganda.
+TZ	It borders both Kenya and Uganda.
+TZ	It borders both Mozambique and Rwanda.
+TZ	It borders both Burundi and Rwanda.
+TZ	It borders both Mozambique and Uganda.
+TZ	Its currency is the shilling, and it borders Mozambique.
+TZ	Its currency is the shilling, and it borders Rwanda.
+TZ	Swahili is an official language, and it borders Democratic Republic of the Congo.
+TZ	Swahili is an official language, and it borders Kenya.
+TZ	Its name starts with T, and it's in East Africa.
+TZ	Its capital is Dodoma.
+TZ	Its currency is the shilling, and it borders Democratic Republic of the Congo.
+TZ	Swahili is an official language, and it borders Rwanda.
+TZ	It borders 8 countries, and it's in East Africa.
+TZ	It's the second-largest country in East Africa by area.
+TZ	Its capital starts with D, and it's in East Africa.
+TZ	Mount Kilimanjaro, Africa's highest mountain, is here.
+TZ	Swahili is an official language, and it's in East Africa.
+TZ	It shares a border with Burundi.
+TZ	It shares a border with Malawi.
+TZ	Its currency is the shilling, and it's in East Africa.
+TZ	It shares a border with Rwanda.
+TZ	Its name has 8 letters, and it's in East Africa.
+UA	FLAG
+UA	It borders both Belarus and Romania.
+UA	It borders both Poland and Slovakia.
+UA	It borders both Belarus and Moldova.
+UA	Its name starts with U, and it's in Eastern Europe.
+UA	Its currency is the hryvnia, and it borders Moldova.
+UA	It borders both Romania and Russia.
+UA	Its currency is the hryvnia, and it borders Belarus.
+UA	Its currency is the hryvnia, and it's in Eastern Europe.
+UA	It shares a border with Moldova.
+UA	Its currency is the hryvnia, and it borders Russia.
+UA	It's the second-largest country in Eastern Europe by area.
+UA	Its capital starts with K, and it's in Eastern Europe.
+UA	The largest country entirely in Europe.
+UA	Its name ends with E, and it's in Eastern Europe.
+UA	Its capital is Kyiv.
+UA	It borders 7 countries, and it's in Eastern Europe.
+UG	FLAG
+UG	Its capital is Kampala.
+UG	It borders both Kenya and Rwanda.
+UG	Swahili is an official language, and it borders Kenya.
+UG	Its currency is the shilling, and it borders Democratic Republic of the Congo.
+UG	It borders both Democratic Republic of the Congo and South Sudan.
+UG	Lake Victoria is on its southern edge.
+UG	It borders both Kenya and South Sudan.
+UG	Swahili is an official language, and it borders Rwanda.
+UG	Swahili is an official language, and it borders South Sudan.
+UG	English is an official language, and it borders Rwanda.
+UG	It borders 5 countries, and it's in East Africa.
+UG	Its currency is the shilling, and it borders South Sudan.
+UG	Its currency is the shilling, and it borders Rwanda.
+UG	Its capital starts with K, and it's in East Africa.
+UG	It borders both Rwanda and South Sudan.
+UG	Its name starts with U, and it's in East Africa.
+UG	Swahili is an official language, and it's in East Africa.
+UG	Its currency is the shilling, and it's in East Africa.
+UG	It shares a border with Rwanda.
+UG	Its name has 6 letters, and it's in East Africa.
+US	FLAG
+US	It has 50 states.
+US	Its currency is the dollar, and it borders Canada.
+US	English is an official language, and it borders Mexico.
+US	Its capital is Washington, D.C..
+US	The Statue of Liberty is here.
+US	Its currency is the dollar, and it borders Mexico.
+US	English is an official language, and it borders Canada.
+US	It borders both Canada and Mexico.
+US	It shares a border with Canada.
+US	It shares a border with Mexico.
+UY	FLAG
+UY	Its capital starts with M, and it's in South America.
+UY	Its name starts with U, and it's in South America.
+UY	Its capital is Montevideo.
+UY	It borders 2 countries, and it's in South America.
+UY	It won the first men's football World Cup, in 1930.
+UY	Its name ends with Y, and it's in South America.
+UY	Its currency is the peso, and it borders Argentina.
+UY	It borders both Argentina and Brazil.
+UY	Its currency is the peso, and it borders Brazil.
+UY	Its name has 7 letters, and it's in South America.
+UY	Its currency is the peso, and it's in South America.
+UY	Spanish is an official language, and it borders Argentina.
+UZ	FLAG
+UZ	Samarkand, on the Silk Road, is here.
+UZ	It borders both Afghanistan and Turkmenistan.
+UZ	It borders 5 countries, and it's in Central Asia.
+UZ	It borders both Kazakhstan and Turkmenistan.
+UZ	One of only two doubly landlocked countries.
+UZ	It borders both Tajikistan and Turkmenistan.
+UZ	Its name starts with U, and it's in Central Asia.
+UZ	It borders both Kyrgyzstan and Kazakhstan.
+UZ	Its capital starts with T, and it's in Central Asia.
+UZ	Its currency is the som, and it borders Kyrgyzstan.
+UZ	Its currency is the som, and it borders Tajikistan.
+UZ	Its currency is the som, and it borders Turkmenistan.
+UZ	Its capital is Tashkent.
+UZ	Its currency is the som, and it's in Central Asia.
+UZ	It shares a border with Kyrgyzstan.
+UZ	It shares a border with Tajikistan.
+UZ	It shares a border with Turkmenistan.
+UZ	Its name has 10 letters, and it's in Central Asia.
+VA	FLAG
+VA	The Pope lives here.
+VA	Its name starts with V, and it's in Southern Europe.
+VA	Latin is an official language, and it borders Italy.
+VA	Its name ends with Y, and it's in Southern Europe.
+VA	Its name has 11 letters, and it's in Southern Europe.
+VA	It's the smallest country in Southern Europe by area.
+VA	Latin is an official language, and it's in Southern Europe.
+VA	The smallest country in the world.
+VA	Italian is an official language, and it's in Southern Europe.
+VA	It borders 1 country, and it's in Southern Europe.
+VA	Italian is an official language, and it borders Italy.
+VC	FLAG
+VC	Its capital starts with K, and it's in the Caribbean.
+VC	Its name has 28 letters, and it's in the Caribbean.
+VC	Its capital is Kingstown.
+VC	Its name starts with S, and it's in the Caribbean.
+VC	Its name ends with S, and it's in the Caribbean.
+VE	FLAG
+VE	It borders both Brazil and Guyana.
+VE	Its currency is the bolívar, and it borders Colombia.
+VE	Its capital starts with C, and it's in South America.
+VE	Its currency is the bolívar, and it borders Brazil.
+VE	It borders both Brazil and Colombia.
+VE	Spanish is an official language, and it borders Guyana.
+VE	Its currency is the bolívar, and it's in South America.
+VE	Its name starts with V, and it's in South America.
+VE	It borders both Colombia and Guyana.
+VE	Its name has 9 letters, and it's in South America.
+VE	Angel Falls, the world's tallest waterfall, is here.
+VE	Its capital is Caracas.
+VE	Its currency is the bolívar, and it borders Guyana.
+VE	It shares a border with Guyana.
+VE	Spanish is an official language, and it borders Colombia.
+VN	FLAG
+VN	Its currency is the đồng, and it's in Southeast Asia.
+VN	Its capital is Hanoi.
+VN	It borders both Cambodia and Laos.
+VN	It borders both China and Laos.
+VN	Its name starts with V, and it's in Southeast Asia.
+VN	Its capital starts with H, and it's in Southeast Asia.
+VN	Its currency is the đồng, and it borders China.
+VN	Ha Long Bay, with its limestone islands, is here.
+VN	Its currency is the đồng, and it borders Cambodia.
+VN	It borders both China and Cambodia.
+VN	Its name ends with M, and it's in Southeast Asia.
+VN	Its name has 7 letters, and it's in Southeast Asia.
+VN	Its currency is the đồng, and it borders Laos.
+VN	It shares a border with Cambodia.
+VN	It borders 3 countries, and it's in Southeast Asia.
+VU	FLAG
+VU	It's the smallest country in Melanesia, in the South Pacific by area.
+VU	Bislama is an official language, and it's in Melanesia, in the South Pacific.
+VU	Its name starts with V, and it's in Melanesia, in the South Pacific.
+VU	Its currency is the vatu, and it's in Melanesia, in the South Pacific.
+VU	Its name ends with U, and it's in Melanesia, in the South Pacific.
+VU	Its capital starts with P, and it's in Melanesia, in the South Pacific.
+VU	Its name has 7 letters, and it's in Melanesia, in the South Pacific.
+VU	Its capital is Port Vila.
+VU	It's an island country in Melanesia, in the South Pacific, with no land borders.
+VU	English is an official language, and it's in Melanesia, in the South Pacific.
+WS	FLAG
+WS	Its name has 5 letters, and it's in Polynesia, in the South Pacific.
+WS	Its capital starts with A, and it's in Polynesia, in the South Pacific.
+WS	Its currency is the tālā, and it's in Polynesia, in the South Pacific.
+WS	It's the largest country in Polynesia, in the South Pacific by area.
+WS	Its name starts with S, and it's in Polynesia, in the South Pacific.
+WS	Its name ends with A, and it's in Polynesia, in the South Pacific.
+WS	Its capital is Apia.
+WS	English is an official language, and it's in Polynesia, in the South Pacific.
+WS	It's an island country in Polynesia, in the South Pacific, with no land borders.
+XK	FLAG
+XK	Albanian is an official language, and it borders Albania.
+XK	It declared independence in 2008.
+XK	Serbian is an official language, and it borders North Macedonia.
+XK	Serbian is an official language, and it borders Albania.
+XK	It borders both Albania and North Macedonia.
+XK	Its capital is Pristina.
+XK	Albanian is an official language, and it borders Serbia.
+XK	Its currency is the euro, and it borders Montenegro.
+XK	It borders both Albania and Montenegro.
+XK	Its name starts with K, and it's in Southern Europe.
+XK	Its capital starts with P, and it's in Southern Europe.
+XK	It borders both North Macedonia and Serbia.
+XK	Albanian is an official language, and it's in Southern Europe.
+XK	Serbian is an official language, and it's in Southern Europe.
+XK	It borders both Albania and Serbia.
+XK	Its currency is the euro, and it borders Albania.
+XK	Its currency is the euro, and it borders North Macedonia.
+XK	Its name ends with O, and it's in Southern Europe.
+XK	Its name has 6 letters, and it's in Southern Europe.
+XK	It borders 4 countries, and it's in Southern Europe.
+XK	It shares a border with Albania.
+YE	FLAG
+YE	Its capital starts with S, and it's in Western Asia.
+YE	Its currency is the rial, and it's in Western Asia.
+YE	Its currency is the rial, and it borders Saudi Arabia.
+YE	It borders both Oman and Saudi Arabia.
+YE	Its capital is Sana'a.
+YE	Its name starts with Y, and it's in Western Asia.
+YE	Its currency is the rial, and it borders Oman.
+YE	It shares a border with Oman.
+YE	Arabic is an official language, and it borders Oman.
+YE	Its name has 5 letters, and it's in Western Asia.
+YE	It borders 2 countries, and it's in Western Asia.
+ZA	FLAG
+ZA	Its currency is the rand, and it's in Southern Africa.
+ZA	Xhosa is an official language, and it borders Zimbabwe.
+ZA	Its capital is Pretoria (also Cape Town and Bloemfontein).
+ZA	Xhosa is an official language, and it borders Botswana.
+ZA	It borders both Mozambique and Namibia.
+ZA	It borders both Botswana and Eswatini.
+ZA	It borders both Botswana and Mozambique.
+ZA	It borders both Mozambique and Eswatini.
+ZA	It shares a border with Lesotho.
+ZA	Its currency is the rand, and it borders Mozambique.
+ZA	Its currency is the rand, and it borders Zimbabwe.
+ZA	Zulu is an official language, and it's in Southern Africa.
+ZA	Its name starts with S, and it's in Southern Africa.
+ZA	Zulu is an official language, and it borders Mozambique.
+ZA	It shares a border with Eswatini.
+ZA	Its currency is the rand, and it borders Namibia.
+ZA	Nelson Mandela was its first Black president.
+ZA	Zulu is an official language, and it borders Zimbabwe.
+ZA	It borders 6 countries, and it's in Southern Africa.
+ZA	Xhosa is an official language, and it's in Southern Africa.
+ZA	It has three capital cities.
+ZA	It's the largest country in Southern Africa by area.
+ZA	Its capital starts with P, and it's in Southern Africa.
+ZA	Its name has 11 letters, and it's in Southern Africa.
+ZA	It shares a border with Botswana.
+ZA	Its name ends with A, and it's in Southern Africa.
+ZA	It shares a border with Namibia.
+ZA	It shares a border with Zimbabwe.
+ZM	FLAG
+ZM	It borders both Malawi and Zimbabwe.
+ZM	It borders both Malawi and Namibia.
+ZM	It borders both Democratic Republic of the Congo and Zimbabwe.
+ZM	It borders both Angola and Malawi.
+ZM	It shares Victoria Falls with Zimbabwe.
+ZM	English is an official language, and it borders Angola.
+ZM	Its currency is the kwacha, and it borders Democratic Republic of the Congo.
+ZM	Its currency is the kwacha, and it borders Malawi.
+ZM	Its capital starts with L, and it's in East Africa.
+ZM	It borders 7 countries, and it's in East Africa.
+ZM	Its name starts with Z, and it's in East Africa.
+ZM	English is an official language, and it borders Malawi.
+ZM	Its currency is the kwacha, and it borders Namibia.
+ZM	Its capital is Lusaka.
+ZM	Its currency is the kwacha, and it's in East Africa.
+ZM	It shares a border with Malawi.
+ZM	English is an official language, and it borders Namibia.
+ZM	English is an official language, and it borders Zimbabwe.
+ZM	It shares a border with Angola.
+ZM	It shares a border with Namibia.
+ZM	It shares a border with Zimbabwe.
+ZM	Its name has 6 letters, and it's in East Africa.
+ZW	FLAG
+ZW	Its name ends with E, and it's in East Africa.
+ZW	Shona is an official language, and it borders Zambia.
+ZW	The ancient stone city that gave it its name is here.
+ZW	Shona is an official language, and it's in East Africa.
+ZW	Its capital is Harare.
+ZW	It borders both Mozambique and South Africa.
+ZW	Its capital starts with H, and it's in East Africa.
+ZW	It borders both Botswana and South Africa.
+ZW	Shona is an official language, and it borders Botswana.
+ZW	It borders 4 countries, and it's in East Africa.
+ZW	It shares Victoria Falls with Zambia.
+ZW	Shona is an official language, and it borders South Africa.
+ZW	It borders both Botswana and Mozambique.
+ZW	Shona is an official language, and it borders Mozambique.
+ZW	It borders both Botswana and Zambia.
+ZW	Its name starts with Z, and it's in East Africa.
+ZW	It shares a border with Botswana.
+ZW	Its name has 8 letters, and it's in East Africa.
+us-01	FLAG
+us-01	It borders both Mississippi and Tennessee.
+us-01	It borders both Georgia and Tennessee.
+us-01	It borders both Florida and Georgia.
+us-01	It borders both Florida and Mississippi.
+us-01	Its nickname is the Yellowhammer State.
+us-01	Its capital is Montgomery.
+us-01	Its largest city is Huntsville.
+us-01	It shares a border with Florida.
+us-01	It became a state in 1819, and it's in the South.
+us-01	Its name starts with A, and it's in the South.
+us-01	It became a state in 1819.
+us-01	Its capital starts with M, and it's in the South.
+us-01	Its name has 7 letters, and it's in the South.
+us-01	It shares a border with Mississippi.
+us-02	FLAG
+us-02	The largest state by area.
+us-02	Denali, North America's highest peak, is here.
+us-02	Its nickname is the Last Frontier.
+us-02	Its largest city is Anchorage.
+us-02	Its capital starts with J, and it's in the West.
+us-02	It became a state in 1959, and it's in the West.
+us-02	Its name starts with A, and it's in the West.
+us-02	It became a state in 1959.
+us-02	It's the largest state in the West by area.
+us-02	Its capital is Juneau.
+us-02	Its name has 6 letters, and it's in the West.
+us-04	FLAG
+us-04	Its name starts with A, and it's in the West.
+us-04	It borders both California and Utah.
+us-04	It borders both California and New Mexico.
+us-04	Its nickname is the Grand Canyon State.
+us-04	It borders both New Mexico and Utah.
+us-04	It became a state in 1912, and it's in the West.
+us-04	It borders both Nevada and Utah.
+us-04	It became a state in 1912.
+us-04	Its capital starts with P, and it's in the West.
+us-04	The Grand Canyon is here.
+us-04	Its capital is Phoenix.
+us-04	It shares a border with California.
+us-04	Its name has 7 letters, and it's in the West.
+us-04	It shares a border with New Mexico.
+us-05	FLAG
+us-05	It borders both Missouri and Oklahoma.
+us-05	It became a state in 1836, and it's in the South.
+us-05	It borders both Missouri and Texas.
+us-05	It borders both Missouri and Tennessee.
+us-05	It borders both Mississippi and Missouri.
+us-05	Its nickname is the Natural State.
+us-05	Its capital is Little Rock.
+us-05	It became a state in 1836.
+us-05	It borders 6 states, and it's in the South.
+us-05	Its name ends with S, and it's in the South.
+us-05	Its name starts with A, and it's in the South.
+us-05	Its capital starts with L, and it's in the South.
+us-05	It shares a border with Louisiana.
+us-05	It shares a border with Mississippi.
+us-05	It shares a border with Texas.
+us-06	FLAG
+us-06	It borders both Arizona and Oregon.
+us-06	Its largest city is Los Angeles.
+us-06	It became a state in 1850.
+us-06	Hollywood and Silicon Valley are here.
+us-06	Its name has 10 letters, and it's in the West.
+us-06	It's the second-largest state in the West by area.
+us-06	It borders both Nevada and Oregon.
+us-06	Its nickname is the Golden State.
+us-06	Its name starts with C, and it's in the West.
+us-06	Its capital is Sacramento.
+us-06	It borders 3 states, and it's in the West.
+us-06	It became a state in 1850, and it's in the West.
+us-06	The state with the most people.
+us-06	It borders both Arizona and Nevada.
+us-06	It shares a border with Arizona.
+us-06	It shares a border with Oregon.
+us-06	Its capital starts with S, and it's in the West.
+us-08	FLAG
+us-08	It borders both Kansas and New Mexico.
+us-08	Its name starts with C, and it's in the West.
+us-08	Its nickname is the Centennial State.
+us-08	It became a state in 1876.
+us-08	It borders both New Mexico and Utah.
+us-08	The Rocky Mountains run through it, and it has more 14,000-foot peaks than any other state.
+us-08	It borders both Oklahoma and Wyoming.
+us-08	It borders both Kansas and Oklahoma.
+us-08	It became a state in 1876, and it's in the West.
+us-08	Its name has 8 letters, and it's in the West.
+us-08	Its capital starts with D, and it's in the West.
+us-08	Its capital is Denver.
+us-08	Its name ends with O, and it's in the West.
+us-08	It shares a border with Kansas.
+us-08	It shares a border with New Mexico.
+us-09	FLAG
+us-09	Its largest city is Bridgeport.
+us-09	Its nickname is the Constitution State.
+us-09	Its name ends with T, and it's in the Northeast.
+us-09	It borders both New York and Rhode Island.
+us-09	Its capital is Hartford.
+us-09	It borders both Massachusetts and Rhode Island.
+us-09	Its name has 11 letters, and it's in the Northeast.
+us-09	Its name starts with C, and it's in the Northeast.
+us-09	It borders both Massachusetts and New York.
+us-09	Its capital starts with H, and it's in the Northeast.
+us-09	It shares a border with Rhode Island.
+us-09	It borders 3 states, and it's in the Northeast.
+us-09	It became a state in 1788, and it's in the Northeast.
+us-10	FLAG
+us-10	Its nickname is the First State.
+us-10	Its name starts with D, and it's in the South.
+us-10	Its capital starts with D, and it's in the South.
+us-10	Its capital is Dover.
+us-10	It became a state in 1787, and it's in the South.
+us-10	Its name ends with E, and it's in the South.
+us-10	It borders both Maryland and New Jersey.
+us-10	It's the smallest state in the South by area.
+us-10	It borders 3 states, and it's in the South.
+us-10	It borders both Maryland and Pennsylvania.
+us-10	Its largest city is Wilmington.
+us-10	It borders both New Jersey and Pennsylvania.
+us-10	The first state to approve the US Constitution.
+us-10	It shares a border with New Jersey.
+us-10	It became a state in 1787.
+us-10	It shares a border with Maryland.
+us-12	FLAG
+us-12	Its nickname is the Sunshine State.
+us-12	It became a state in 1845.
+us-12	It became a state in 1845, and it's in the South.
+us-12	Its largest city is Jacksonville.
+us-12	It borders 2 states, and it's in the South.
+us-12	Its capital starts with T, and it's in the South.
+us-12	Its capital is Tallahassee.
+us-12	Its name starts with F, and it's in the South.
+us-12	It borders both Alabama and Georgia.
+us-12	Walt Disney World and the Everglades are here.
+us-12	Its name has 7 letters, and it's in the South.
+us-12	It shares a border with Alabama.
+us-13	FLAG
+us-13	It borders both Alabama and South Carolina.
+us-13	It borders both Florida and South Carolina.
+us-13	It borders both Alabama and Tennessee.
+us-13	It shares a border with South Carolina.
+us-13	It borders both Florida and North Carolina.
+us-13	It shares a border with Florida.
+us-13	Its name starts with G, and it's in the South.
+us-13	Its capital is Atlanta.
+us-13	Its nickname is the Peach State.
+us-13	It borders 5 states, and it's in the South.
+us-13	Its capital starts with A, and it's in the South.
+us-13	Its name has 7 letters, and it's in the South.
+us-13	It shares a border with Alabama.
+us-13	It shares a border with North Carolina.
+us-13	It became a state in 1788, and it's in the South.
+us-15	FLAG
+us-15	The only state made up entirely of islands.
+us-15	It became a state in 1959, and it's in the West.
+us-15	Its nickname is the Aloha State.
+us-15	Its name starts with H, and it's in the West.
+us-15	Its capital is Honolulu.
+us-15	It became a state in 1959.
+us-15	It's the smallest state in the West by area.
+us-15	Its name ends with I, and it's in the West.
+us-15	Its capital starts with H, and it's in the West.
+us-15	Its name has 6 letters, and it's in the West.
+us-16	FLAG
+us-16	It became a state in 1890.
+us-16	It shares a border with Washington.
+us-16	It borders both Montana and Washington.
+us-16	It became a state in 1890, and it's in the West.
+us-16	It borders both Montana and Wyoming.
+us-16	It borders both Nevada and Washington.
+us-16	It borders both Utah and Wyoming.
+us-16	Its name starts with I, and it's in the West.
+us-16	Its capital is Boise.
+us-16	Its nickname is the Gem State.
+us-16	Its capital starts with B, and it's in the West.
+us-16	Its name has 5 letters, and it's in the West.
+us-16	It borders 6 states, and it's in the West.
+us-16	Its name ends with O, and it's in the West.
+us-16	It shares a border with Montana.
+us-16	It shares a border with Oregon.
+us-17	FLAG
+us-17	It borders both Iowa and Missouri.
+us-17	Its capital is Springfield.
+us-17	It borders both Indiana and Iowa.
+us-17	It borders both Indiana and Wisconsin.
+us-17	It borders 5 states, and it's in the Midwest.
+us-17	Its capital starts with S, and it's in the Midwest.
+us-17	It borders both Iowa and Wisconsin.
+us-17	It became a state in 1818, and it's in the Midwest.
+us-17	Its nickname is the Prairie State.
+us-17	Its largest city is Chicago.
+us-17	Its name ends with S, and it's in the Midwest.
+us-17	Chicago is its biggest city.
+us-17	It became a state in 1818.
+us-17	Its name starts with I, and it's in the Midwest.
+us-17	It shares a border with Indiana.
+us-17	It shares a border with Wisconsin.
+us-17	Its name has 8 letters, and it's in the Midwest.
+us-18	FLAG
+us-18	It borders both Kentucky and Ohio.
+us-18	It's the smallest state in the Midwest by area.
+us-18	It became a state in 1816.
+us-18	It borders both Illinois and Michigan.
+us-18	It borders both Illinois and Kentucky.
+us-18	It borders both Illinois and Ohio.
+us-18	Its capital starts with I, and it's in the Midwest.
+us-18	Its name has 7 letters, and it's in the Midwest.
+us-18	Its nickname is the Hoosier State.
+us-18	It became a state in 1816, and it's in the Midwest.
+us-18	It shares a border with Michigan.
+us-18	Its name starts with I, and it's in the Midwest.
+us-18	It borders 4 states, and it's in the Midwest.
+us-19	FLAG
+us-19	It borders both Illinois and South Dakota.
+us-19	It borders both Minnesota and South Dakota.
+us-19	It borders both Nebraska and Wisconsin.
+us-19	It became a state in 1846, and it's in the Midwest.
+us-19	It borders both Minnesota and Nebraska.
+us-19	Its nickname is the Hawkeye State.
+us-19	Its name has 4 letters, and it's in the Midwest.
+us-19	Its capital is Des Moines.
+us-19	Known for its corn fields.
+us-19	Its capital starts with D, and it's in the Midwest.
+us-19	It became a state in 1846.
+us-19	It borders 6 states, and it's in the Midwest.
+us-19	Its name starts with I, and it's in the Midwest.
+us-19	It shares a border with Minnesota.
+us-19	It shares a border with Wisconsin.
+us-20	FLAG
+us-20	It's the second-largest state in the Midwest by area.
+us-20	It borders both Missouri and Oklahoma.
+us-20	It became a state in 1861, and it's in the Midwest.
+us-20	Its name ends with S, and it's in the Midwest.
+us-20	Its capital starts with T, and it's in the Midwest.
+us-20	Its name starts with K, and it's in the Midwest.
+us-20	Its name has 6 letters, and it's in the Midwest.
+us-20	It borders both Missouri and Nebraska.
+us-20	Its capital is Topeka.
+us-20	It borders both Colorado and Oklahoma.
+us-20	Its largest city is Wichita.
+us-20	It borders both Colorado and Nebraska.
+us-20	It became a state in 1861.
+us-20	Its nickname is the Sunflower State.
+us-20	It borders 4 states, and it's in the Midwest.
+us-21	FLAG
+us-21	It borders both Indiana and West Virginia.
+us-21	Its name ends with Y, and it's in the South.
+us-21	It borders both Missouri and Tennessee.
+us-21	It borders both Indiana and Tennessee.
+us-21	It borders 7 states, and it's in the South.
+us-21	It borders both Missouri and Ohio.
+us-21	It became a state in 1792, and it's in the South.
+us-21	Its nickname is the Bluegrass State.
+us-21	Its capital is Frankfort.
+us-21	Its capital starts with F, and it's in the South.
+us-21	It became a state in 1792.
+us-21	Its largest city is Louisville.
+us-21	Its name starts with K, and it's in the South.
+us-21	It shares a border with Indiana.
+us-22	FLAG
+us-22	Its nickname is the Pelican State.
+us-22	It borders both Mississippi and Texas.
+us-22	It borders 3 states, and it's in the South.
+us-22	New Orleans, home of Mardi Gras, is here.
+us-22	Its capital is Baton Rouge.
+us-22	It borders both Arkansas and Texas.
+us-22	It became a state in 1812, and it's in the South.
+us-22	It became a state in 1812.
+us-22	Its capital starts with B, and it's in the South.
+us-22	It borders both Arkansas and Mississippi.
+us-22	Its name starts with L, and it's in the South.
+us-22	Its name has 9 letters, and it's in the South.
+us-22	Its largest city is New Orleans.
+us-22	It shares a border with Mississippi.
+us-22	It shares a border with Texas.
+us-23	FLAG
+us-23	Its name ends with E, and it's in the Northeast.
+us-23	It became a state in 1820, and it's in the Northeast.
+us-23	Its largest city is Portland.
+us-23	Its name starts with M, and it's in the Northeast.
+us-23	It borders 1 state, and it's in the Northeast.
+us-23	Its capital is Augusta.
+us-23	Its name has 5 letters, and it's in the Northeast.
+us-23	The easternmost state, famous for lobster.
+us-23	Its nickname is the Pine Tree State.
+us-23	It became a state in 1820.
+us-23	Its capital starts with A, and it's in the Northeast.
+us-23	It shares a border with New Hampshire.
+us-24	FLAG
+us-24	Its capital is Annapolis.
+us-24	Its name ends with D, and it's in the South.
+us-24	Its nickname is the Old Line State.
+us-24	Its largest city is Baltimore.
+us-24	It borders both Pennsylvania and West Virginia.
+us-24	It borders both Virginia and West Virginia.
+us-24	It borders both Delaware and Virginia.
+us-24	It borders both Pennsylvania and Virginia.
+us-24	Its name starts with M, and it's in the South.
+us-24	It shares a border with Delaware.
+us-24	Its capital starts with A, and it's in the South.
+us-24	It became a state in 1788, and it's in the South.
+us-25	FLAG
+us-25	Its capital starts with B, and it's in the Northeast.
+us-25	It borders both New York and Rhode Island.
+us-25	It borders both New Hampshire and New York.
+us-25	It borders both Connecticut and Rhode Island.
+us-25	It borders both Connecticut and New York.
+us-25	It borders 5 states, and it's in the Northeast.
+us-25	Its name starts with M, and it's in the Northeast.
+us-25	The Pilgrims landed at Plymouth Rock here.
+us-25	Its name has 13 letters, and it's in the Northeast.
+us-25	It shares a border with Rhode Island.
+us-25	Its nickname is the Bay State.
+us-25	Its name ends with S, and it's in the Northeast.
+us-25	Its capital is Boston.
+us-25	It shares a border with Connecticut.
+us-25	It shares a border with New Hampshire.
+us-25	It shares a border with Vermont.
+us-25	It became a state in 1788, and it's in the Northeast.
+us-26	FLAG
+us-26	Its capital starts with L, and it's in the Midwest.
+us-26	Its name ends with N, and it's in the Midwest.
+us-26	It borders both Indiana and Wisconsin.
+us-26	Its largest city is Detroit.
+us-26	It borders both Ohio and Wisconsin.
+us-26	It became a state in 1837, and it's in the Midwest.
+us-26	Its capital is Lansing.
+us-26	It became a state in 1837.
+us-26	It borders 3 states, and it's in the Midwest.
+us-26	It borders both Indiana and Ohio.
+us-26	Shaped like a mitten, and it touches four of the Great Lakes.
+us-26	Its nickname is the Great Lakes State.
+us-26	Its name starts with M, and it's in the Midwest.
+us-26	It shares a border with Indiana.
+us-26	It shares a border with Wisconsin.
+us-26	Its name has 8 letters, and it's in the Midwest.
+us-27	FLAG
+us-27	It borders both Iowa and Wisconsin.
+us-27	It became a state in 1858.
+us-27	It borders both Iowa and South Dakota.
+us-27	It borders both Iowa and North Dakota.
+us-27	It borders both North Dakota and South Dakota.
+us-27	Its capital is Saint Paul.
+us-27	It became a state in 1858, and it's in the Midwest.
+us-27	Its nickname is the North Star State.
+us-27	It's the largest state in the Midwest by area.
+us-27	Its capital starts with S, and it's in the Midwest.
+us-27	Its name has 9 letters, and it's in the Midwest.
+us-27	It shares a border with North Dakota.
+us-27	Its name starts with M, and it's in the Midwest.
+us-27	It borders 4 states, and it's in the Midwest.
+us-27	It shares a border with Wisconsin.
+us-28	FLAG
+us-28	Its capital is Jackson.
+us-28	It borders both Alabama and Tennessee.
+us-28	It became a state in 1817, and it's in the South.
+us-28	It borders both Arkansas and Louisiana.
+us-28	Its name has 11 letters, and it's in the South.
+us-28	Its name starts with M, and it's in the South.
+us-28	Its capital starts with J, and it's in the South.
+us-28	It borders both Alabama and Arkansas.
+us-28	It became a state in 1817.
+us-28	It borders both Alabama and Louisiana.
+us-28	Its name ends with I, and it's in the South.
+us-28	Its nickname is the Magnolia State.
+us-28	It shares a border with Louisiana.
+us-28	It shares a border with Alabama.
+us-29	FLAG
+us-29	It borders both Arkansas and Kentucky.
+us-29	It borders both Kansas and Tennessee.
+us-29	It borders both Iowa and Kansas.
+us-29	Its largest city is Kansas City.
+us-29	Its nickname is the Show-Me State.
+us-29	It borders both Oklahoma and Tennessee.
+us-29	Its name ends with I, and it's in the Midwest.
+us-29	It became a state in 1821.
+us-29	Its capital is Jefferson City.
+us-29	It borders 8 states, and it's in the Midwest.
+us-29	Its capital starts with J, and it's in the Midwest.
+us-29	It became a state in 1821, and it's in the Midwest.
+us-29	Its name starts with M, and it's in the Midwest.
+us-29	It shares a border with Kansas.
+us-29	Its name has 8 letters, and it's in the Midwest.
+us-30	FLAG
+us-30	It became a state in 1889, and it's in the West.
+us-30	It borders both Idaho and South Dakota.
+us-30	It borders both South Dakota and Wyoming.
+us-30	It borders both Idaho and North Dakota.
+us-30	It borders both North Dakota and Wyoming.
+us-30	Its largest city is Billings.
+us-30	Its capital starts with H, and it's in the West.
+us-30	Its nickname is Big Sky Country.
+us-30	Its capital is Helena.
+us-30	Its name starts with M, and it's in the West.
+us-30	It shares a border with North Dakota.
+us-30	Its name has 7 letters, and it's in the West.
+us-30	It borders 4 states, and it's in the West.
+us-30	It became a state in 1889.
+us-31	FLAG
+us-31	It became a state in 1867.
+us-31	Its capital is Lincoln.
+us-31	It borders both Colorado and Kansas.
+us-31	It borders both Iowa and Missouri.
+us-31	It borders both Colorado and South Dakota.
+us-31	It borders both Kansas and Missouri.
+us-31	Its name starts with N, and it's in the Midwest.
+us-31	Its nickname is the Cornhusker State.
+us-31	Its capital starts with L, and it's in the Midwest.
+us-31	Its largest city is Omaha.
+us-31	It became a state in 1867, and it's in the Midwest.
+us-31	It borders 6 states, and it's in the Midwest.
+us-31	It shares a border with Kansas.
+us-31	Its name has 8 letters, and it's in the Midwest.
+us-32	FLAG
+us-32	It became a state in 1864.
+us-32	It borders both Arizona and Utah.
+us-32	Las Vegas is here.
+us-32	It borders both California and Idaho.
+us-32	Its largest city is Las Vegas.
+us-32	Its capital is Carson City.
+us-32	It borders both Arizona and California.
+us-32	Its capital starts with C, and it's in the West.
+us-32	It borders 5 states, and it's in the West.
+us-32	It borders both Arizona and Idaho.
+us-32	Its name starts with N, and it's in the West.
+us-32	Its nickname is the Silver State.
+us-32	It became a state in 1864, and it's in the West.
+us-32	It shares a border with California.
+us-32	It shares a border with Arizona.
+us-32	It shares a border with Oregon.
+us-32	Its name has 6 letters, and it's in the West.
+us-33	FLAG
+us-33	Its capital is Concord.
+us-33	It borders both Maine and Vermont.
+us-33	Its largest city is Manchester.
+us-33	It borders both Maine and Massachusetts.
+us-33	Its capital starts with C, and it's in the Northeast.
+us-33	It shares a border with Maine.
+us-33	It borders both Massachusetts and Vermont.
+us-33	Its nickname is the Granite State.
+us-33	Its name ends with E, and it's in the Northeast.
+us-33	Its name has 12 letters, and it's in the Northeast.
+us-33	It shares a border with Vermont.
+us-33	Its name starts with N, and it's in the Northeast.
+us-33	It borders 3 states, and it's in the Northeast.
+us-33	It became a state in 1788, and it's in the Northeast.
+us-34	FLAG
+us-34	Its name ends with Y, and it's in the Northeast.
+us-34	Its nickname is the Garden State.
+us-34	It borders both Delaware and New York.
+us-34	It borders both New York and Pennsylvania.
+us-34	Its capital is Trenton.
+us-34	Its largest city is Newark.
+us-34	It became a state in 1787, and it's in the Northeast.
+us-34	Its name has 9 letters, and it's in the Northeast.
+us-34	It borders both Delaware and Pennsylvania.
+us-34	Its capital starts with T, and it's in the Northeast.
+us-34	It shares a border with Delaware.
+us-34	Its name starts with N, and it's in the Northeast.
+us-34	It became a state in 1787.
+us-34	It borders 3 states, and it's in the Northeast.
+us-35	FLAG
+us-35	It borders both Arizona and Texas.
+us-35	Its name has 9 letters, and it's in the West.
+us-35	It borders both Oklahoma and Texas.
+us-35	It borders both Colorado and Oklahoma.
+us-35	Its name starts with N, and it's in the West.
+us-35	It became a state in 1912.
+us-35	Its nickname is the Land of Enchantment.
+us-35	It borders both Colorado and Texas.
+us-35	Its largest city is Albuquerque.
+us-35	Its capital is Santa Fe.
+us-35	It became a state in 1912, and it's in the West.
+us-35	Its name ends with O, and it's in the West.
+us-35	It shares a border with Arizona.
+us-35	It shares a border with Texas.
+us-35	Its capital starts with S, and it's in the West.
+us-36	FLAG
+us-36	It borders 5 states, and it's in the Northeast.
+us-36	It borders both New Jersey and Pennsylvania.
+us-36	Its capital starts with A, and it's in the Northeast.
+us-36	Its nickname is the Empire State.
+us-36	It borders both Massachusetts and New Jersey.
+us-36	Its name has 7 letters, and it's in the Northeast.
+us-36	Its name ends with K, and it's in the Northeast.
+us-36	It borders both New Jersey and Vermont.
+us-36	It borders both Pennsylvania and Vermont.
+us-36	The Statue of Liberty stands in its harbour.
+us-36	Its capital is Albany.
+us-36	It's the largest state in the Northeast by area.
+us-36	It shares a border with Connecticut.
+us-36	It shares a border with New Jersey.
+us-36	It shares a border with Vermont.
+us-36	Its name starts with N, and it's in the Northeast.
+us-36	It became a state in 1788, and it's in the Northeast.
+us-37	FLAG
+us-37	It borders both Tennessee and Virginia.
+us-37	Its capital starts with R, and it's in the South.
+us-37	Its nickname is the Tar Heel State.
+us-37	It borders both Georgia and Tennessee.
+us-37	The Wright brothers made the first powered flight here, at Kitty Hawk.
+us-37	It borders both Georgia and Virginia.
+us-37	It became a state in 1789, and it's in the South.
+us-37	It became a state in 1789.
+us-37	Its name starts with N, and it's in the South.
+us-37	Its name has 13 letters, and it's in the South.
+us-37	Its largest city is Charlotte.
+us-37	Its capital is Raleigh.
+us-38	FLAG
+us-38	It borders both Minnesota and Montana.
+us-38	Its name starts with N, and it's in the Midwest.
+us-38	It borders 3 states, and it's in the Midwest.
+us-38	Its capital starts with B, and it's in the Midwest.
+us-38	Its capital is Bismarck.
+us-38	It became a state in 1889, and it's in the Midwest.
+us-38	Its largest city is Fargo.
+us-38	Its name has 11 letters, and it's in the Midwest.
+us-38	Its nickname is the Peace Garden State.
+us-38	It shares a border with Minnesota.
+us-38	It shares a border with Montana.
+us-38	It became a state in 1889.
+us-39	FLAG
+us-39	It borders 5 states, and it's in the Midwest.
+us-39	Its name starts with O, and it's in the Midwest.
+us-39	It borders both Indiana and West Virginia.
+us-39	It became a state in 1803, and it's in the Midwest.
+us-39	Its name has 4 letters, and it's in the Midwest.
+us-39	It borders both Michigan and West Virginia.
+us-39	It became a state in 1803.
+us-39	It borders both Pennsylvania and West Virginia.
+us-39	It borders both Kentucky and Michigan.
+us-39	Its nickname is the Buckeye State.
+us-39	Its capital starts with C, and it's in the Midwest.
+us-39	Its capital is Columbus.
+us-39	Its name ends with O, and it's in the Midwest.
+us-39	It shares a border with Michigan.
+us-39	It shares a border with Indiana.
+us-40	FLAG
+us-40	It borders both Arkansas and Missouri.
+us-40	It borders both Colorado and Kansas.
+us-40	It became a state in 1907, and it's in the South.
+us-40	It borders both Arkansas and Kansas.
+us-40	It borders both Arkansas and New Mexico.
+us-40	It borders 6 states, and it's in the South.
+us-40	Its name starts with O, and it's in the South.
+us-40	It's the second-largest state in the South by area.
+us-40	It became a state in 1907.
+us-40	Its capital starts with O, and it's in the South.
+us-40	Its nickname is the Sooner State.
+us-40	It shares a border with Kansas.
+us-40	It shares a border with New Mexico.
+us-40	It shares a border with Texas.
+us-41	FLAG
+us-41	It borders both Idaho and Nevada.
+us-41	Its name starts with O, and it's in the West.
+us-41	It became a state in 1859.
+us-41	It borders both Nevada and Washington.
+us-41	Its largest city is Portland.
+us-41	It borders both California and Idaho.
+us-41	Its name ends with N, and it's in the West.
+us-41	It became a state in 1859, and it's in the West.
+us-41	It shares a border with Washington.
+us-41	It borders both Idaho and Washington.
+us-41	Its capital is Salem.
+us-41	Its nickname is the Beaver State.
+us-41	It shares a border with California.
+us-41	It borders 4 states, and it's in the West.
+us-41	Its capital starts with S, and it's in the West.
+us-41	Its name has 6 letters, and it's in the West.
+us-42	FLAG
+us-42	Its largest city is Philadelphia.
+us-42	It borders both Delaware and Maryland.
+us-42	It borders both Maryland and New York.
+us-42	It borders both New Jersey and West Virginia.
+us-42	Its nickname is the Keystone State.
+us-42	It borders both New Jersey and New York.
+us-42	Its capital is Harrisburg.
+us-42	The Declaration of Independence was signed in Philadelphia, here.
+us-42	Its name ends with A, and it's in the Northeast.
+us-42	Its capital starts with H, and it's in the Northeast.
+us-42	Its name starts with P, and it's in the Northeast.
+us-42	It became a state in 1787, and it's in the Northeast.
+us-42	It's the second-largest state in the Northeast by area.
+us-42	It borders 6 states, and it's in the Northeast.
+us-42	Its name has 12 letters, and it's in the Northeast.
+us-42	It shares a border with Delaware.
+us-42	It shares a border with New Jersey.
+us-42	It became a state in 1787.
+us-42	It shares a border with Maryland.
+us-44	FLAG
+us-44	It became a state in 1790, and it's in the Northeast.
+us-44	Its name ends with D, and it's in the Northeast.
+us-44	It borders 2 states, and it's in the Northeast.
+us-44	The smallest state by area.
+us-44	Its name starts with R, and it's in the Northeast.
+us-44	Its capital is Providence.
+us-44	It became a state in 1790.
+us-44	Its nickname is the Ocean State.
+us-44	Its name has 11 letters, and it's in the Northeast.
+us-44	Its capital starts with P, and it's in the Northeast.
+us-44	It borders both Connecticut and Massachusetts.
+us-44	It's the smallest state in the Northeast by area.
+us-44	It shares a border with Connecticut.
+us-45	FLAG
+us-45	Its capital is Columbia.
+us-45	Its capital starts with C, and it's in the South.
+us-45	Its largest city is Charleston.
+us-45	Its name has 13 letters, and it's in the South.
+us-45	Its nickname is the Palmetto State.
+us-45	Its name starts with S, and it's in the South.
+us-45	It borders 2 states, and it's in the South.
+us-45	It became a state in 1788, and it's in the South.
+us-46	FLAG
+us-46	Its capital starts with P, and it's in the Midwest.
+us-46	It borders both Montana and Wyoming.
+us-46	Its nickname is the Mount Rushmore State.
+us-46	Its capital is Pierre.
+us-46	It borders both Iowa and Nebraska.
+us-46	Its largest city is Sioux Falls.
+us-46	It borders both Minnesota and Wyoming.
+us-46	It borders both Nebraska and Wyoming.
+us-46	Its name starts with S, and it's in the Midwest.
+us-46	Mount Rushmore is here.
+us-46	It became a state in 1889, and it's in the Midwest.
+us-46	Its name has 11 letters, and it's in the Midwest.
+us-46	It borders 6 states, and it's in the Midwest.
+us-46	It shares a border with Minnesota.
+us-46	It shares a border with Montana.
+us-46	It became a state in 1889.
+us-47	FLAG
+us-47	Home of country music, in Nashville.
+us-47	Its name has 9 letters, and it's in the South.
+us-47	It borders both North Carolina and Virginia.
+us-47	Its nickname is the Volunteer State.
+us-47	It borders both Alabama and Kentucky.
+us-47	Its name ends with E, and it's in the South.
+us-47	It borders both Kentucky and Mississippi.
+us-47	It borders both Arkansas and North Carolina.
+us-47	Its name starts with T, and it's in the South.
+us-47	It became a state in 1796, and it's in the South.
+us-47	It borders 8 states, and it's in the South.
+us-47	Its capital starts with N, and it's in the South.
+us-47	Its capital is Nashville.
+us-47	It became a state in 1796.
+us-47	It shares a border with Alabama.
+us-47	It shares a border with Mississippi.
+us-47	It shares a border with North Carolina.
+us-48	FLAG
+us-48	It became a state in 1845, and it's in the South.
+us-48	Its name starts with T, and it's in the South.
+us-48	It borders both Arkansas and New Mexico.
+us-48	The largest state in the lower 48.
+us-48	It borders both Louisiana and New Mexico.
+us-48	It borders both New Mexico and Oklahoma.
+us-48	It borders both Arkansas and Oklahoma.
+us-48	Its nickname is the Lone Star State.
+us-48	Its largest city is Houston.
+us-48	It became a state in 1845.
+us-48	It's the largest state in the South by area.
+us-48	Its name ends with S, and it's in the South.
+us-48	Its capital is Austin.
+us-48	Its name has 5 letters, and it's in the South.
+us-48	It shares a border with Louisiana.
+us-48	Its capital starts with A, and it's in the South.
+us-48	It shares a border with New Mexico.
+us-49	FLAG
+us-49	It borders both Arizona and Wyoming.
+us-49	Its name has 4 letters, and it's in the West.
+us-49	It borders both Idaho and Nevada.
+us-49	The Great Salt Lake is here.
+us-49	It borders both Colorado and Idaho.
+us-49	Its name ends with H, and it's in the West.
+us-49	It borders both Idaho and Wyoming.
+us-49	Its name starts with U, and it's in the West.
+us-49	It became a state in 1896.
+us-49	It became a state in 1896, and it's in the West.
+us-49	Its nickname is the Beehive State.
+us-49	Its capital is Salt Lake City.
+us-49	It shares a border with Arizona.
+us-49	Its capital starts with S, and it's in the West.
+us-50	FLAG
+us-50	Its name has 7 letters, and it's in the Northeast.
+us-50	It borders both Massachusetts and New York.
+us-50	Its name starts with V, and it's in the Northeast.
+us-50	Its name ends with T, and it's in the Northeast.
+us-50	The biggest producer of maple syrup in the US.
+us-50	It became a state in 1791.
+us-50	It borders both Massachusetts and New Hampshire.
+us-50	It borders both New Hampshire and New York.
+us-50	Its capital is Montpelier.
+us-50	Its largest city is Burlington.
+us-50	Its nickname is the Green Mountain State.
+us-50	Its capital starts with M, and it's in the Northeast.
+us-50	It became a state in 1791, and it's in the Northeast.
+us-50	It shares a border with New Hampshire.
+us-50	It borders 3 states, and it's in the Northeast.
+us-51	FLAG
+us-51	It borders both Kentucky and Tennessee.
+us-51	It borders both Kentucky and North Carolina.
+us-51	Its capital is Richmond.
+us-51	It borders both Maryland and Tennessee.
+us-51	Its capital starts with R, and it's in the South.
+us-51	It borders both Maryland and North Carolina.
+us-51	Its name starts with V, and it's in the South.
+us-51	Its nickname is the Old Dominion.
+us-51	It borders 5 states, and it's in the South.
+us-51	It shares a border with Maryland.
+us-51	It shares a border with North Carolina.
+us-51	It became a state in 1788, and it's in the South.
+us-53	FLAG
+us-53	Its nickname is the Evergreen State.
+us-53	Its largest city is Seattle.
+us-53	The Space Needle stands in Seattle, here.
+us-53	Its name ends with N, and it's in the West.
+us-53	It became a state in 1889, and it's in the West.
+us-53	Its capital is Olympia.
+us-53	Its capital starts with O, and it's in the West.
+us-53	Its name starts with W, and it's in the West.
+us-53	Its name has 10 letters, and it's in the West.
+us-53	It borders both Idaho and Oregon.
+us-53	It borders 2 states, and it's in the West.
+us-53	It shares a border with Oregon.
+us-53	It became a state in 1889.
+us-54	FLAG
+us-54	It borders both Ohio and Pennsylvania.
+us-54	Its name has 12 letters, and it's in the South.
+us-54	Its nickname is the Mountain State.
+us-54	It borders both Maryland and Pennsylvania.
+us-54	It borders both Kentucky and Pennsylvania.
+us-54	It borders both Kentucky and Maryland.
+us-54	Its capital starts with C, and it's in the South.
+us-54	It became a state in 1863, and it's in the South.
+us-54	Its capital is Charleston.
+us-54	Its name starts with W, and it's in the South.
+us-54	It became a state in 1863.
+us-54	It borders 5 states, and it's in the South.
+us-54	It shares a border with Maryland.
+us-55	FLAG
+us-55	Its name starts with W, and it's in the Midwest.
+us-55	Its nickname is the Badger State.
+us-55	Famous for its cheese.
+us-55	Its capital is Madison.
+us-55	It borders both Illinois and Iowa.
+us-55	Its name has 9 letters, and it's in the Midwest.
+us-55	Its capital starts with M, and it's in the Midwest.
+us-55	Its largest city is Milwaukee.
+us-55	It borders both Iowa and Michigan.
+us-55	It became a state in 1848, and it's in the Midwest.
+us-55	Its name ends with N, and it's in the Midwest.
+us-55	It borders both Illinois and Michigan.
+us-55	It borders both Michigan and Minnesota.
+us-55	It became a state in 1848.
+us-55	It shares a border with Michigan.
+us-55	It borders 4 states, and it's in the Midwest.
+us-55	It shares a border with Minnesota.
+us-56	FLAG
+us-56	The state with the fewest people.
+us-56	It borders both Colorado and Montana.
+us-56	Most of Yellowstone, the first national park, is here.
+us-56	Its name starts with W, and it's in the West.
+us-56	It borders both Idaho and Nebraska.
+us-56	It borders both Nebraska and South Dakota.
+us-56	It borders both Montana and Nebraska.
+us-56	Its nickname is the Equality State.
+us-56	Its capital is Cheyenne.
+us-56	Its name ends with G, and it's in the West.
+us-56	Its capital starts with C, and it's in the West.
+us-56	It became a state in 1890.
+us-56	It became a state in 1890, and it's in the West.
+us-56	It borders 6 states, and it's in the West.
+us-56	Its name has 7 letters, and it's in the West.
+us-56	It shares a border with Montana.

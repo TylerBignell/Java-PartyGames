@@ -702,7 +702,6 @@ class HeadbandsTest {
         assertTrue(game.room().stateJson(c).contains("\"kicked\":true"));
     }
 
-
     /// Kicking during uploading, tried many times with different players and targets:
     /// everyone left must still have a valid target, and the round must be finishable
     @org.junit.jupiter.api.Test
@@ -891,6 +890,25 @@ class HeadbandsTest {
             game.guess(id, false);
         }
         assertNotNull(game.imageOwner(ids[0], 0));
+    }
+
+    /// The TV screen (not a player) sees no images while guessing (everyone can see the TV),
+    /// and every image at the reveal
+    @org.junit.jupiter.api.Test
+    void testTvSeesImagesOnlyAtReveal() {
+        HeadbandsGame game = newGame(new Random());
+        String[] ids = playToGuess(game);
+        for (int i = 0; i < 3; i++) {
+            assertNull(game.imageOwner("", i));
+            assertNull(game.imageOwner(null, i));
+        }
+        for (String id : ids) {
+            game.guess(id, false);
+        }
+        for (int i = 0; i < 3; i++) {
+            assertNotNull(game.imageOwner("", i));
+        }
+        assertNull(game.imageOwner("", 3)); // nobody there
     }
 
     /// The host ending the game mid-guess counts that round first (like End round), so
@@ -1155,5 +1173,182 @@ class HeadbandsTest {
         String viewer = targetIndex == 1 ? c : b;               // someone who isn't that player
         assertArrayEquals(small, game.imageFor(viewer, targetIndex, true).bytes);
         assertArrayEquals(full, game.imageFor(viewer, targetIndex, false).bytes);
+    }
+
+    /// THE LOGO (shuffled by platform/LogoColors.java) ==================================
+
+    /// The phone screen for the PARTY GAMES logo (screen.svg): two cards dealt like the logo's
+    /// phones and the three Got it! / Forfeit versions, all marked for the logo to shuffle
+    @org.junit.jupiter.api.Test
+    void testScreenForSiteLogo() throws java.io.IOException {
+        String svg = new String(platform.Resources.read("games/headbands/screen.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals(2, svg.split("data-cell=\"phone\">", -1).length - 1);
+        assertEquals(3, svg.split("<g data-choose=\"phone\"", -1).length - 1);
+        assertTrue(svg.contains("Copyright (c) 2026 Tyler Bignell"));
+    }
+
+    /// A phone's "?" card is its own player's: the player icon is that colour, the cards it
+    /// shows never include its own colour as a picture, and two phones never share one. The
+    /// host is one of six players, so with two phones shown the Host button is only sometimes there
+    @org.junit.jupiter.api.Test
+    void testLogoTopBars() throws java.io.IOException {
+        String svg = new String(platform.Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.Random random = new java.util.Random(8);
+        int hosts = 0;
+        for (int run = 0; run < 600; run++) {
+            String out = platform.LogoColors.shuffle(svg, random);
+            int host = out.split("<g data-host=\"phone\\d\">", -1).length - 1;
+            assertTrue(host <= 1);
+            assertEquals(2 - host, out.split("<g data-leave=\"phone\\d\">", -1).length - 1);
+            hosts += host;
+            java.util.Set<String> icons = new java.util.HashSet<>();
+            for (String phone : out.split("<!-- smartphone ")) {
+                java.util.regex.Matcher icon = java.util.regex.Pattern
+                        .compile("<circle data-profile=\"phone\\d\" [^>]*?fill=\"(#[0-9a-f]{6})\"").matcher(phone);
+                if (!icon.find()) {
+                    continue;
+                }
+                assertTrue(icons.add(icon.group(1)));                               // different players
+                // its own colour is the "?": never shown as a picture on its own phone
+                assertFalse(phone.contains("rx=\"12\" fill=\"" + icon.group(1) + "\"/><use href=\"#person\"/>"));
+            }
+            assertEquals(2, icons.size());
+        }
+        assertTrue(hosts > 150 && hosts < 250);                                  // about 2 in 6
+    }
+
+    /// The real Headbands logo has its six cards marked, and two little cards on each phone
+    @org.junit.jupiter.api.Test
+    void testHeadbandsLogoMarked() throws Exception {
+        String svg = new String(platform.Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("data-shuffle=\"(card|screen)\" fill=").matcher(svg);
+        int cards = 0;
+        int screens = 0;
+        while (m.find()) {
+            if (m.group(1).equals("card")) {
+                cards++;
+            } else {
+                screens++;
+            }
+        }
+        assertEquals(6, cards);
+        assertEquals(0, screens);
+        java.util.regex.Matcher c = java.util.regex.Pattern.compile("data-cell=\"(phone[12])\">").matcher(svg);
+        int phone1 = 0;
+        int phone2 = 0;
+        while (c.find()) {
+            if (c.group(1).equals("phone1")) {
+                phone1++;
+            } else {
+                phone2++;
+            }
+        }
+        assertEquals(2, phone1);
+        assertEquals(2, phone2);
+        assertTrue(svg.contains("<g id=\"hidden\">"));     // the little "?" card
+    }
+
+    /// The phones' little cards: one shared 3 x 2 grid of the six colours, each phone shows one
+    /// row of it, and each phone's own card is a "?", never the same one as the other phone's
+    @org.junit.jupiter.api.Test
+    void testLogoPhoneGrid() throws Exception {
+        String svg = new String(platform.Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.regex.Pattern cell = java.util.regex.Pattern.compile(
+                "data-cell=\"(phone[12])\">(?:<rect[^>]*fill=\"(#[0-9a-f]{6})\"/><use href=\"#person\"/>|(<use href=\"#hidden\"/>))</g>");
+        java.util.Random random = new java.util.Random(11);
+        int questionMarks = 0;
+        int sameRow = 0;
+        java.util.Set<String> phone1Looks = new java.util.HashSet<>();
+        for (int run = 0; run < 600; run++) {
+            String out = platform.LogoColors.shuffle(svg, random);
+            java.util.List<String> p1 = new java.util.ArrayList<>();
+            java.util.List<String> p2 = new java.util.ArrayList<>();
+            java.util.regex.Matcher m = cell.matcher(out);
+            while (m.find()) {
+                (m.group(1).equals("phone1") ? p1 : p2).add(m.group(2) != null ? m.group(2) : "?");
+            }
+            assertEquals(2, p1.size());
+            assertEquals(2, p2.size());
+            for (java.util.List<String> phone : java.util.List.of(p1, p2)) {
+                assertFalse(phone.get(0).equals(phone.get(1)));   // two different cards
+                questionMarks += phone.contains("?") ? 1 : 0;
+            }
+            // a phone's colours are all theme colours, and if both phones show the same row,
+            // they match except for their own "?"s, which are never in the same spot
+            java.util.Set<String> p1Colours = new java.util.HashSet<>(p1);
+            p1Colours.remove("?");
+            java.util.Set<String> shared = new java.util.HashSet<>(p2);
+            shared.retainAll(p1Colours);
+            boolean overlap = !shared.isEmpty();
+            if (overlap) {
+                sameRow++;
+                for (int i = 0; i < 2; i++) {
+                    assertFalse(p1.get(i).equals("?") && p2.get(i).equals("?"));
+                    if (!p1.get(i).equals("?") && !p2.get(i).equals("?")) {
+                        assertEquals(p1.get(i), p2.get(i));
+                    }
+                }
+            }
+            phone1Looks.add(p1.toString());
+        }
+        // fully random rows: a "?" shows about 1 time in 3 per phone
+        assertTrue(questionMarks > 250 && questionMarks < 550);
+        assertTrue(sameRow > 50);              // both phones on the same row now and then
+        assertTrue(phone1Looks.size() > 30);   // lots of different looks
+    }
+
+    /// Each phone's buttons: one of the three versions is kept (shown), on its own,
+    /// and the two phones are picked separately
+    @org.junit.jupiter.api.Test
+    void testLogoChoices() throws Exception {
+        String svg = new String(platform.Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.Set<String> combos = new java.util.HashSet<>();
+        java.util.Random random = new java.util.Random(5);
+        for (int run = 0; run < 100; run++) {
+            String out = platform.LogoColors.shuffle(svg, random);
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("<g data-choose=\"(phone[12])\"( display=\"none\")?><!-- (\\w+) -->").matcher(out);
+            java.util.Map<String, String> kept = new java.util.HashMap<>();
+            while (m.find()) {
+                assertNull(m.group(2));                               // the kept one is shown
+                assertNull(kept.put(m.group(1), m.group(3)));         // only one per phone
+            }
+            assertEquals(2, kept.size());
+            combos.add(kept.get("phone1") + "/" + kept.get("phone2"));
+        }
+        assertEquals(9, combos.size()); // every mix: each phone neither / got / forfeit, separately
+    }
+
+    /// The ? card swaps places with the coloured cards: each time, the seven card spots have
+    /// the six colours and the ? card once each, and the ? card turns up in every spot
+    @org.junit.jupiter.api.Test
+    void testLogoMysteryCard() throws Exception {
+        String svg = new String(platform.Resources.read("games/headbands/logo.svg"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.Set<Integer> mysterySpots = new java.util.HashSet<>();
+        java.util.Random random = new java.util.Random(9);
+        java.util.regex.Pattern face = java.util.regex.Pattern.compile("<g data-face=\"card\"[^>]*>(.*?)</g>",
+                java.util.regex.Pattern.DOTALL);
+        for (int run = 0; run < 200; run++) {
+            String out = platform.LogoColors.shuffle(svg, random);
+            java.util.regex.Matcher m = face.matcher(out);
+            java.util.Set<String> colours = new java.util.HashSet<>();
+            int spot = 0;
+            int mysteries = 0;
+            while (m.find()) {
+                if (m.group(1).contains("#0c0d10")) {
+                    mysteries++;
+                    mysterySpots.add(spot);
+                } else {
+                    java.util.regex.Matcher c = java.util.regex.Pattern.compile("fill=\"(#[0-9a-f]{6})\"").matcher(m.group(1));
+                    assertTrue(c.find());
+                    colours.add(c.group(1));
+                }
+                spot++;
+            }
+            assertEquals(7, spot);
+            assertEquals(1, mysteries);       // exactly one ? card
+            assertEquals(6, colours.size());  // and all six colours
+        }
+        assertEquals(7, mysterySpots.size()); // the ? card has been in every spot
     }
 }

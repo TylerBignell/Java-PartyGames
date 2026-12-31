@@ -24,6 +24,7 @@ public class Rooms {
     /// CLASS ATTRIBUTES ===================================================================
     public static final int MAX_ROOMS = 40;              // online: rooms open at once
     public static final int MAX_PLAYERS = 24;            // online: players (and wait list) per room
+    public static final int MAX_PLAYERS_LAPTOP = 30;     // laptop: players per room (one for each colour)
     public static final int NEW_ROOMS_PER_PERSON = 6;    // online: new rooms per address...
     public static final long NEW_ROOMS_WINDOW_MS = 10 * 60_000; // ...in this long
     public static final long EMPTY_MS = 15 * 60_000;     // online: an empty, quiet room closes after this
@@ -31,6 +32,7 @@ public class Rooms {
 
     private final String siteTitle;
     private final boolean online;
+    private final ArrayList<Game> samples = new ArrayList<>(); // see sampleGame
     private final List<Supplier<Game>> games; // the games a host can pick, in order
     private final Map<String, Room> rooms = new LinkedHashMap<>();
     private final Map<String, ArrayList<Long>> newRoomTimes = new HashMap<>(); // per address
@@ -71,9 +73,7 @@ public class Rooms {
             code = Room.newCode();
         } while (this.rooms.containsKey(code));
         Room room = new Room(this.siteTitle, code, Room.newSecret());
-        if (this.online) {
-            room.setMaxPlayers(MAX_PLAYERS);
-        }
+        room.setMaxPlayers(this.online ? MAX_PLAYERS : MAX_PLAYERS_LAPTOP);
         this.rooms.put(code, room);
         return room;
     }
@@ -130,7 +130,7 @@ public class Rooms {
     public String gamesJson() {
         StringBuilder sb = new StringBuilder("[");
         for (int i = 0; i < this.games.size(); i++) {
-            Game g = this.games.get(i).get();
+            Game g = this.sampleGame(i);
             if (i > 0) {
                 sb.append(',');
             }
@@ -147,10 +147,29 @@ public class Rooms {
     /** @return the game folders, so the server can show a game's logo on the host page. */
     public List<String> gameFolders() {
         ArrayList<String> folders = new ArrayList<>();
-        for (Supplier<Game> g : this.games) {
-            folders.add(g.get().getFolder());
+        for (int i = 0; i < this.games.size(); i++) {
+            folders.add(this.sampleGame(i).getFolder());
         }
         return folders;
+    }
+
+    /**
+     * One copy of each game, made once, for its name, description and logo (so the host
+     * page's game picker doesn't make a new game every time it loads).
+     * @param index the game's place in the list.
+     * @return the copy, or null if there's no such game.
+     */
+    public synchronized Game sampleGame(int index) {
+        if (index < 0 || index >= this.games.size()) {
+            return null;
+        }
+        while (this.samples.size() < this.games.size()) {
+            this.samples.add(null);
+        }
+        if (this.samples.get(index) == null) {
+            this.samples.set(index, this.games.get(index).get());
+        }
+        return this.samples.get(index);
     }
 
     public boolean isOnline() {return this.online;}
